@@ -66,6 +66,8 @@ Reflow normalizes layout whitespace, joins printed lines, translates the PDF's p
 
 Render the source's 940 tagged list items and 56 additional printed bullets as semantic lists with a separate marker and text column. The additional bullets come from the Combat Wheelchair examples and environment stat blocks whose PDF tags describe ordinary paragraphs or figures. The reader keeps wrapped text aligned with the start of each bullet's body.
 
+Render the Warlock sphere of influence examples in a single comma-separated paragraph. Each example keeps its original source reference, wording, and emphasis, with commas serving as reader presentation separators.
+
 The source PDF may contain misspellings or inconsistent capitalization. Preserve the source wording. The audit checks non-whitespace characters and the exact bold/italic character sequences, requires every structure reference to be consumed once, and checks generated HTML text units and anchor targets. Resolve future extraction discrepancies against the source and record any verified glyph or layout correction.
 
 For version 2.0, the existing reviewed `../agent-srd/Entries/` compendium provided an additional cross-check for all 311 profiles, 210 domain cards, 346 weapons, 76 armor pieces, 120 items, and 120 consumables. Keep the PDF as the source of truth when the compendium has normalized spelling or layout artifacts.

@@ -890,6 +890,15 @@ class Renderer:
             self.audit.additional_bullet_items += 1
         return self.list_container(rows, markers)
 
+    def sphere_examples(self, blocks: list[Block]) -> str:
+        entries = []
+        for block in blocks:
+            attrs, anchors = self.annotate(block.node, block.text)
+            entries.append(f'<span{attrs}>{anchors}{inline(block.text, self.links)}</span>')
+        # Commas are reader presentation separators. Each original example
+        # remains independently audited, including its italic emphasis.
+        return '<p class="sphere-examples">' + ", ".join(entries) + "</p>"
+
     def table(self, block: Block) -> str:
         self.audit.table_count += 1
         rows = [[TableCell(cell, self.text_for(cell), self.source.cell_fill(cell)) for cell in row.nodes] for row in block.node.nodes]
@@ -1106,6 +1115,7 @@ class Renderer:
     def render_document(self) -> str:
         result = []
         index = 0
+        sphere_columns = {"Callout_3_-_3Column_Left", "Callout_3_-_3Column_Right"}
         while index < len(self.blocks):
             block = self.blocks[index]
             if block.page == 1:
@@ -1115,6 +1125,13 @@ class Renderer:
                 result.append('<section class="cover">')
                 result.extend(self.render_block(item) for item in self.blocks[index:end])
                 result.append("</section>")
+                index = end
+                continue
+            if block.tag in sphere_columns and index >= 2 and self.blocks[index - 2].text.plain == "SPHERE OF INFLUENCE EXAMPLES":
+                end = index + 1
+                while end < len(self.blocks) and self.blocks[end].tag in sphere_columns:
+                    end += 1
+                result.append(self.sphere_examples(self.blocks[index:end]))
                 index = end
                 continue
             if self.is_bullet_paragraph(block):
