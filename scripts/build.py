@@ -1143,6 +1143,8 @@ class Renderer:
     def render_index(self) -> str:
         def render(heading: Heading, siblings: list[Heading]) -> str:
             title = heading.title
+            if label_key(title) == "grimdark campaigns":
+                title = title.upper()
             if sum(sibling.title == title for sibling in siblings) > 1 and heading.children and label_key(heading.children[0].title) in {"physical weapons", "magic weapons"}:
                 title += " · " + heading.children[0].title
             label = escape(title)
