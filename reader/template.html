@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Offline single-column reader for the Daggerheart System Reference Document @@VERSION@@.">
+  <meta name="srd-source" content="@@SOURCE_NAME@@">
+  <meta name="srd-source-sha256" content="@@SOURCE_SHA256@@">
+  <meta name="srd-source-pages" content="@@SOURCE_PAGES@@">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+  <title>Daggerheart SRD @@VERSION@@</title>
+  <style>
+@@CSS@@
+  </style>
+</head>
+<body data-index-open="true">
+  <header class="toolbar" aria-label="Reader controls">
+    <div class="toolbar-start">
+      <button id="index-toggle" class="toolbar-button" type="button" aria-controls="index-panel" aria-expanded="true" title="Toggle contents">
+        <span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>Index</span>
+      </button>
+      <div class="reader-brand">Daggerheart <span>SRD @@VERSION@@</span></div>
+    </div>
+    <div class="toolbar-controls">
+      <button id="theme-toggle" class="toolbar-button" type="button" aria-pressed="false" title="Switch between light and dark reading modes"><span aria-hidden="true" class="theme-icon">◐</span><span id="theme-label">Dark</span></button>
+      <div class="font-controls" role="group" aria-label="Reading font size">
+        <button id="font-minus" class="font-button" type="button" title="Decrease reading font size" aria-label="Decrease reading font size">A−</button>
+        <output id="font-value" aria-live="polite" aria-label="Reading font size">100%</output>
+        <button id="font-plus" class="font-button" type="button" title="Increase reading font size" aria-label="Increase reading font size">A+</button>
+      </div>
+      <button id="fullscreen-toggle" class="toolbar-button" type="button" aria-pressed="false" title="Enter fullscreen"><span aria-hidden="true" class="fullscreen-icon">⛶</span><span id="fullscreen-label">Fullscreen</span></button>
+    </div>
+  </header>
+  <div class="app-body">
+    <aside id="index-panel" class="sidebar" aria-label="Contents">
+      <div class="sidebar-heading"><span>Contents</span><button id="collapse-index" type="button" class="text-button">Collapse all</button></div>
+      <nav id="index-nav" aria-label="SRD sections">
+@@INDEX@@
+      </nav>
+    </aside>
+    <button id="index-scrim" class="index-scrim" type="button" aria-label="Close contents" hidden></button>
+    <main id="reading-pane" class="reading-pane" tabindex="0" aria-label="Daggerheart System Reference Document">
+      <article id="srd-document" aria-label="Daggerheart SRD @@VERSION@@">
+@@CONTENT@@
+      </article>
+    </main>
+  </div>
+  <div id="status" class="status-message" role="status" hidden></div>
+  <script>
+@@JS@@
+  </script>
+</body>
+</html>

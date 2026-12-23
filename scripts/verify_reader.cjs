@@ -1,0 +1,247 @@
+#!/usr/bin/env node
+// Exercise the real local file with Chromium's browser automation protocol.
+// This uses only Node's built-ins and an installed Chromium-compatible browser.
+const assert = require('node:assert/strict');
+const { spawn } = require('node:child_process');
+const { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { StringDecoder } = require('node:string_decoder');
+const { pathToFileURL } = require('node:url');
+
+const repo = path.resolve(__dirname, '..');
+const chrome = process.env.CHROME_BIN;
+if (!chrome) {
+  console.error('Set CHROME_BIN to an installed Chromium or Chrome executable.');
+  process.exit(1);
+}
+const reader = path.resolve(process.argv[2] || path.join(repo, 'daggerheart-srd-2.0.html'));
+const screenshots = process.argv[3] && path.resolve(process.argv[3]);
+const version = path.basename(reader).match(/^daggerheart-srd-(.+)\.html$/)?.[1];
+const auditPath = path.join(path.dirname(reader), `audit-${version}.json`);
+const audit = existsSync(auditPath) ? JSON.parse(readFileSync(auditPath, 'utf8')) : null;
+const profile = mkdtempSync(path.join(os.tmpdir(), 'daggerheart-reader-'));
+const browser = spawn(chrome, [
+  '--headless=new', '--disable-gpu', '--disable-dev-shm-usage',
+  ...(process.env.CHROME_NO_SANDBOX === '1' ? ['--no-sandbox'] : []),
+  '--remote-debugging-pipe', `--user-data-dir=${profile}`, '--no-first-run',
+  '--no-default-browser-check', '--disable-background-networking', '--disable-extensions', 'about:blank',
+], { stdio: ['ignore', 'ignore', 'pipe', 'pipe', 'pipe'] });
+
+let nextId = 0;
+const pending = new Map();
+const errors = [];
+const requests = [];
+const decoder = new StringDecoder('utf8');
+let buffer = '';
+let stderr = '';
+let browserExited = false;
+browser.stderr.on('data', data => { stderr = (stderr + data.toString()).slice(-4000); });
+
+function failPending(error) {
+  for (const { reject, timer } of pending.values()) {
+    clearTimeout(timer);
+    reject(error);
+  }
+  pending.clear();
+}
+
+browser.on('error', failPending);
+browser.stdio[3].on('error', failPending);
+browser.stdio[4].on('error', failPending);
+browser.on('exit', code => {
+  browserExited = true;
+  failPending(new Error(`Browser exited (${code})`));
+});
+
+browser.stdio[4].on('data', data => {
+  buffer += decoder.write(data);
+  while (buffer.includes('\0')) {
+    const end = buffer.indexOf('\0');
+    const raw = buffer.slice(0, end);
+    buffer = buffer.slice(end + 1);
+    if (!raw) continue;
+    const message = JSON.parse(raw);
+    if (pending.has(message.id)) {
+      const { resolve, reject, timer } = pending.get(message.id);
+      pending.delete(message.id);
+      clearTimeout(timer);
+      if (message.error) reject(new Error(JSON.stringify(message.error)));
+      else resolve(message.result);
+    } else if (message.method === 'Runtime.exceptionThrown') {
+      errors.push(message.params.exceptionDetails.exception?.description || message.params.exceptionDetails.text);
+    } else if (message.method === 'Log.entryAdded' && message.params.entry.level === 'error') {
+      errors.push(message.params.entry.text);
+    } else if (message.method === 'Network.requestWillBeSent') {
+      requests.push(message.params.request.url);
+    }
+  }
+});
+
+function send(method, params = {}, sessionId) {
+  return new Promise((resolve, reject) => {
+    const id = ++nextId;
+    const timer = setTimeout(() => { pending.delete(id); reject(new Error(`Timed out: ${method}`)); }, 20000);
+    pending.set(id, { resolve, reject, timer });
+    browser.stdio[3].write(JSON.stringify({ id, method, params, ...(sessionId ? { sessionId } : {}) }) + '\0');
+  });
+}
+
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+async function run() {
+  console.log((await send('Browser.getVersion')).product);
+  const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
+  const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
+  const cdp = (method, params = {}) => send(method, params, sessionId);
+  const evaluate = async expression => {
+    const result = await cdp('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
+    if (result.exceptionDetails) throw new Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text);
+    return result.result.value;
+  };
+  const viewport = async (width, height) => {
+    await cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+    await delay(120);
+  };
+  const click = async selector => {
+    const position = await evaluate(`(() => {const e=document.querySelector(${JSON.stringify(selector)});if(!e)throw Error('Missing target');const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()`);
+    await cdp('Input.dispatchMouseEvent', { type: 'mousePressed', button: 'left', clickCount: 1, ...position });
+    await cdp('Input.dispatchMouseEvent', { type: 'mouseReleased', button: 'left', clickCount: 1, ...position });
+    await delay(120);
+  };
+  const screenshot = async name => {
+    if (!screenshots) return;
+    mkdirSync(screenshots, { recursive: true });
+    const { data } = await cdp('Page.captureScreenshot', { format: 'png', fromSurface: true });
+    writeFileSync(path.join(screenshots, `${name}.png`), Buffer.from(data, 'base64'));
+  };
+  const setScale = async desired => {
+    await evaluate(`(() => {const out=document.getElementById('font-value');const current=parseInt(out.textContent);const button=document.getElementById(current<${desired}?'font-plus':'font-minus');for(let i=0;i<Math.abs(current-${desired})/10;i++)button.click();})()`);
+    await delay(60);
+  };
+  const setIndex = async open => {
+    await evaluate(`if((document.body.dataset.indexOpen==='true')!==${open})document.getElementById('index-toggle').click()`);
+    await delay(60);
+  };
+
+  await cdp('Page.enable');
+  await cdp('Runtime.enable');
+  await cdp('Network.enable');
+  await cdp('Log.enable');
+  await cdp('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 });
+  await viewport(1440, 900);
+  await cdp('Page.navigate', { url: pathToFileURL(reader).href });
+  for (let attempt = 0; attempt < 60; attempt++) {
+    if (await evaluate(`document.readyState==='complete' && document.querySelectorAll('.table-wrap').length>0`)) break;
+    await delay(100);
+  }
+  await delay(250);
+  const inventory = await evaluate(`({ title: document.title, pages: document.querySelectorAll('[id^="page-"]').length, headings: document.querySelectorAll('[data-index-heading]').length, tables: document.querySelectorAll('.rules-table').length, statBlocks: document.querySelectorAll('.stat-block').length, illustrations: [...document.querySelectorAll('img')].filter(i=>i.complete&&i.naturalWidth>0).length })`);
+  console.log('Rendered inventory', inventory);
+  if (audit) {
+    assert.equal(inventory.pages, audit.source_pages);
+    assert.equal(inventory.headings, audit.index_headings);
+    assert.equal(inventory.tables, audit.responsive_tables);
+    assert.equal(inventory.statBlocks, audit.stat_blocks);
+    assert.equal(inventory.illustrations, audit.source_illustrations);
+  }
+  const palette = await evaluate(`(() => {
+    function rgb(hex) { return 'rgb('+[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)).join(', ')+')'; }
+    return [...document.querySelectorAll('[class*="source-fill-"]')].every(e=>{
+      const css=[...e.classList].find(name=>name.startsWith('source-fill-'));
+      return getComputedStyle(e).backgroundColor===rgb(css.slice(12));
+    }) && [...document.querySelectorAll('#srd-document [class*="c-"]')].filter(e=>[...e.classList].some(name=>/^c-[a-f0-9]{6}$/.test(name))).every(e=>{
+      const css=[...e.classList].find(name=>/^c-[a-f0-9]{6}$/.test(name));
+      return getComputedStyle(e).color===rgb(css.slice(2));
+    });
+  })()`);
+  assert.equal(palette, true, 'Light mode must preserve the source text and table fill colors');
+  await screenshot('desktop-cover');
+  const weapon = await evaluate(`Array.from(document.querySelectorAll('[data-index-heading]')).find(e=>e.textContent.trim()==='PRIMARY WEAPON TABLES')?.id || document.querySelectorAll('[data-index-heading]')[2].id`);
+  const stat = await evaluate(`Array.from(document.querySelectorAll('.stat-name')).find(e=>e.textContent.trim()==='GARGOYLE')?.id || document.querySelector('.stat-name').id`);
+  const navigate = async id => { await evaluate(`document.querySelector('a[href="#'+${JSON.stringify(id)}+'"]').click()`); await delay(150); };
+
+  await navigate(weapon);
+  assert.equal(await evaluate('location.hash'), '#' + weapon);
+  assert.equal(await evaluate('document.querySelector(".toolbar").getBoundingClientRect().top'), 0);
+  await screenshot('desktop-weapons');
+  await click('#theme-toggle');
+  assert.equal(await evaluate('document.documentElement.dataset.theme'), 'dark');
+  await navigate(stat);
+  await screenshot('desktop-dark-stat');
+  assert.equal(await evaluate(`document.querySelector('a[data-section="${stat}"]').getAttribute('aria-current')`), 'location');
+  await click('#font-plus');
+  assert.equal(await evaluate('document.querySelector("#font-value").textContent'), '110%');
+  await click('#font-minus');
+  assert.equal(await evaluate('document.querySelector("#font-value").textContent'), '100%');
+  await click('#index-toggle');
+  assert.equal(await evaluate('document.querySelector("#index-panel").hidden'), true);
+  await click('#index-toggle');
+  assert.equal(await evaluate('document.querySelector("#index-panel").hidden'), false);
+  const detailsToggled = await evaluate(`(() => {const group=document.querySelector('#index-nav details'); const before=group.open;group.querySelector('summary').click();return group.open!==before;})()`);
+  assert.equal(detailsToggled, true);
+  await click('#fullscreen-toggle');
+  assert.equal(await evaluate('Boolean(document.fullscreenElement)'), true);
+  await click('#fullscreen-toggle');
+  assert.equal(await evaluate('Boolean(document.fullscreenElement)'), false);
+
+  // Check real layout dimensions and text cells, including off-screen tables
+  // in the continuous document. This catches overflow even if CSS clips it.
+  const measure = `(() => {
+    const pane = document.getElementById('reading-pane');
+    const doc = document.getElementById('srd-document');
+    const nav = document.getElementById('index-nav');
+    const wrappers = [...document.querySelectorAll('.table-wrap')];
+    return {
+      width: innerWidth, scale: document.getElementById('font-value').textContent,
+      index: document.body.dataset.indexOpen,
+      stacked: wrappers.filter(t=>t.classList.contains('is-stacked')).length,
+      horizontal: Math.max(document.documentElement.scrollWidth-document.documentElement.clientWidth, pane.scrollWidth-pane.clientWidth, doc.scrollWidth-doc.clientWidth, nav.scrollWidth-nav.clientWidth),
+      tables: wrappers.filter(t=>t.scrollWidth>t.clientWidth+1).map(t=>[t.clientWidth,t.scrollWidth,t.querySelector('th')?.textContent]),
+      cells: [...document.querySelectorAll('.cell-value')].filter(e=>e.clientWidth>1&&e.scrollWidth>e.clientWidth+1).slice(0,5).map(e=>[e.textContent.slice(0,52),e.clientWidth,e.scrollWidth])
+    };
+  })()`;
+  const layouts = [];
+  for (const width of [1440, 1024, 760, 500, 360, 320, 280]) {
+    await viewport(width, 900);
+    for (const desired of [80, 100, 150, 200]) {
+      await setScale(desired);
+      for (const open of [false, true]) {
+        await setIndex(open);
+        layouts.push(await evaluate(measure));
+      }
+    }
+    console.log(`Checked ${width}px wide`);
+  }
+  const failures = layouts.filter(layout => layout.horizontal > 1 || layout.tables.length || layout.cells.length);
+  if (screenshots) writeFileSync(path.join(screenshots, 'layout-results.json'), JSON.stringify(layouts, null, 2));
+  assert.equal(failures.length, 0, `Horizontal overflow: ${JSON.stringify(failures.slice(0, 5))}`);
+  console.log(`Verified ${layouts.length} viewport, font and index combinations`);
+  await viewport(360, 800);
+  await setScale(100);
+  await setIndex(false);
+  await evaluate(`if(document.documentElement.dataset.theme==='dark')document.getElementById('theme-toggle').click()`);
+  await navigate(weapon);
+  await screenshot('mobile-weapons');
+  await click('#index-toggle');
+  await screenshot('mobile-index');
+  await evaluate(`document.getElementById('index-scrim').click()`);
+  assert.equal(await evaluate('document.getElementById("index-panel").hidden'), true);
+  const external = requests.filter(url => /^https?:/.test(url));
+  assert.deepEqual(external, [], 'The offline reader made a network request');
+  assert.deepEqual(errors, [], 'Browser errors');
+  console.log('Offline navigation, index, theme, font, fullscreen and responsive tables verified.');
+}
+
+(async () => {
+  try { await run(); }
+  catch (error) { console.error(error.stack); if (stderr) console.error(stderr.slice(-1200)); process.exitCode = 1; }
+  finally {
+    if (!browserExited) {
+      try { await send('Browser.close'); } catch { browser.kill(); }
+      await delay(300);
+      if (!browserExited) browser.kill();
+    }
+    try { rmSync(profile, { recursive: true, force: true }); } catch { /* The browser may still be closing its temporary profile. */ }
+  }
+})();
