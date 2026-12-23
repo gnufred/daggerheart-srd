@@ -61,6 +61,13 @@ class Run:
     link: Link | None = None
 
 
+@dataclass(frozen=True)
+class Glyph:
+    text: str
+    origin: tuple[float, float]
+    bbox: Box
+
+
 @dataclass
 class Node:
     tag: str
@@ -267,30 +274,31 @@ class PdfSource:
                 self.artifacts[page].append("".join(artifact_chars))
 
     def _add_run(self, ref: Ref, chars: list, span: dict) -> None:
-        # Split only at a change in link target. Exact glyph coordinates and
-        # metrics from the original extraction establish the inline formatting.
+        # Normalize complete physical glyphs before applying link geometry.
+        # Unicode continuations of a ligature have zero-width bounding boxes,
+        # so splitting individual characters first can break a linked word.
+        glyphs = self._normalize_glyphs(chars)
         fragments = []
         current = []
         previous_link = None
-        for char in chars:
-            link = next((item for item in self.links[ref[0]] if intersects_text(char[3], item.rect)), None)
+        for glyph in glyphs:
+            link = next((item for item in self.links[ref[0]] if intersects_text(glyph.bbox, item.rect)), None)
             if current and link != previous_link:
                 fragments.append((current, previous_link))
                 current = []
-            current.append(char)
+            current.append(glyph)
             previous_link = link
         if current:
             fragments.append((current, previous_link))
+        style = Style(span["font"], round(span["size"], 2), tuple(round(value * 255) for value in span["color"][:3]))
         for fragment, link in fragments:
-            text = self._normalize_glyphs(fragment)
-            if not text:
-                continue
-            style = Style(span["font"], round(span["size"], 2), tuple(round(value * 255) for value in span["color"][:3]))
-            box = union([tuple(char[3]) for char in fragment])
-            self.runs[ref].append(Run(text, style, ref, box, fragment[0][2][1], fragment[0][2][0], box[2], abs(span["dir"][0]) < 0.9, link))
+            text = "".join(glyph.text for glyph in fragment)
+            box = union([glyph.bbox for glyph in fragment])
+            x, y = fragment[0].origin
+            self.runs[ref].append(Run(text, style, ref, box, y, x, box[2], abs(span["dir"][0]) < 0.9, link))
 
-    def _normalize_glyphs(self, chars: list) -> str:
-        result = []
+    def _normalize_glyphs(self, chars: list) -> list[Glyph]:
+        result: list[Glyph] = []
         ligature_right = None
         for index, (codepoint, glyph, origin, bbox) in enumerate(chars):
             # InDesign adds apparent spaces *inside* the glyph bounds of some
@@ -303,18 +311,26 @@ class PdfSource:
                 expanded = codepoint in LIGATURES or (index + 1 < len(chars) and chars[index + 1][1] == -1)
                 ligature_right = bbox[2] if expanded else None
             if codepoint in PRIVATE_GLYPHS:
-                result.append(PRIVATE_GLYPHS[codepoint])
+                text = PRIVATE_GLYPHS[codepoint]
                 self.corrections["private_glyphs"] += 1
             elif codepoint in LIGATURES:
-                result.append(LIGATURES[codepoint])
+                text = LIGATURES[codepoint]
                 self.corrections["ligature_codepoints"] += 1
             elif codepoint == 0x00AD:
                 self.corrections["discretionary_hyphens"] += 1
+                continue
             else:
                 if 0xE000 <= codepoint <= 0xF8FF or codepoint == 0xFFFD:
                     raise ValueError(f"Unhandled PDF glyph U+{codepoint:04X}")
-                result.append(chr(codepoint))
-        return "".join(result)
+                text = chr(codepoint)
+            if glyph == -1:
+                if not result or result[-1].origin != tuple(origin):
+                    raise ValueError(f"PDF ligature continuation has no matching glyph at {origin}")
+                primary = result[-1]
+                result[-1] = Glyph(primary.text + text, primary.origin, primary.bbox)
+            else:
+                result.append(Glyph(text, tuple(origin), tuple(bbox)))
+        return result
 
     def _verify_structure_coverage(self) -> None:
         refs = Counter(self.tree.refs)

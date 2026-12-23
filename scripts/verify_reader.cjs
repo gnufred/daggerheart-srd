@@ -196,6 +196,38 @@ async function run() {
     console.log(`Verified ${lists.rows} list items at ${label}`);
   };
   await checkLists('desktop width');
+  const splitLinkedWords = await evaluate(`(() => {
+    const failures = [];
+    for (const unit of document.querySelectorAll('#srd-document [data-source-unit]')) {
+      if (!unit.querySelector('a[href]')) continue;
+      const walker = document.createTreeWalker(unit, NodeFilter.SHOW_TEXT);
+      let previous = null;
+      let text;
+      while (text = walker.nextNode()) {
+        if (!text.data) continue;
+        const href = text.parentElement.closest('a')?.getAttribute('href') || null;
+        if (previous && previous.href !== href && /\\p{L}$/u.test(previous.text) && /^\\p{L}/u.test(text.data)) {
+          failures.push(unit.textContent.trim().slice(0, 100));
+          break;
+        }
+        previous = { text: text.data, href };
+      }
+    }
+    return failures;
+  })()`);
+  assert.deepEqual(splitLinkedWords, [], 'A link must not split a printed word');
+  const griffin = await evaluate(`(() => {
+    const heading = [...document.querySelectorAll('.stat-name')].find(element=>element.textContent.trim()==='GRIFFIN');
+    if (!heading) return null;
+    const href = '#'+heading.id;
+    const body = [...document.querySelectorAll('.list-content')].find(element=>[...element.querySelectorAll('a')].some(link=>link.getAttribute('href')===href));
+    return { id: heading.id, label: body?.textContent.trim(), links: [...(body?.querySelectorAll('a') || [])].map(link=>({ text: link.textContent, href: link.getAttribute('href') })) };
+  })()`);
+  if (griffin) {
+    assert.equal(griffin.label, 'Griffin');
+    assert.deepEqual(griffin.links, [{ text: 'Griffin', href: '#' + griffin.id }]);
+    console.log('Verified the complete Griffin link');
+  }
   const checkEmptyCellFills = async label => {
     const result = await evaluate(`(() => {
       function hasSourceFill(element) {
@@ -256,6 +288,16 @@ async function run() {
   await screenshot('desktop-weapons');
   await click('#theme-toggle');
   assert.equal(await evaluate('document.documentElement.dataset.theme'), 'dark');
+  if (griffin) {
+    const linkSelector = `.list-content a[href="#${griffin.id}"]`;
+    if (screenshots) {
+      await evaluate(`(() => {const link=document.querySelector(${JSON.stringify(linkSelector)});const pane=document.getElementById('reading-pane');pane.scrollTop+=link.getBoundingClientRect().top-pane.getBoundingClientRect().top-105;})()`);
+      await screenshot('dark-griffin-link');
+    }
+    await evaluate(`document.querySelector(${JSON.stringify(linkSelector)}).click()`);
+    await delay(120);
+    assert.equal(await evaluate('location.hash'), '#' + griffin.id);
+  }
   await checkEmptyCellFills('dark desktop theme');
   if (screenshots) {
     await evaluate(`(() => {const row=[...document.querySelectorAll('.rules-table tr')].find(row=>row.cells[0]?.textContent.trim()==='Leather Apron');if(!row)return;const pane=document.getElementById('reading-pane');pane.scrollTop+=row.getBoundingClientRect().top-pane.getBoundingClientRect().top-105;})()`);
