@@ -41,7 +41,7 @@ Run the browser checks with Node.js and an installed Chromium-compatible browser
 CHROME_BIN=/path/to/chromium node scripts/verify_reader.cjs daggerheart-srd-2.0.html
 ```
 
-The verifier opens the file with browser network emulation offline, checks the inventory, exact light-theme source colors, and interaction controls, and measures 56 combinations of viewport width, font size, and sidebar state. It uses Chromium's own sandbox by default.
+The verifier opens the file with browser network emulation offline, checks the inventory, exact light-theme source colors, interaction controls, and bullet alignment, and measures 56 combinations of viewport width, font size, and sidebar state. It uses Chromium's own sandbox by default.
 
 ## Add a future SRD version
 
@@ -63,6 +63,8 @@ The verifier opens the file with browser network emulation offline, checks the i
 The current PDF contains 224 pages, 18,940 marked references, 51 tagged tables, 311 stat block figures, and 10 domain illustrations. The extractor reads all marked content, including text inside figures, and compares the entire original glyph sequence with the marked copy. It retains each source reference in HTML metadata so a reader unit can be traced back to the original page and MCID.
 
 Reflow normalizes layout whitespace, joins printed lines, translates the PDF's private-use oldstyle digits and arrow to readable Unicode, expands ligatures, and removes overlapping placeholder spaces inside ligatures. The repeated running footer and printed page numbers are represented by page anchors and source-page metadata. The original contents entries and printed page references remain part of the reader. The six trait groups in the Difficulty Benchmarks table become six captioned tables so every original value and label stays readable on narrow screens.
+
+Render the source's 940 tagged list items and 56 additional printed bullets as semantic lists with a separate marker and text column. The additional bullets come from the Combat Wheelchair examples and environment stat blocks whose PDF tags describe ordinary paragraphs or figures. The reader keeps wrapped text aligned with the start of each bullet's body.
 
 The source PDF may contain misspellings or inconsistent capitalization. Preserve the source wording. The audit checks non-whitespace characters and the exact bold/italic character sequences, requires every structure reference to be consumed once, and checks generated HTML text units and anchor targets. Resolve future extraction discrepancies against the source and record any verified glyph or layout correction.
 

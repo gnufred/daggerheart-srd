@@ -145,6 +145,57 @@ async function run() {
     assert.equal(inventory.statBlocks, audit.stat_blocks);
     assert.equal(inventory.illustrations, audit.source_illustrations);
   }
+  const checkLists = async label => {
+    const lists = await evaluate(`(() => {
+      const doc = document.getElementById('srd-document');
+      const rows = [...doc.querySelectorAll('.srd-list .list-row')];
+      function firstTextRect(element) {
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+        let text;
+        while (text = walker.nextNode()) {
+          const start = text.data.search(/\\S/);
+          if (start >= 0) {
+            const range = document.createRange();
+            range.setStart(text, start);
+            range.setEnd(text, start + 1);
+            return range.getBoundingClientRect();
+          }
+        }
+        return null;
+      }
+      const invalid = [];
+      for (const row of rows) {
+        const marker = row.querySelector(':scope > .list-marker');
+        const body = row.querySelector(':scope > .list-content');
+        if (!marker || !body || row.parentElement.tagName !== 'LI') {
+          invalid.push(row.textContent.slice(0, 100));
+          continue;
+        }
+        const a = firstTextRect(marker);
+        const b = firstTextRect(body);
+        const markerBox = marker.getBoundingClientRect();
+        const bodyBox = body.getBoundingClientRect();
+        const tolerance = parseFloat(getComputedStyle(row).fontSize) * 0.35;
+        if (!a || !b || Math.abs(a.top - b.top) > tolerance || markerBox.right > bodyBox.left + 1 || bodyBox.width <= 0 || body.scrollWidth > body.clientWidth + 1) {
+          invalid.push(row.textContent.slice(0, 100));
+        }
+      }
+      const orphaned = [...doc.querySelectorAll('p')].filter(p=>/^[•◦]\\s*/.test(p.textContent.trim())).map(p=>p.textContent.slice(0,100));
+      const nested = [...doc.querySelectorAll('.srd-list li > .srd-list')];
+      const misnested = nested.filter(list=>{
+        const parent = list.parentElement.querySelector(':scope > .list-row .list-marker');
+        const child = list.querySelector(':scope > li > .list-row .list-marker');
+        return !parent || !child || child.getBoundingClientRect().left <= parent.getBoundingClientRect().left;
+      }).map(list=>list.textContent.trim().slice(0,100));
+      return { rows: rows.length, invalid, orphaned, misnested };
+    })()`);
+    if (audit) assert.equal(lists.rows, audit.rendered_list_items ?? audit.list_items);
+    assert.deepEqual(lists.orphaned, [], `${label}: bullet paragraphs outside a list`);
+    assert.deepEqual(lists.invalid, [], `${label}: misaligned or clipped list items`);
+    assert.deepEqual(lists.misnested, [], `${label}: nested lists are misaligned`);
+    console.log(`Verified ${lists.rows} list items at ${label}`);
+  };
+  await checkLists('desktop width');
   const palette = await evaluate(`(() => {
     function rgb(hex) { return 'rgb('+[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)).join(', ')+')'; }
     return [...document.querySelectorAll('[class*="source-fill-"]')].every(e=>{
@@ -217,12 +268,16 @@ async function run() {
   if (screenshots) writeFileSync(path.join(screenshots, 'layout-results.json'), JSON.stringify(layouts, null, 2));
   assert.equal(failures.length, 0, `Horizontal overflow: ${JSON.stringify(failures.slice(0, 5))}`);
   console.log(`Verified ${layouts.length} viewport, font and index combinations`);
+  await setIndex(false);
+  await checkLists('280px width and 200% font size');
   await viewport(360, 800);
   await setScale(100);
   await setIndex(false);
   await evaluate(`if(document.documentElement.dataset.theme==='dark')document.getElementById('theme-toggle').click()`);
   await navigate(weapon);
   await screenshot('mobile-weapons');
+  await evaluate(`(() => {const e=document.querySelector('.stat-list .list-row');if(!e)return;const pane=document.getElementById('reading-pane');pane.scrollTop+=e.getBoundingClientRect().top-pane.getBoundingClientRect().top-50;})()`);
+  await screenshot('mobile-stat-bullets');
   await click('#index-toggle');
   await screenshot('mobile-index');
   await evaluate(`document.getElementById('index-scrim').click()`);

@@ -180,6 +180,14 @@ def combine_text(parts: list[RichText]) -> RichText:
     return compact(pieces)
 
 
+def split_bullet(text: RichText) -> tuple[RichText, RichText] | None:
+    """Keep the source bullet and the body as separate, styled text runs."""
+    match = re.match(r"^([•◦])\s*(?=\S)", text.plain)
+    if match is None:
+        return None
+    return text.slice(0, 1), text.slice(match.end(), len(text.plain))
+
+
 @dataclass
 class Heading:
     title: str
@@ -508,6 +516,7 @@ class ContentAudit:
         self.empty_separator_cells = 0
         self.profiles = 0
         self.list_items = 0
+        self.additional_bullet_items = 0
         self.table_fill_colors: set[Rgb] = set()
 
     def unit(self, refs: tuple[Ref, ...], content: RichText) -> str:
@@ -576,6 +585,8 @@ class ContentAudit:
             "stat_blocks": self.profiles,
             "source_illustrations": len(self.figures),
             "list_items": self.list_items,
+            "additional_bullet_items": self.additional_bullet_items,
+            "rendered_list_items": self.list_items + self.additional_bullet_items,
             "index_headings": len(list(LinkResolver.walk(headings))),
             "source_links": source_links,
             "source_links_rendered": len(resolver.resolved),
@@ -827,6 +838,24 @@ class Renderer:
     def list_block(self, block: Block) -> str:
         return self.render_list(block.node)
 
+    def list_item(self, marker: RichText, body: RichText, attrs: str = "", anchors: str = "", children: str = "") -> str:
+        return (
+            f'<li><div class="list-row"{attrs}><span class="list-marker" aria-hidden="true">{inline(marker, self.links)}</span> '
+            f'<div class="list-content">{anchors}{inline(body, self.links)}</div></div>{children}</li>'
+        )
+
+    @staticmethod
+    def list_container(rows: list[str], markers: list[str], extra_class: str = "") -> str:
+        ordered = bool(markers) and all(re.fullmatch(r"\d+\.", marker) for marker in markers)
+        nested = bool(markers) and all(marker == "◦" for marker in markers)
+        tag = "ol" if ordered else "ul"
+        classes = ["srd-list"]
+        if nested:
+            classes.append("nested-list")
+        if extra_class:
+            classes.append(extra_class)
+        return f'<{tag} class="{" ".join(classes)}" role="list">\n' + "\n".join(rows) + f"\n</{tag}>"
+
     def render_list(self, node: Node) -> str:
         rows = []
         markers = []
@@ -841,15 +870,25 @@ class Renderer:
             attrs, anchors = self.annotate(item_text, content)
             self.audit.list_items += 1
             child_lists = "".join(self.render_list(child) for child in item.nodes if child.tag == "L")
-            rows.append(
-                f'<li><div class="list-row"{attrs}><span class="list-marker" aria-hidden="true">{inline(marker, self.links)}</span> '
-                f'<div class="list-content">{anchors}{inline(body, self.links)}</div></div>{child_lists}</li>'
-            )
-        ordered = markers and all(re.fullmatch(r"\d+\.", marker) for marker in markers)
-        nested = markers and all(marker == "◦" for marker in markers)
-        tag = "ol" if ordered else "ul"
-        css = "srd-list nested-list" if nested else "srd-list"
-        return f'<{tag} class="{css}">\n' + "\n".join(rows) + f"\n</{tag}>"
+            rows.append(self.list_item(marker, body, attrs, anchors, child_lists))
+        return self.list_container(rows, markers)
+
+    @staticmethod
+    def is_bullet_paragraph(block: Block) -> bool:
+        # Some printed bullets are tagged as ordinary PDF paragraphs. Preserve
+        # them as list items while leaving heading symbols and prose intact.
+        return block.heading is None and block.tag not in {"L", "Table", "TOC", "Figure"} and split_bullet(block.text) is not None
+
+    def bullet_paragraphs(self, blocks: list[Block]) -> str:
+        rows = []
+        markers = []
+        for block in blocks:
+            marker, body = split_bullet(block.text)
+            attrs, anchors = self.annotate(block.node, block.text)
+            rows.append(self.list_item(marker, body, attrs, anchors))
+            markers.append(marker.plain)
+            self.audit.additional_bullet_items += 1
+        return self.list_container(rows, markers)
 
     def table(self, block: Block) -> str:
         self.audit.table_count += 1
@@ -1032,11 +1071,24 @@ class Renderer:
                 result.append(f'<p>{inline(paragraph, self.links)}</p>')
             result.append("</div>")
         result.append(f'<h5 class="stat-features">{inline(feature_label, self.links)}</h5>')
+        bullet_rows = []
+        bullet_markers = []
         for feature in features:
+            bullet = split_bullet(feature)
+            if bullet is not None:
+                marker, body = bullet
+                bullet_rows.append(self.list_item(marker, body))
+                bullet_markers.append(marker.plain)
+                self.audit.additional_bullet_items += 1
+                continue
+            if bullet_rows:
+                result.append(self.list_container(bullet_rows, bullet_markers, "stat-list"))
+                bullet_rows = []
+                bullet_markers = []
             css = "stat-question" if all(piece.style.italic for piece in feature.pieces if piece.text.strip()) else "stat-feature"
-            if feature.plain.startswith(("•", "◦")):
-                css += " stat-bullet"
             result.append(f'<p class="{css}">{inline(feature, self.links)}</p>')
+        if bullet_rows:
+            result.append(self.list_container(bullet_rows, bullet_markers, "stat-list"))
         result.append("</section>")
         return "\n".join(result)
 
@@ -1063,6 +1115,13 @@ class Renderer:
                 result.append('<section class="cover">')
                 result.extend(self.render_block(item) for item in self.blocks[index:end])
                 result.append("</section>")
+                index = end
+                continue
+            if self.is_bullet_paragraph(block):
+                end = index + 1
+                while end < len(self.blocks) and self.is_bullet_paragraph(self.blocks[end]):
+                    end += 1
+                result.append(self.bullet_paragraphs(self.blocks[index:end]))
                 index = end
                 continue
             if block.tag.startswith("Callout_1"):

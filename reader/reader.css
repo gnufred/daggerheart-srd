@@ -211,6 +211,7 @@ body[data-index-open="false"] .app-body { grid-template-columns: minmax(0, 1fr);
 .srd-list .list-marker { min-width: 1.05em; text-align: center; }
 .srd-list .list-content { min-width: 0; }
 .srd-list.nested-list { padding-inline-start: 1.4em; }
+.srd-list.stat-list { padding-inline-start: .8em; margin: .4em 0 .65em; }
 .callout { background: var(--callout); border-block: 1px solid var(--border); padding: .95em 1.15em .7em; margin: 1.25em 0; }
 #srd-document .callout-heading { font-size: 1.04em; margin-top: .7em; }
 #srd-document .callout-heading:first-child { margin-top: 0; }
@@ -259,7 +260,6 @@ body[data-index-open="false"] .app-body { grid-template-columns: minmax(0, 1fr);
 #srd-document .stat-features { font-size: 1.03em; margin: .65em 0 .35em; }
 #srd-document .stat-feature { margin: .3em 0 .65em; }
 #srd-document .stat-question { margin: .2em 0 .7em .7em; }
-#srd-document .stat-bullet { padding-left: .8em; }
 #srd-document .stat-block p:last-child { margin-bottom: 0; }
 
 .status-message { position: fixed; z-index: 40; bottom: 1rem; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 2rem); background: var(--band); color: var(--inverse-ink); border: 1px solid var(--border); border-radius: 6px; padding: .65rem .9rem; font-size: .85rem; }
