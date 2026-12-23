@@ -11,6 +11,8 @@
   "responsive_tables": 56,
   "source_table_cells": 4009,
   "rendered_table_cells": 3979,
+  "rendered_empty_cells": 2,
+  "rendered_empty_cells_with_fill": 1,
   "empty_layout_cells": 30,
   "stat_blocks": 311,
   "source_illustrations": 10,
@@ -271,5 +273,5 @@
     "internal anchors resolve"
   ],
   "version": "2.0",
-  "html_sha256": "22da7f25625eac2ca7e549192bad1e4d8a4456f8f7708f3f834ce7563f9772a2"
+  "html_sha256": "e5a74d3717382aba6ac56fef5d9a2e3cfd20be9dcedd3894644d8d99f7d2470d"
 }

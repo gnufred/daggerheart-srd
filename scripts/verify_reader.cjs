@@ -196,6 +196,44 @@ async function run() {
     console.log(`Verified ${lists.rows} list items at ${label}`);
   };
   await checkLists('desktop width');
+  const checkEmptyCellFills = async label => {
+    const result = await evaluate(`(() => {
+      function hasSourceFill(element) {
+        return [...element.classList].some(name => name.startsWith('source-fill-'));
+      }
+      function background(element) {
+        for (let target = element; target; target = target.parentElement) {
+          const color = getComputedStyle(target).backgroundColor;
+          if (color !== 'rgba(0, 0, 0, 0)' && color !== 'transparent') return color;
+        }
+        return 'transparent';
+      }
+      let empty = 0;
+      let filled = 0;
+      const failures = [];
+      for (const row of document.querySelectorAll('.rules-table tr')) {
+        const cells = [...row.cells];
+        const populated = cells.filter(cell => cell.querySelector('.cell-value').textContent.trim());
+        const backgrounds = new Set(populated.map(background));
+        const blanks = cells.filter(cell => !cell.querySelector('.cell-value').textContent.trim());
+        for (const cell of blanks) {
+          empty++;
+          if (hasSourceFill(row) || hasSourceFill(cell)) filled++;
+          if (backgrounds.size === 1 && !hasSourceFill(cell) && background(cell) !== [...backgrounds][0]) {
+            failures.push(row.textContent.trim().slice(0, 100));
+          }
+        }
+      }
+      return { empty, filled, failures };
+    })()`);
+    if (audit?.rendered_empty_cells !== undefined) {
+      assert.equal(result.empty, audit.rendered_empty_cells);
+      assert.equal(result.filled, audit.rendered_empty_cells_with_fill);
+    }
+    assert.deepEqual(result.failures, [], `${label}: empty cells interrupt uniform row backgrounds`);
+    console.log(`Verified ${result.empty} empty table cells in ${label}`);
+  };
+  await checkEmptyCellFills('light desktop theme');
   const palette = await evaluate(`(() => {
     function rgb(hex) { return 'rgb('+[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)).join(', ')+')'; }
     return [...document.querySelectorAll('[class*="source-fill-"]')].every(e=>{
@@ -218,6 +256,11 @@ async function run() {
   await screenshot('desktop-weapons');
   await click('#theme-toggle');
   assert.equal(await evaluate('document.documentElement.dataset.theme'), 'dark');
+  await checkEmptyCellFills('dark desktop theme');
+  if (screenshots) {
+    await evaluate(`(() => {const row=[...document.querySelectorAll('.rules-table tr')].find(row=>row.cells[0]?.textContent.trim()==='Leather Apron');if(!row)return;const pane=document.getElementById('reading-pane');pane.scrollTop+=row.getBoundingClientRect().top-pane.getBoundingClientRect().top-105;})()`);
+    await screenshot('dark-empty-table-cell');
+  }
   await navigate(stat);
   await screenshot('desktop-dark-stat');
   assert.equal(await evaluate(`document.querySelector('a[data-section="${stat}"]').getAttribute('aria-current')`), 'location');
@@ -270,10 +313,12 @@ async function run() {
   console.log(`Verified ${layouts.length} viewport, font and index combinations`);
   await setIndex(false);
   await checkLists('280px width and 200% font size');
+  await checkEmptyCellFills('dark stacked tables at 280px');
   await viewport(360, 800);
   await setScale(100);
   await setIndex(false);
   await evaluate(`if(document.documentElement.dataset.theme==='dark')document.getElementById('theme-toggle').click()`);
+  await checkEmptyCellFills('light stacked tables at 360px');
   await navigate(weapon);
   await screenshot('mobile-weapons');
   await evaluate(`(() => {const e=document.querySelector('.stat-list .list-row');if(!e)return;const pane=document.getElementById('reading-pane');pane.scrollTop+=e.getBoundingClientRect().top-pane.getBoundingClientRect().top-50;})()`);

@@ -8,6 +8,7 @@ This repository builds one portable, offline HTML reader per Daggerheart SRD ver
 - Preserve the original wording, punctuation, inline bold and italic emphasis, and light-theme color palette. Use corresponding readable colors for the dark theme. Preserve source-specific heading and callout styling and the printed table cell fills. The font stacks support the source typefaces when installed and use local sans and serif alternatives otherwise.
 - Keep one continuous reading column. The nested left index must expand and collapse, and users must be able to hide the whole index, change the reading font size, change theme, and enter and exit fullscreen.
 - Keep tables responsive at narrow and wide screen widths, including large font settings. When a table grid becomes too wide, show each row as an entry with its original column labels and associated values. Preserve merged-cell relationships. Avoid horizontal scrolling.
+- Apply the original uniform row fill across every cell, including empty values that have no PDF text position to sample. Preserve any explicit individual cell fills and the original blank values.
 - Keep the runtime deliverable as one `.html` file. Embed scripts, styles, and illustrations in the document. Use local browser font stacks and avoid network dependencies or a local server. Preserve source link targets.
 
 ## Project layout
@@ -41,7 +42,7 @@ Run the browser checks with Node.js and an installed Chromium-compatible browser
 CHROME_BIN=/path/to/chromium node scripts/verify_reader.cjs daggerheart-srd-2.0.html
 ```
 
-The verifier opens the file with browser network emulation offline, checks the inventory, exact light-theme source colors, interaction controls, and bullet alignment, and measures 56 combinations of viewport width, font size, and sidebar state. It uses Chromium's own sandbox by default.
+The verifier opens the file with browser network emulation offline, checks the inventory, exact light-theme source colors, empty table cell fills, interaction controls, and bullet alignment, and measures 56 combinations of viewport width, font size, and sidebar state. It uses Chromium's own sandbox by default.
 
 ## Add a future SRD version
 

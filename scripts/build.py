@@ -513,6 +513,8 @@ class ContentAudit:
         self.rendered_tables = 0
         self.table_cells = 0
         self.rendered_cells = 0
+        self.rendered_empty_cells = 0
+        self.rendered_empty_cells_with_fill = 0
         self.empty_separator_cells = 0
         self.profiles = 0
         self.list_items = 0
@@ -581,6 +583,8 @@ class ContentAudit:
             "responsive_tables": self.rendered_tables,
             "source_table_cells": self.table_cells,
             "rendered_table_cells": self.rendered_cells,
+            "rendered_empty_cells": self.rendered_empty_cells,
+            "rendered_empty_cells_with_fill": self.rendered_empty_cells_with_fill,
             "empty_layout_cells": self.empty_separator_cells,
             "stat_blocks": self.profiles,
             "source_illustrations": len(self.figures),
@@ -964,14 +968,22 @@ class Renderer:
         return "\n".join(result)
 
     def table_row(self, row: list[TableCell], serial: int, labels: list[str], *, header: bool = False, repeated: bool = False) -> str:
-        uniform_fill = len({cell.fill for cell in row}) == 1
-        row_fill = self.fill_class(row[0].fill) if uniform_fill and row else ""
+        # An empty PDF cell has no glyph position from which to sample a fill.
+        # Use the known cells to establish a uniform row's background, keeping
+        # explicit individual fills when the source uses mixed backgrounds.
+        known_fills = {cell.fill for cell in row if not cell.text.empty or cell.fill is not None}
+        uniform_fill = len(known_fills) == 1
+        row_fill = self.fill_class(next(iter(known_fills))) if uniform_fill else ""
         row_class = ("repeat-header" if repeated else "") + row_fill
         result = [f'<tr class="{row_class.strip()}">' if row_class.strip() else "<tr>"]
         column = 0
         for cell in row:
             attrs, anchors = self.annotate(cell.node, cell.text)
             self.audit.rendered_cells += 1
+            if cell.text.empty:
+                self.audit.rendered_empty_cells += 1
+                if row_fill or cell.fill is not None:
+                    self.audit.rendered_empty_cells_with_fill += 1
             colspan = cell.node.colspan
             span = f' colspan="{colspan}"' if colspan > 1 else ""
             label_parts = list(dict.fromkeys(labels[column:column + colspan]))
