@@ -734,7 +734,8 @@ class Renderer:
                 result.append(f'<span id="page-{page}" class="page-anchor" aria-hidden="true"></span>')
         return "".join(result)
 
-    def annotate(self, node: Node, text: RichText, reordered: bool = False) -> tuple[str, str]:
+    def annotate(self, node: Node, text: RichText, reordered: bool = False,
+                 displayed: RichText | None = None) -> tuple[str, str]:
         # The reflow operation may normalize whitespace. Every other character
         # and its emphasis must still be accounted for from the original spans.
         original = self.source.runs_for(node.refs)
@@ -748,7 +749,7 @@ class Renderer:
         compare = Counter if reordered else lambda value: value
         if compare(original_text) != compare(actual_text) or any(compare(expected) != compare(actual) for expected, actual in zip(source_styles, actual_styles)):
             raise ValueError(f"Reflow changed source characters or emphasis on page {node.first_page}: {original_text[:120]!r} vs {actual_text[:120]!r}")
-        return self.audit.unit(node.refs, text), self.anchors(node.refs)
+        return self.audit.unit(node.refs, text if displayed is None else displayed), self.anchors(node.refs)
 
     def text_block(self, block: Block) -> str:
         node, text, tag = block.node, block.text, block.tag
@@ -816,26 +817,21 @@ class Renderer:
         for item in block.node.nodes:
             runs = sorted(self.source.runs_for(item.refs), key=lambda run: run.x_start)
             text = reflow(runs)
-            attrs, anchors = self.annotate(item, text, reordered=True)
             match = re.match(r"^(.*?)(\s*\.{2,}\s*)(\d+)\s*$", text.plain)
             if match is None:
                 raise ValueError(f"Could not parse contents entry: {text.plain!r}")
             label = text.slice(0, match.end(1))
-            leader = text.slice(match.start(2), match.end(2))
-            number = text.slice(match.start(3), match.end(3))
-            # Keep each genuine source contents entry, including its printed page
-            # number. The leader dots are decorative and can shrink at any width.
+            attrs, anchors = self.annotate(item, text, reordered=True, displayed=label)
+            number = match[3]
             row_links = list(dict.fromkeys(run.link for run in runs if run.link is not None))
-            heading = self.links.find_heading(label.plain, int(number.plain))
-            href = f"#{heading.id}" if heading else f"#page-{number.plain}"
+            heading = self.links.find_heading(label.plain, int(number))
+            href = f"#{heading.id}" if heading else f"#page-{number}"
             for link in row_links:
                 self.links.resolved[link] = href
             entry_class = "toc-entry toc-major" if any(piece.style.bold for piece in label.pieces) else "toc-entry"
             entries.append(
                 f'<li class="{entry_class}"{attrs}>{anchors}<a class="toc-label" href="{href}">'
-                f'{inline(label.without_links(), self.links)}</a><span class="toc-leader" aria-hidden="true">'
-                f'{inline(leader.without_links(), self.links)}</span><a class="toc-page" href="{href}" aria-label="Source page {number.plain}">'
-                f'{inline(number.without_links(), self.links)}</a></li>'
+                f'{inline(label.without_links(), self.links)}</a></li>'
             )
         return '<ol class="source-toc">\n' + "\n".join(entries) + "\n</ol>"
 
