@@ -4,7 +4,7 @@ This repository builds a portable, offline English reader for each Daggerheart S
 
 ## Independent French translation
 
-Read [DICTIONARY.md](DICTIONARY.md) before translating, reviewing French text, or changing terminology. English is the primary language. French is an independent translation of the corresponding English SRD. The reader currently builds English only. The dictionary is an editorial reference and does not change the generated reader.
+Read [DICTIONARY.md](DICTIONARY.md) before translating, reviewing French text, or changing terminology. English is the primary language. French is an independent translation of the corresponding English SRD. The French build uses the verified English reader and a versioned catalog. The dictionary is an editorial reference.
 
 ### Sources and terminology
 
@@ -107,3 +107,5 @@ From this repository, run `python scripts/catalog.py` after verifying English. I
 - Draft in reading order. Commit significant checkpoints locally. Keep previews, scratch notes and the entire unfinished translation off the public site. Finish the whole draft before independent review.
 - Use a new sub-agent with no inherited conversation or translation rationale to review the completed draft. Read the French first and compare the understood meaning, tone and mechanics to the English. Flag calques and misleading wording even when the numbers match. Record passage IDs, severity, explanation and proposed wording. Fix issues and independently recheck revisions. Track findings and review coverage of the exact current text, including sections with no issues.
 - Only publish when the full edition has passed independent review and both offline and hosted checks. Serve English by default at https://gnufred.dev/daggerheart-srd/ with section-preserving language links online only. Provide separate English and French downloads without a switch or ZIP.
+
+Use `python scripts/localize.py --preview` to rebuild the local pilot in `.local/daggerheart-srd/`. Review `.local/audit-2.0.fr.json`. Omitting `--preview` requires independently verified translations and no numeric discrepancies. Run `python -m unittest discover -s scripts`, then `CHROME_BIN=/path/to/chrome node scripts/verify_localized.cjs` with Playwright available on Node’s module path. The browser test uses a temporary loopback HTTP server for the two hosted routes after testing both standalone files offline. Keep the existing English checks as well.

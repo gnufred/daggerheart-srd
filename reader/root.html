@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Daggerheart SRD 2.0</title>
+<a href="en/">English</a> · <a href="fr/" lang="fr">Français</a>
+<script>
+  let lang = 'en';
+  try {
+    if (localStorage.getItem('daggerheart-srd-language') === 'fr') lang = 'fr';
+  } catch {}
+  location.replace(lang + '/' + location.search + location.hash);
+</script>
+</html>

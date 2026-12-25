@@ -39,10 +39,10 @@
 {"id":"73.9636.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-2-levels-2-4","refs":["73.9636"],"source":"5692fef0ec3e4e7d8e82","en":"5","retained":"number, dice or symbol"}
 {"id":"73.9637.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-2-levels-2-4","refs":["73.9637","73.9638","73.9639"],"source":"614071d58d463c74c7dc","en":"{1}{2}Resplendent:{/2}{/1} Once per scene when you spend Hope, you can clear an Armor Slot."}
 {"id":"73.9640.minor-heading.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9640"],"source":"0dbeb4701a21f1310763","en":"{1}TIER 3 (LEVELS 5–7){/1}"}
-{"id":"73.9641.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9641"],"source":"6d813af3b1ebed4aadc4","en":"{1}Name{/1}"}
+{"id":"73.9641.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9641"],"source":"6d813af3b1ebed4aadc4","en":"{1}Name{/1}","fr":"{1}Nom{/1}"}
 {"id":"73.9642.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9642","73.9643"],"source":"8a6c4226c7378a7f978d","en":"{1}Base Thresholds{/1}"}
 {"id":"73.9644.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9644","73.9645"],"source":"d43bf6f02857e267206e","en":"{1}Base Score{/1}"}
-{"id":"73.9646.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9646"],"source":"8c84434f388a2a29a7b3","en":"{1}Feature{/1}"}
+{"id":"73.9646.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9646"],"source":"8c84434f388a2a29a7b3","en":"{1}Feature{/1}","fr":"{1}Propriété{/1}"}
 {"id":"73.9647.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9647"],"source":"fd48f7ac3980c5167f84","en":"{1}Advanced Mage Robes{/1}"}
 {"id":"73.9648.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9648"],"source":"c4f91005dc97156b26f0","en":"8 / 22","retained":"number, dice or symbol"}
 {"id":"73.9649.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9649"],"source":"d351b38a67c7a6d023dd","en":"4","retained":"number, dice or symbol"}
@@ -62,11 +62,11 @@
 {"id":"73.9667.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9667"],"source":"32719509222740a46b4a","en":"{1}Advanced Scale Mail Armor{/1}"}
 {"id":"73.9668.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9668"],"source":"55e309d7b59d578bc1ed","en":"13 / 30","retained":"number, dice or symbol"}
 {"id":"73.9669.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9669"],"source":"5692fef0ec3e4e7d8e82","en":"5","retained":"number, dice or symbol"}
-{"id":"73.9670.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9670","73.9671"],"source":"c48bc42b0ede8b6d08ff","en":"{1}{2}Cumbersome:{/2}{/1} −1 to Finesse"}
+{"id":"73.9670.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9670","73.9671"],"source":"c48bc42b0ede8b6d08ff","en":"{1}{2}Cumbersome:{/2}{/1} −1 to Finesse","fr":"{1}{2}Encombrante :{/2}{/1} −1 en Finesse"}
 {"id":"73.9672.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9672"],"source":"1007f4da1395235bd607","en":"{1}Advanced Chainmail Armor{/1}"}
 {"id":"73.9673.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9673"],"source":"2fd9e2f65e4b56c9002b","en":"13 / 31","retained":"number, dice or symbol"}
 {"id":"73.9674.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9674"],"source":"787a37f9b036101b2d25","en":"6","retained":"number, dice or symbol"}
-{"id":"73.9675.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9675","73.9676"],"source":"2c30901616b5c913ab2d","en":"{1}{2}Heavy:{/2}{/1} −1 to Evasion"}
+{"id":"73.9675.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9675","73.9676"],"source":"2c30901616b5c913ab2d","en":"{1}{2}Heavy:{/2}{/1} −1 to Evasion","fr":"{1}{2}Lourde :{/2}{/1} −1 en Esquive"}
 {"id":"73.9677.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9677"],"source":"b05c0d4dfc60083adb08","en":"{1}Advanced Banded Armor{/1}"}
 {"id":"73.9678.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9678"],"source":"c6c22853bf3f7570f62f","en":"15 / 34","retained":"number, dice or symbol"}
 {"id":"73.9679.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9679"],"source":"787a37f9b036101b2d25","en":"6","retained":"number, dice or symbol"}
