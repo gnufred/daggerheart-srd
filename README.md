@@ -1,6 +1,6 @@
 # Online SRD 2.0 (Unofficial)
 
-Download the [standalone HTML reader](./daggerheart-srd-2.0.html) and open it in a browser. It works offline.
+Read the [SRD online](https://gnufred.dev/daggerheart-online-srd-20/) or download the [standalone HTML reader](./daggerheart-srd-2.0.html) to use it offline.
 
 ## Attribution and license
 
