@@ -8,12 +8,13 @@
   "text_bearing_references": 18930,
   "text_units_verified": 8397,
   "source_tables": 51,
-  "responsive_tables": 56,
+  "responsive_tables": 54,
   "source_table_cells": 4009,
-  "rendered_table_cells": 3979,
+  "rendered_table_cells": 3946,
   "rendered_empty_cells": 2,
   "rendered_empty_cells_with_fill": 1,
   "empty_layout_cells": 30,
+  "repeated_loot_header_cells": 33,
   "stat_blocks": 311,
   "source_illustrations": 10,
   "list_items": 940,
@@ -273,5 +274,5 @@
     "internal anchors resolve"
   ],
   "version": "2.0",
-  "html_sha256": "d180de1826ba96978a4d90c277b75a31b29d7861fe15de9358018aa722fe1150"
+  "html_sha256": "f9d31c12b23cf6b881059dff8f129e1a2f586f4043bf6887f2a1bb195ff74eb6"
 }

@@ -22,6 +22,7 @@ from pdf_source import Box, Link, Node, PdfSource, Ref, Rgb, Run, Style
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PDF = ROOT.parent / "pdfs" / "srd-20.pdf"
 SPACE = re.compile(r"\s+")
+LOOT_HEADERS = ["roll", "loot", "description"]
 
 
 def escape(value: str) -> str:
@@ -516,6 +517,7 @@ class ContentAudit:
         self.rendered_empty_cells = 0
         self.rendered_empty_cells_with_fill = 0
         self.empty_separator_cells = 0
+        self.repeated_loot_header_cells = 0
         self.profiles = 0
         self.list_items = 0
         self.additional_bullet_items = 0
@@ -559,7 +561,7 @@ class ContentAudit:
         source_tables = sum(node.tag == "Table" for node in self.source.walk(self.source.tree))
         if self.table_count != source_tables:
             raise ValueError(f"Only {self.table_count} of {source_tables} source tables were rendered")
-        if self.table_cells != self.rendered_cells + self.empty_separator_cells:
+        if self.table_cells != self.rendered_cells + self.empty_separator_cells + self.repeated_loot_header_cells:
             raise ValueError("Table cell accounting differs from the original table structure")
         source_lists = sum(node.tag == "LI" for node in self.source.walk(self.source.tree))
         if self.list_items != source_lists:
@@ -586,6 +588,7 @@ class ContentAudit:
             "rendered_empty_cells": self.rendered_empty_cells,
             "rendered_empty_cells_with_fill": self.rendered_empty_cells_with_fill,
             "empty_layout_cells": self.empty_separator_cells,
+            "repeated_loot_header_cells": self.repeated_loot_header_cells,
             "stat_blocks": self.profiles,
             "source_illustrations": len(self.figures),
             "list_items": self.list_items,
@@ -680,7 +683,7 @@ def table_widths(headers: list[str], columns: int) -> list[int] | None:
         return [15, 11, 12, 14, 14, 34]
     if keys == ["name", "tier", "trait", "range", "damage", "burden", "feature"]:
         return [14, 7, 10, 10, 12, 12, 35]
-    if keys == ["roll", "loot", "description"]:
+    if keys == LOOT_HEADERS:
         return [9, 24, 67]
     if keys == ["name", "base thresholds", "base score", "feature"]:
         return [23, 16, 13, 48]
@@ -899,12 +902,30 @@ class Renderer:
         # remains independently audited, including its italic emphasis.
         return '<p class="sphere-examples">' + ", ".join(entries) + "</p>"
 
-    def table(self, block: Block) -> str:
-        self.audit.table_count += 1
-        rows = [[TableCell(cell, self.text_for(cell), self.source.cell_fill(cell)) for cell in row.nodes] for row in block.node.nodes]
+    def loot_table_continues(self, previous: Block, following: Block) -> bool:
+        if following.tag != "Table":
+            return False
+        for block in (previous, following):
+            rows = block.node.nodes
+            if len(rows) < 2 or [label_key(self.text_for(cell).plain) for cell in rows[0].nodes] != LOOT_HEADERS:
+                return False
+        last_roll = self.text_for(previous.node.nodes[-1].nodes[0]).plain
+        first_roll = self.text_for(following.node.nodes[1].nodes[0]).plain
+        return last_roll.isdecimal() and first_roll.isdecimal() and int(first_roll) == int(last_roll) + 1
+
+    def table(self, block: Block, continuations: list[Block] | None = None) -> str:
+        blocks = [block, *(continuations or [])]
+        self.audit.table_count += len(blocks)
+        rows = [
+            [TableCell(cell, self.text_for(cell), self.source.cell_fill(cell)) for cell in row.nodes]
+            for part in blocks for row in part.node.nodes
+        ]
         self.audit.table_cells += sum(len(row) for row in rows)
         if not any(cell.node.rowspan > 1 for row in rows for cell in row):
-            return self.table_grid(rows)
+            grid = self.table_grid(rows)
+            # Keep column IDs stable for tables after any joined continuations.
+            self.table_serial += len(blocks) - 1
+            return grid
         # The difficulty benchmark table groups each trait under a rotated,
         # seven-row label. A caption and its own four-column table preserve that
         # relationship on narrow screens without duplicating any source data.
@@ -937,6 +958,7 @@ class Renderer:
         columns = max(sum(cell.node.colspan for cell in row) for row in rows)
         has_header = all(cell.header for cell in rows[0])
         header_texts = [cell.text.plain for cell in rows[0]] if has_header else []
+        header_keys = [label_key(text) for text in header_texts]
         # Expand column-spanning heading labels to the columns they name.
         expanded_headers = [cell.text.plain for cell in rows[0] for _ in range(cell.node.colspan)] if has_header else []
         inverse_header = has_header and any(piece.style.color == (255, 255, 255) for cell in rows[0] for piece in cell.text.pieces if piece.text.strip())
@@ -957,13 +979,26 @@ class Renderer:
             result.append("</thead>")
             start = 1
         result.append("<tbody>")
+        pending_headers = []
         for row in rows[start:]:
-            repeated = has_header and [label_key(cell.text.plain) for cell in row] == [label_key(text) for text in header_texts]
-            result.append(self.table_row(row, serial, expanded_headers, repeated=repeated))
+            repeated = has_header and [label_key(cell.text.plain) for cell in row] == header_keys
+            if repeated and header_keys == LOOT_HEADERS:
+                # Keep the source text auditable and the PDF page anchor at
+                # the continuation row, without adding another table header.
+                for cell in row:
+                    attrs, anchors = self.annotate(cell.node, cell.text)
+                    pending_headers.append(f'{anchors}<span hidden{attrs}>{inline(cell.text, self.links)}</span>')
+                self.audit.repeated_loot_header_cells += len(row)
+                continue
+            result.append(self.table_row(row, serial, expanded_headers, repeated=repeated, leading="".join(pending_headers)))
+            pending_headers.clear()
+        if pending_headers:
+            raise ValueError("A repeated loot header has no following row")
         result.extend(["</tbody></table></div>"])
         return "\n".join(result)
 
-    def table_row(self, row: list[TableCell], serial: int, labels: list[str], *, header: bool = False, repeated: bool = False) -> str:
+    def table_row(self, row: list[TableCell], serial: int, labels: list[str], *, header: bool = False,
+                  repeated: bool = False, leading: str = "") -> str:
         # An empty PDF cell has no glyph position from which to sample a fill.
         # Use the known cells to establish a uniform row's background, keeping
         # explicit individual fills when the source uses mixed backgrounds.
@@ -1006,7 +1041,11 @@ class Renderer:
                 value = "\n".join(f'<span class="tier-value">{inline(cell.text.slice(a, b), self.links)}</span>' for a, b in zip(indices, indices[1:]))
             else:
                 value = inline(cell.text, self.links)
-            result.append(f'<{tag}{span}{scope}{cell_id}{label_attr}{class_attr}{attrs}>{anchors}<div class="cell-value">{value}</div></{tag}>')
+            cell_attrs = f'{span}{scope}{cell_id}{label_attr}{class_attr}'
+            if column == 0 and leading:
+                result.append(f'<{tag}{cell_attrs}>{leading}{anchors}<div class="cell-value"{attrs}>{value}</div></{tag}>')
+            else:
+                result.append(f'<{tag}{cell_attrs}{attrs}>{anchors}<div class="cell-value">{value}</div></{tag}>')
             column += colspan
         result.append("</tr>")
         return "".join(result)
@@ -1156,6 +1195,13 @@ class Renderer:
                 result.append('<aside class="callout">')
                 result.extend(self.render_block(item) for item in self.blocks[index:end])
                 result.append("</aside>")
+                index = end
+                continue
+            if block.tag == "Table":
+                end = index + 1
+                while end < len(self.blocks) and self.loot_table_continues(self.blocks[end - 1], self.blocks[end]):
+                    end += 1
+                result.append(self.table(block, self.blocks[index + 1:end]))
                 index = end
                 continue
             result.append(self.render_block(block))

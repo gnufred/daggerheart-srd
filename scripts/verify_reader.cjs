@@ -145,6 +145,28 @@ async function run() {
     assert.equal(inventory.statBlocks, audit.stat_blocks);
     assert.equal(inventory.illustrations, audit.source_illustrations);
   }
+  if (version === '2.0') {
+    const lootTables = await evaluate(`(() => {
+      const tables = [...document.querySelectorAll('.rules-table')].filter(table =>
+        [...(table.tHead?.rows[0]?.cells || [])].map(cell => cell.textContent.trim().toLowerCase()).join('/') === 'roll/loot/description');
+      const roll = row => Number(row?.cells[0]?.querySelector('.cell-value')?.textContent);
+      return {
+        tables: tables.map(table => ({
+          headings: table.querySelectorAll('tr:has(th)').length,
+          rolls: [...table.tBodies[0].rows].map(roll),
+        })),
+        continuationRolls: [76, 81].map(page => roll(document.getElementById('page-' + page)?.closest('tbody tr'))),
+      };
+    })()`);
+    assert.equal(lootTables.tables.length, 4, 'Each loot list must be a single table');
+    const rolls = Array.from({ length: 60 }, (_, index) => index + 1);
+    for (const table of lootTables.tables) {
+      assert.equal(table.headings, 1, 'Loot tables must have a single heading row');
+      assert.deepEqual(table.rolls, rolls);
+    }
+    assert.deepEqual(lootTables.continuationRolls, [19, 31], 'PDF page anchors must point to the continuation rolls');
+    console.log('Verified four continuous loot tables and their continuation page anchors');
+  }
   const checkLists = async label => {
     const lists = await evaluate(`(() => {
       const doc = document.getElementById('srd-document');
