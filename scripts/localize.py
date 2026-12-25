@@ -45,7 +45,11 @@ def render(el,tags,value):
         if close:
             if key != stack[-1][0]:
                 raise ValueError('unbalanced markers')
-            if not stack.pop()[1].text_content().strip():
+            translated = stack.pop()[1].text_content()
+            original = tags[int(key)-1]
+            # PDF emphasis sometimes covers only the space between phrases.
+            if not translated.strip() and not (translated.isspace() and
+                    original.tag != 'a' and original.text_content().isspace()):
                 raise ValueError('empty marker')
         else:
             src = tags[int(key)-1]

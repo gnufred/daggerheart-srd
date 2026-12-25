@@ -21,6 +21,17 @@ class LocalizeTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 render(el,tags,invalid)
 
+    def test_space_only_emphasis(self):
+        for source,value in [(' ', ' '), ('word', ' '), (' ', '')]:
+            el = html.fromstring(f'<p>A<strong>{source}</strong>B</p>')
+            _,tags = encode(el)
+            if value and source == ' ':
+                render(el,tags,'A{1} {/1}B')
+                self.assertEqual(el.text_content(),'A B')
+            else:
+                with self.assertRaisesRegex(ValueError,'empty marker'):
+                    render(el,tags,'A{1}' + value + '{/1}B')
+
     def test_numbers(self):
         self.assertEqual(numbers('roll {1}2d6+3{/1}'), numbers('lancez 2d6+3'))
         self.assertNotEqual(numbers('2d6+3'),numbers('2d8+3'))
