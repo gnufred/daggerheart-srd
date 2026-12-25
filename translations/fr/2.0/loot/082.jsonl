@@ -1,8 +1,8 @@
 {"id":"82.10788.minor-heading.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["82.10788"],"source":"cb42a2464c715cab32b6","en":"{1}Additional Consumables{/1}"}
 {"id":"82.10789.tip.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["82.10789"],"source":"7c6fc9329aa828b15a5c","en":"{1}{2}The following table includes the consumables from the Hope & Fear Expansion Set.{/2}{/1}"}
-{"id":"82.10790.cell-value.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["82.10790"],"source":"8682718acd60565cff21","en":"{1}ROLL{/1}"}
-{"id":"82.10791.cell-value.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["82.10791"],"source":"09cfdaedad7fed0f3c8f","en":"{1}LOOT{/1}"}
-{"id":"82.10792.cell-value.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["82.10792"],"source":"fd3ca190f3d109128fe9","en":"{1}description{/1}"}
+{"id":"82.10790.cell-value.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["82.10790"],"source":"8682718acd60565cff21","en":"{1}ROLL{/1}","fr":"{1}JET{/1}"}
+{"id":"82.10791.cell-value.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["82.10791"],"source":"09cfdaedad7fed0f3c8f","en":"{1}LOOT{/1}","fr":"{1}BUTIN{/1}"}
+{"id":"82.10792.cell-value.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["82.10792"],"source":"fd3ca190f3d109128fe9","en":"{1}description{/1}","fr":"{1}Description{/1}"}
 {"id":"82.10793.cell-value.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["82.10793"],"source":"42722e20e6568de927b6","en":"1","retained":"number, dice or symbol"}
 {"id":"82.10794.cell-value.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["82.10794"],"source":"c7a6caf2ca57fb2d2e27","en":"{1}Warding Candle{/1}"}
 {"id":"82.10795.cell-value.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["82.10795","82.10796","82.10797","82.10798","82.10799","82.10800"],"source":"ab524ba167d7cd811b55","en":"You can light this candle to fill an area within Close range with a halo of light. A creature outside the halo can’t enter it if they have ill intent toward a creature within it. The candle burns for an hour."}
@@ -45,9 +45,9 @@
 {"id":"82.10878.cell-value.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["82.10878"],"source":"608f91bd17c1ff5488b1","en":"14","retained":"number, dice or symbol"}
 {"id":"82.10879.cell-value.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["82.10879","82.10880"],"source":"812b8c15fcb1ff9ccdd7","en":"{1}Glowmoss Mushroom{/1}"}
 {"id":"82.10881.cell-value.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["82.10881","82.10882","82.10883"],"source":"2b96e78d4c6aad670dc9","en":"You can break this mushroom into pieces, causing it to glow bright blue until your next long rest."}
-{"id":"82.10884.span.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["82.10884"],"source":"8682718acd60565cff21","en":"{1}ROLL{/1}"}
-{"id":"82.10885.span.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["82.10885"],"source":"09cfdaedad7fed0f3c8f","en":"{1}LOOT{/1}"}
-{"id":"82.10886.span.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["82.10886"],"source":"fd3ca190f3d109128fe9","en":"{1}description{/1}"}
+{"id":"82.10884.span.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["82.10884"],"source":"8682718acd60565cff21","en":"{1}ROLL{/1}","fr":"{1}JET{/1}"}
+{"id":"82.10885.span.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["82.10885"],"source":"09cfdaedad7fed0f3c8f","en":"{1}LOOT{/1}","fr":"{1}BUTIN{/1}"}
+{"id":"82.10886.span.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["82.10886"],"source":"fd3ca190f3d109128fe9","en":"{1}description{/1}","fr":"{1}Description{/1}"}
 {"id":"82.10887.cell-value.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["82.10887"],"source":"999531e577820e248305","en":"15","retained":"number, dice or symbol"}
 {"id":"82.10888.cell-value.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["82.10888"],"source":"b2e1687383722cb3fc70","en":"{1}Red Ooze Oil{/1}"}
 {"id":"82.10889.cell-value.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["82.10889","82.10890","82.10891","82.10892","82.10893","82.10894","82.10895","82.10896","82.10897","82.10898","82.10899"],"source":"88d7a39735c900d3216e","en":"You can coat your weapon in this oil. The next successful attack you make with this weapon deals an extra 1d8 magic damage and temporarily {1}Ignites{/1} the target. While {2}Ignited{/2}, the target takes 1d4 magic damage when they take the spotlight."}

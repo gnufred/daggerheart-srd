@@ -1,6 +1,6 @@
-{"id":"79.445.span.1","section":"core-mechanics-loot-items-additional-items","refs":["79.445"],"source":"8682718acd60565cff21","en":"{1}ROLL{/1}"}
-{"id":"79.446.span.1","section":"core-mechanics-loot-items-additional-items","refs":["79.446"],"source":"d1789d9f7bb4b248e8ba","en":"{1}Loot{/1}"}
-{"id":"79.447.span.1","section":"core-mechanics-loot-items-additional-items","refs":["79.447"],"source":"fd3ca190f3d109128fe9","en":"{1}description{/1}"}
+{"id":"79.445.span.1","section":"core-mechanics-loot-items-additional-items","refs":["79.445"],"source":"8682718acd60565cff21","en":"{1}ROLL{/1}","fr":"{1}JET{/1}"}
+{"id":"79.446.span.1","section":"core-mechanics-loot-items-additional-items","refs":["79.446"],"source":"d1789d9f7bb4b248e8ba","en":"{1}Loot{/1}","fr":"{1}Butin{/1}"}
+{"id":"79.447.span.1","section":"core-mechanics-loot-items-additional-items","refs":["79.447"],"source":"fd3ca190f3d109128fe9","en":"{1}description{/1}","fr":"{1}Description{/1}"}
 {"id":"79.448.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["79.448"],"source":"3c16b1ef6d43f27b1a5c","en":"40","retained":"number, dice or symbol"}
 {"id":"79.449.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["79.449","79.450"],"source":"6395bbf85e93dffe1f15","en":"{1}Soul-Twin Circlets{/1}"}
 {"id":"79.451.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["79.451","79.452"],"source":"d064a3fc529d26023ca8","en":"Two creatures can wear this pair of circlets. You can spend a Hope to switch places with whoever is wearing the other circlet."}

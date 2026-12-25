@@ -38,10 +38,10 @@
 {"id":"73.9635.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-2-levels-2-4","refs":["73.9635"],"source":"dfffdeb6c44420060062","en":"12 / 26","retained":"number, dice or symbol"}
 {"id":"73.9636.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-2-levels-2-4","refs":["73.9636"],"source":"5692fef0ec3e4e7d8e82","en":"5","retained":"number, dice or symbol"}
 {"id":"73.9637.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-2-levels-2-4","refs":["73.9637","73.9638","73.9639"],"source":"614071d58d463c74c7dc","en":"{1}{2}Resplendent:{/2}{/1} Once per scene when you spend Hope, you can clear an Armor Slot."}
-{"id":"73.9640.minor-heading.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9640"],"source":"0dbeb4701a21f1310763","en":"{1}TIER 3 (LEVELS 5–7){/1}"}
+{"id":"73.9640.minor-heading.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9640"],"source":"0dbeb4701a21f1310763","en":"{1}TIER 3 (LEVELS 5–7){/1}","fr":"{1}PALIER 3 (NIVEAUX 5–7){/1}"}
 {"id":"73.9641.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9641"],"source":"6d813af3b1ebed4aadc4","en":"{1}Name{/1}","fr":"{1}Nom{/1}"}
-{"id":"73.9642.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9642","73.9643"],"source":"8a6c4226c7378a7f978d","en":"{1}Base Thresholds{/1}"}
-{"id":"73.9644.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9644","73.9645"],"source":"d43bf6f02857e267206e","en":"{1}Base Score{/1}"}
+{"id":"73.9642.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9642","73.9643"],"source":"8a6c4226c7378a7f978d","en":"{1}Base Thresholds{/1}","fr":"{1}Seuils de base{/1}"}
+{"id":"73.9644.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9644","73.9645"],"source":"d43bf6f02857e267206e","en":"{1}Base Score{/1}","fr":"{1}Valeur de base{/1}"}
 {"id":"73.9646.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9646"],"source":"8c84434f388a2a29a7b3","en":"{1}Feature{/1}","fr":"{1}Propriété{/1}"}
 {"id":"73.9647.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9647"],"source":"fd48f7ac3980c5167f84","en":"{1}Advanced Mage Robes{/1}"}
 {"id":"73.9648.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-3-levels-5-7","refs":["73.9648"],"source":"c4f91005dc97156b26f0","en":"8 / 22","retained":"number, dice or symbol"}

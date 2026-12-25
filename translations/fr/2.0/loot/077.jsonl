@@ -1,6 +1,6 @@
-{"id":"77.225.span.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.225"],"source":"8682718acd60565cff21","en":"{1}ROLL{/1}"}
-{"id":"77.226.span.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.226"],"source":"d1789d9f7bb4b248e8ba","en":"{1}Loot{/1}"}
-{"id":"77.227.span.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.227"],"source":"fd3ca190f3d109128fe9","en":"{1}description{/1}"}
+{"id":"77.225.span.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.225"],"source":"8682718acd60565cff21","en":"{1}ROLL{/1}","fr":"{1}JET{/1}"}
+{"id":"77.226.span.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.226"],"source":"d1789d9f7bb4b248e8ba","en":"{1}Loot{/1}","fr":"{1}Butin{/1}"}
+{"id":"77.227.span.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.227"],"source":"fd3ca190f3d109128fe9","en":"{1}description{/1}","fr":"{1}Description{/1}"}
 {"id":"77.228.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.228"],"source":"5f87dc49f4eef471e164","en":"45","retained":"number, dice or symbol"}
 {"id":"77.229.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.229"],"source":"464341a433ef1a7ac0a2","en":"{1}Charm Relic{/1}"}
 {"id":"77.230.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.230"],"source":"bf219223f242a6f82d91","en":"You gain a +1 bonus to your Presence. You can only carry one relic."}
@@ -51,9 +51,9 @@
 {"id":"77.289.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.289"],"source":"3f6a796547e052238945","en":"Once per session, you can spend 5 Hope to lead a Tag Team Roll with three PCs instead of two."}
 {"id":"77.290.minor-heading.1","section":"core-mechanics-loot-items-additional-items","refs":["77.290"],"source":"65ab357fcc83d38f4e85","en":"{1}Additional Items{/1}"}
 {"id":"77.291.tip.1","section":"core-mechanics-loot-items-additional-items","refs":["77.291"],"source":"d63df8882b430346cff1","en":"{1}{2}The following table includes the items from the Hope & Fear Expansion Set.{/2}{/1}"}
-{"id":"77.292.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.292"],"source":"8682718acd60565cff21","en":"{1}ROLL{/1}"}
-{"id":"77.293.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.293"],"source":"d1789d9f7bb4b248e8ba","en":"{1}Loot{/1}"}
-{"id":"77.294.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.294"],"source":"fd3ca190f3d109128fe9","en":"{1}description{/1}"}
+{"id":"77.292.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.292"],"source":"8682718acd60565cff21","en":"{1}ROLL{/1}","fr":"{1}JET{/1}"}
+{"id":"77.293.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.293"],"source":"d1789d9f7bb4b248e8ba","en":"{1}Loot{/1}","fr":"{1}Butin{/1}"}
+{"id":"77.294.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.294"],"source":"fd3ca190f3d109128fe9","en":"{1}description{/1}","fr":"{1}Description{/1}"}
 {"id":"77.295.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.295"],"source":"42722e20e6568de927b6","en":"1","retained":"number, dice or symbol"}
 {"id":"77.296.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.296"],"source":"57c323886cb0ef3a4831","en":"{1}Caltrops{/1}"}
 {"id":"77.297.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.297","77.298"],"source":"cdc08de5feb6fcb43338","en":"You can spread these caltrops in a Very Close area around you. A creature hastening through that area must mark a Stress."}

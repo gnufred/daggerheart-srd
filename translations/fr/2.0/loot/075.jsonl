@@ -1,6 +1,6 @@
-{"id":"75.0.section-heading.1","section":"core-mechanics-loot","refs":["75.0"],"source":"09cfdaedad7fed0f3c8f","en":"{1}LOOT{/1}"}
+{"id":"75.0.section-heading.1","section":"core-mechanics-loot","refs":["75.0"],"source":"09cfdaedad7fed0f3c8f","en":"{1}LOOT{/1}","fr":"{1}BUTIN{/1}"}
 {"id":"75.1.p.1","section":"core-mechanics-loot","refs":["75.1","75.2"],"source":"8760e1863f76bf1fdd7a","en":"{1}Loot{/1} comprises any consumables or reusable items the party acquires."}
-{"id":"75.3.minor-heading.1","section":"core-mechanics-loot-items","refs":["75.3"],"source":"544ba0dedc135e43affe","en":"{1}ITEMS{/1}"}
+{"id":"75.3.minor-heading.1","section":"core-mechanics-loot-items","refs":["75.3"],"source":"544ba0dedc135e43affe","en":"{1}ITEMS{/1}","fr":"{1}OBJETS{/1}"}
 {"id":"75.4.p.1","section":"core-mechanics-loot-items","refs":["75.4","75.5"],"source":"2b91e83ab528b57bf3bd","en":"{1}Items{/1} can be used until sold, discarded, or lost."}
 {"id":"75.6.p.1","section":"core-mechanics-loot-items","refs":["75.6","75.7"],"source":"60b8290faa1c33461925","en":"You can use the tables below to generate items ahead of a game or during a session. Choose the desired rarity, roll the associated number of d12s, add their values together (if needed), and then reference the table for the item that matches that value."}
 {"id":"75.8.list-content.1","section":"core-mechanics-loot-items","refs":["75.8","75.9","75.10","75.11"],"source":"9221f629d6ea8c082cb2","en":"{1}Common (1d12 or 2d12):{/1} Common items might be found at an abandoned camp or readily available at a local shop."}
@@ -9,9 +9,9 @@
 {"id":"75.23.list-content.1","section":"core-mechanics-loot-items","refs":["75.23","75.24","75.25","75.26","75.27","75.28","75.29"],"source":"f90d014c90971112aeb5","en":"{1}Legendary (4d12 or 5d12):{/1}{2}{3} {/3}{/2}Legendary items might be the only item of their kind, a reward for an incredibly difficult or dangerous job, or a powerful adversary’s most precious and guarded treasure."}
 {"id":"75.30.minor-heading.1","section":"core-mechanics-loot-items-core-set-items","refs":["75.30"],"source":"b8108eee74016e7a216e","en":"{1}Core Set Items{/1}"}
 {"id":"75.31.tip.1","section":"core-mechanics-loot-items-core-set-items","refs":["75.31"],"source":"67e49d3d8b7d2fa1e96a","en":"{1}{2}The following table includes the items from the Daggerheart Core Set.{/2}{/1}"}
-{"id":"75.32.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["75.32"],"source":"8682718acd60565cff21","en":"{1}ROLL{/1}"}
-{"id":"75.33.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["75.33"],"source":"d1789d9f7bb4b248e8ba","en":"{1}Loot{/1}"}
-{"id":"75.34.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["75.34"],"source":"fd3ca190f3d109128fe9","en":"{1}description{/1}"}
+{"id":"75.32.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["75.32"],"source":"8682718acd60565cff21","en":"{1}ROLL{/1}","fr":"{1}JET{/1}"}
+{"id":"75.33.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["75.33"],"source":"d1789d9f7bb4b248e8ba","en":"{1}Loot{/1}","fr":"{1}Butin{/1}"}
+{"id":"75.34.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["75.34"],"source":"fd3ca190f3d109128fe9","en":"{1}description{/1}","fr":"{1}Description{/1}"}
 {"id":"75.35.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["75.35"],"source":"08cf22b3a3f7ba6f4010","en":"01","retained":"number, dice or symbol"}
 {"id":"75.36.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["75.36"],"source":"98f49f221d16cd986862","en":"{1}Premium Bedroll{/1}"}
 {"id":"75.37.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["75.37"],"source":"6097d906c7a1760e7e06","en":"During downtime, you automatically clear a Stress."}

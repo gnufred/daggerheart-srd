@@ -1,5 +1,5 @@
-{"id":"90.11827.trait-caption.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["90.11827"],"source":"a12b38604139a31a94dd","en":"{1}PRESENCE{/1}"}
-{"id":"90.11828.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["90.11828"],"source":"b6a85004c451076e6c80","en":"{1}roll{/1}"}
+{"id":"90.11827.trait-caption.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["90.11827"],"source":"a12b38604139a31a94dd","en":"{1}PRESENCE{/1}","fr":"{1}PRÉSENCE{/1}"}
+{"id":"90.11828.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["90.11828"],"source":"b6a85004c451076e6c80","en":"{1}roll{/1}","fr":"{1}Jet{/1}"}
 {"id":"90.11829.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["90.11829"],"source":"195734c1be9883185ae4","en":"{1}charm{/1}"}
 {"id":"90.11830.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["90.11830"],"source":"14681321d991ea6a8dd7","en":"{1}perform{/1}"}
 {"id":"90.11831.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["90.11831"],"source":"2a798e5e4eee389194fc","en":"{1}deceive{/1}"}
@@ -27,9 +27,9 @@
 {"id":"90.11860.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["90.11860","90.11861"],"source":"962fb8f1ee6b4f9e5bd4","en":"Talk a hostile god into granting you a boon."}
 {"id":"90.11862.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["90.11862","90.11863"],"source":"c137cbed54c0b3b0d7b2","en":"Save yourself from execution after offending the queen."}
 {"id":"90.11864.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["90.11864"],"source":"c742fd0c7e67a623e1d9","en":"Trick a god."}
-{"id":"90.11865.trait-caption.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["90.11865"],"source":"396612873f49386ffd29","en":"{1}KNOWLEDGE{/1}"}
-{"id":"90.11866.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["90.11866"],"source":"b6a85004c451076e6c80","en":"{1}roll{/1}"}
-{"id":"90.11867.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["90.11867"],"source":"e05c046206c352ea692e","en":"{1}recall{/1}"}
+{"id":"90.11865.trait-caption.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["90.11865"],"source":"396612873f49386ffd29","en":"{1}KNOWLEDGE{/1}","fr":"{1}SAVOIR{/1}"}
+{"id":"90.11866.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["90.11866"],"source":"b6a85004c451076e6c80","en":"{1}roll{/1}","fr":"{1}Jet{/1}"}
+{"id":"90.11867.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["90.11867"],"source":"e05c046206c352ea692e","en":"{1}recall{/1}","fr":"{1}Rappeler{/1}"}
 {"id":"90.11868.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["90.11868"],"source":"306ab5568bac6230b091","en":"{1}analyze{/1}"}
 {"id":"90.11869.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["90.11869"],"source":"c8cdef38e79dcd1d749a","en":"{1}comprehend{/1}"}
 {"id":"90.11870.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["90.11870"],"source":"cc8bb8e73990a477626c","en":"{1}5{/1}","retained":"number, dice or symbol"}

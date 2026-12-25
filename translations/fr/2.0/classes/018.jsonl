@@ -8,7 +8,7 @@
 {"id":"18.2160.p.1","section":"core-materials-classes-druid-legendary-hybrid","refs":["18.2160"],"source":"456977ea2cde9b884fc9","en":"(Griffon, Sphinx, etc.)"}
 {"id":"18.2161.p.1","section":"core-materials-classes-druid-legendary-hybrid","refs":["18.2161","18.2162","18.2163"],"source":"c392a0dc7a8bb612df12","en":"{1}Strength +2 | Evasion +3 Melee Strength d10+8 phy{/1}"}
 {"id":"18.2164.p.1","section":"core-materials-classes-druid-legendary-hybrid","refs":["18.2164","18.2165","18.2166","18.2167","18.2168","18.2169","18.2170"],"source":"cfc8a487fcafc710a7a1","en":"{1}{2}Hybrid Features:{/2}{/1} To transform into this creature, {3}mark an additional Stress.{/3} Choose any two Beastform options from Tiers 1–2. Choose a total of four advantages and two features from those options."}
-{"id":"18.2171.underlined-heading.1","section":"core-materials-classes-druid-tier-4","refs":["18.2171"],"source":"d31cc82b0daad5b75da6","en":"{1}TIER 4{/1}"}
+{"id":"18.2171.underlined-heading.1","section":"core-materials-classes-druid-tier-4","refs":["18.2171"],"source":"d31cc82b0daad5b75da6","en":"{1}TIER 4{/1}","fr":"{1}PALIER 4{/1}"}
 {"id":"18.2172.square-heading.1","section":"core-materials-classes-druid-massive-behemoth","refs":["18.2172"],"source":"5aa7402d8f5dd98b38db","en":"{1}MASSIVE BEHEMOTH{/1}"}
 {"id":"18.2173.p.1","section":"core-materials-classes-druid-massive-behemoth","refs":["18.2173"],"source":"8b241d542105eab384fa","en":"(Elephant, Mammoth, Rhinoceros, etc.)"}
 {"id":"18.2174.p.1","section":"core-materials-classes-druid-massive-behemoth","refs":["18.2174","18.2175","18.2176"],"source":"30b45a14746741267d89","en":"{1}Strength +3 | Evasion +1 Melee Strength d12+12 phy{/1}"}

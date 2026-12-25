@@ -1,4 +1,4 @@
-{"id":"80.0.minor-heading.1","section":"core-mechanics-loot-consumables","refs":["80.0"],"source":"2164730cbaaccd0909ea","en":"{1}CONSUMABLES{/1}"}
+{"id":"80.0.minor-heading.1","section":"core-mechanics-loot-consumables","refs":["80.0"],"source":"2164730cbaaccd0909ea","en":"{1}CONSUMABLES{/1}","fr":"{1}CONSOMMABLES{/1}"}
 {"id":"80.1.p.1","section":"core-mechanics-loot-consumables","refs":["80.1","80.2"],"source":"f51eb07984bcbcc7d1b1","en":"Consumables are pieces of loot that can be used only once. You can hold up to five of each consumable at a time. Using a consumable doesn’t require a roll unless required by the GM or the demands of the fiction."}
 {"id":"80.3.p.1","section":"core-mechanics-loot-consumables","refs":["80.3","80.4"],"source":"60b8290faa1c33461925","en":"You can use the tables below to generate items ahead of a game or during a session. Choose the desired rarity, roll the associated number of d12s, add their values together (if needed), and then reference the table for the item that matches that value."}
 {"id":"80.5.list-content.1","section":"core-mechanics-loot-consumables","refs":["80.5","80.6","80.7","80.8","80.9","80.10"],"source":"7f958bb43d768efdb3be","en":"{1}Common (1d12 or 2d12): {/1}Common consumables might be found at an abandoned camp or readily available at a local store."}
@@ -7,9 +7,9 @@
 {"id":"80.24.list-content.1","section":"core-mechanics-loot-consumables","refs":["80.24","80.25","80.26","80.27","80.28","80.29","80.30"],"source":"0e7341ba266acc8fa7e8","en":"{1}Legendary (4d12 or 5d12):{/1}{2}{3} {/3}{/2}Legendary consumables might be the only item of their kind, a reward for an incredibly difficult or dangerous job, or a powerful adversary’s most precious and guarded treasure."}
 {"id":"80.31.minor-heading.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.31"],"source":"e85942d68d41a9940842","en":"{1}Core Set Consumables{/1}"}
 {"id":"80.32.tip.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.32"],"source":"1bd5c424b2543e1959c0","en":"{1}{2}The following table includes the consumables from the Daggerheart Core Set.{/2}{/1}"}
-{"id":"80.33.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.33"],"source":"8682718acd60565cff21","en":"{1}ROLL{/1}"}
-{"id":"80.34.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.34"],"source":"09cfdaedad7fed0f3c8f","en":"{1}LOOT{/1}"}
-{"id":"80.35.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.35"],"source":"fd3ca190f3d109128fe9","en":"{1}description{/1}"}
+{"id":"80.33.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.33"],"source":"8682718acd60565cff21","en":"{1}ROLL{/1}","fr":"{1}JET{/1}"}
+{"id":"80.34.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.34"],"source":"09cfdaedad7fed0f3c8f","en":"{1}LOOT{/1}","fr":"{1}BUTIN{/1}"}
+{"id":"80.35.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.35"],"source":"fd3ca190f3d109128fe9","en":"{1}description{/1}","fr":"{1}Description{/1}"}
 {"id":"80.36.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.36"],"source":"08cf22b3a3f7ba6f4010","en":"01","retained":"number, dice or symbol"}
 {"id":"80.37.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.37"],"source":"a80b955dbddf5fb5edd0","en":"{1}Stride Potion{/1}"}
 {"id":"80.38.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.38","80.39"],"source":"c610d6289ca463b79df6","en":"You gain a +1 bonus to your next Agility Roll."}
@@ -55,9 +55,9 @@
 {"id":"80.104.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.104"],"source":"999531e577820e248305","en":"15","retained":"number, dice or symbol"}
 {"id":"80.105.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.105"],"source":"88b298967e442f1db6b3","en":"{1}Morphing Clay{/1}"}
 {"id":"80.106.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.106","80.107","80.108"],"source":"b2591dfd81cf996469e2","en":"You can spend a Hope to use this clay, altering your face enough to make you unrecognizable until your next rest."}
-{"id":"80.109.span.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.109"],"source":"8682718acd60565cff21","en":"{1}ROLL{/1}"}
-{"id":"80.110.span.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.110"],"source":"09cfdaedad7fed0f3c8f","en":"{1}LOOT{/1}"}
-{"id":"80.111.span.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.111"],"source":"fd3ca190f3d109128fe9","en":"{1}description{/1}"}
+{"id":"80.109.span.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.109"],"source":"8682718acd60565cff21","en":"{1}ROLL{/1}","fr":"{1}JET{/1}"}
+{"id":"80.110.span.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.110"],"source":"09cfdaedad7fed0f3c8f","en":"{1}LOOT{/1}","fr":"{1}BUTIN{/1}"}
+{"id":"80.111.span.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.111"],"source":"fd3ca190f3d109128fe9","en":"{1}description{/1}","fr":"{1}Description{/1}"}
 {"id":"80.112.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.112"],"source":"aa906a9a0046ab5a6f08","en":"16","retained":"number, dice or symbol"}
 {"id":"80.113.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.113","80.114"],"source":"c38181767a7d3d08a5b0","en":"{1}Vial of Darksmoke{/1}"}
 {"id":"80.115.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.115","80.116","80.117","80.118"],"source":"370060324b96859fb940","en":"When an adversary attacks you, use this vial and roll a number of d6s equal to your Agility. Add the highest result to your Evasion against the attack."}
@@ -68,10 +68,10 @@
 {"id":"80.124.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.124"],"source":"3302c000a0570c693eb5","en":"{1}Snap Powder{/1}"}
 {"id":"80.125.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.125"],"source":"8eb5b6a4bf8a0e510356","en":"Mark a Stress and clear a HP."}
 {"id":"80.126.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.126"],"source":"2d61d0f0486f3a3508be","en":"19","retained":"number, dice or symbol"}
-{"id":"80.127.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.127"],"source":"16333840a1b5098099ed","en":"{1}Health Potion{/1}"}
+{"id":"80.127.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.127"],"source":"16333840a1b5098099ed","en":"{1}Health Potion{/1}","fr":"{1}Potion de soin{/1}"}
 {"id":"80.128.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.128"],"source":"b57628975cff1e3faa64","en":"Clear 1d4+1 HP."}
 {"id":"80.129.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.129"],"source":"220dea33d7583237f0da","en":"20","retained":"number, dice or symbol"}
-{"id":"80.130.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.130"],"source":"ed53c0f943e82b3318b1","en":"{1}Stamina Potion{/1}"}
+{"id":"80.130.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.130"],"source":"ed53c0f943e82b3318b1","en":"{1}Stamina Potion{/1}","fr":"{1}Potion d’endurance{/1}"}
 {"id":"80.131.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.131"],"source":"d40c966c3a441eba0458","en":"Clear 1d4+1 Stress."}
 {"id":"80.132.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.132"],"source":"f1c583e7e8aaef413d02","en":"21","retained":"number, dice or symbol"}
 {"id":"80.133.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["80.133"],"source":"c0b734abb4ef7871df8d","en":"{1}Armor Stitcher{/1}"}

@@ -1,5 +1,5 @@
-{"id":"89.11711.trait-caption.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["89.11711"],"source":"833c2876ffb18b174ecc","en":"{1}STRENGTH{/1}"}
-{"id":"89.11712.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["89.11712"],"source":"b6a85004c451076e6c80","en":"{1}roll{/1}"}
+{"id":"89.11711.trait-caption.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["89.11711"],"source":"833c2876ffb18b174ecc","en":"{1}STRENGTH{/1}","fr":"{1}FORCE{/1}"}
+{"id":"89.11712.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["89.11712"],"source":"b6a85004c451076e6c80","en":"{1}roll{/1}","fr":"{1}Jet{/1}"}
 {"id":"89.11713.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["89.11713"],"source":"b6d5c396f0a6637aeba1","en":"{1}lift{/1}"}
 {"id":"89.11714.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["89.11714"],"source":"29b5dedca5127b750198","en":"{1}smash{/1}"}
 {"id":"89.11715.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["89.11715"],"source":"0f12a0b9b90d013b21b9","en":"{1}grapple{/1}"}
@@ -27,8 +27,8 @@
 {"id":"89.11738.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["89.11738"],"source":"ef0e9b7088ef454c9d6f","en":"Lift a falling portcullis gate."}
 {"id":"89.11739.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["89.11739"],"source":"eb39c58172148b0efaeb","en":"Break a god’s grip."}
 {"id":"89.11740.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["89.11740"],"source":"55be558da7fdb40c45e5","en":"Subdue a legendary beast."}
-{"id":"89.11741.trait-caption.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["89.11741"],"source":"e23ed46565a63bddd237","en":"{1}FINESSE{/1}"}
-{"id":"89.11742.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["89.11742"],"source":"b6a85004c451076e6c80","en":"{1}roll{/1}"}
+{"id":"89.11741.trait-caption.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["89.11741"],"source":"e23ed46565a63bddd237","en":"{1}FINESSE{/1}","fr":"{1}FINESSE{/1}"}
+{"id":"89.11742.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["89.11742"],"source":"b6a85004c451076e6c80","en":"{1}roll{/1}","fr":"{1}Jet{/1}"}
 {"id":"89.11743.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["89.11743"],"source":"8f4fa3bcdaec1d3c2c34","en":"{1}control{/1}"}
 {"id":"89.11744.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["89.11744"],"source":"ede51b4364b2f96ef6c9","en":"{1}hide{/1}"}
 {"id":"89.11745.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["89.11745"],"source":"6aeb45556d05f45cae2d","en":"{1}tinker{/1}"}
@@ -56,8 +56,8 @@
 {"id":"89.11775.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["89.11775","89.11776"],"source":"2f42ebb3f7b21d39fb0a","en":"Ride an enraged beast through dangerous terrain."}
 {"id":"89.11777.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["89.11777","89.11778"],"source":"0733bbc8d3133702ef1f","en":"Evade notice with no cover in full daylight."}
 {"id":"89.11779.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["89.11779","89.11780"],"source":"7b67cbf25003bc3b4f35","en":"Disable an incredibly sensitive and deadly trap."}
-{"id":"89.11781.trait-caption.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["89.11781"],"source":"b834a6f38690b5b6061c","en":"{1}INSTINCT{/1}"}
-{"id":"89.11782.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["89.11782"],"source":"b6a85004c451076e6c80","en":"{1}roll{/1}"}
+{"id":"89.11781.trait-caption.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["89.11781"],"source":"b834a6f38690b5b6061c","en":"{1}INSTINCT{/1}","fr":"{1}INSTINCT{/1}"}
+{"id":"89.11782.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["89.11782"],"source":"b6a85004c451076e6c80","en":"{1}roll{/1}","fr":"{1}Jet{/1}"}
 {"id":"89.11783.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["89.11783"],"source":"fd0988ba69d291f052cd","en":"{1}perceive{/1}"}
 {"id":"89.11784.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["89.11784"],"source":"f1c58dea77498903c36f","en":"{1}sense{/1}"}
 {"id":"89.11785.cell-value.1","section":"running-an-adventure-core-gm-mechanics-difficulty-benchmarks","refs":["89.11785"],"source":"97c68a1b78378bcef672","en":"{1}navigate{/1}"}

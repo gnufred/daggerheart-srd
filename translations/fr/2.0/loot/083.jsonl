@@ -1,6 +1,6 @@
-{"id":"83.10978.span.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["83.10978"],"source":"8682718acd60565cff21","en":"{1}ROLL{/1}"}
-{"id":"83.10979.span.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["83.10979"],"source":"09cfdaedad7fed0f3c8f","en":"{1}LOOT{/1}"}
-{"id":"83.10980.span.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["83.10980"],"source":"fd3ca190f3d109128fe9","en":"{1}description{/1}"}
+{"id":"83.10978.span.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["83.10978"],"source":"8682718acd60565cff21","en":"{1}ROLL{/1}","fr":"{1}JET{/1}"}
+{"id":"83.10979.span.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["83.10979"],"source":"09cfdaedad7fed0f3c8f","en":"{1}LOOT{/1}","fr":"{1}BUTIN{/1}"}
+{"id":"83.10980.span.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["83.10980"],"source":"fd3ca190f3d109128fe9","en":"{1}description{/1}","fr":"{1}Description{/1}"}
 {"id":"83.10981.cell-value.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["83.10981"],"source":"b7dbcede2a68ce491ce1","en":"27","retained":"number, dice or symbol"}
 {"id":"83.10982.cell-value.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["83.10982","83.10983"],"source":"13ecf4d09e33f898a53b","en":"{1}Mnemonic Potion{/1}"}
 {"id":"83.10984.cell-value.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["83.10984","83.10985"],"source":"861cdbc1a5e2bf5d4eea","en":"You can drink this potion to Utilize an Experience without spending a Hope."}
@@ -37,9 +37,9 @@
 {"id":"83.11072.cell-value.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["83.11072"],"source":"eb68bc97739ac155320d","en":"38","retained":"number, dice or symbol"}
 {"id":"83.11073.cell-value.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["83.11073","83.11074"],"source":"6bab802a791c8eae4f69","en":"{1}Demiurge’s Draught{/1}"}
 {"id":"83.11075.cell-value.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["83.11075","83.11076","83.11077"],"source":"923a3c95c4ac9e207d63","en":"You can drink this draught to gain a +1 bonus to your Proficiency for your next successful attack roll."}
-{"id":"83.11078.span.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["83.11078"],"source":"8682718acd60565cff21","en":"{1}ROLL{/1}"}
-{"id":"83.11079.span.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["83.11079"],"source":"09cfdaedad7fed0f3c8f","en":"{1}LOOT{/1}"}
-{"id":"83.11080.span.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["83.11080"],"source":"fd3ca190f3d109128fe9","en":"{1}description{/1}"}
+{"id":"83.11078.span.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["83.11078"],"source":"8682718acd60565cff21","en":"{1}ROLL{/1}","fr":"{1}JET{/1}"}
+{"id":"83.11079.span.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["83.11079"],"source":"09cfdaedad7fed0f3c8f","en":"{1}LOOT{/1}","fr":"{1}BUTIN{/1}"}
+{"id":"83.11080.span.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["83.11080"],"source":"fd3ca190f3d109128fe9","en":"{1}description{/1}","fr":"{1}Description{/1}"}
 {"id":"83.11081.cell-value.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["83.11081"],"source":"ce371341635776895e07","en":"39","retained":"number, dice or symbol"}
 {"id":"83.11082.cell-value.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["83.11082","83.11083"],"source":"7f45d1a379d00bd12474","en":"{1}Cockerel Claw Tea{/1}"}
 {"id":"83.11084.cell-value.1","section":"core-mechanics-loot-consumables-additional-consumables","refs":["83.11084","83.11085","83.11086"],"source":"816c3e0cd46b382e37cd","en":"You can drink this tea to refresh your features as if you had taken a long rest."}

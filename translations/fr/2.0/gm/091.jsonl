@@ -7,19 +7,19 @@
 {"id":"91.11983.cell-value.1","section":"running-an-adventure-core-gm-mechanics-dynamic-countdown-advancement","refs":["91.11983"],"source":"35bb49f26c079aa79b13","en":"{1}Roll Result{/1}"}
 {"id":"91.11984.cell-value.1","section":"running-an-adventure-core-gm-mechanics-dynamic-countdown-advancement","refs":["91.11984","91.11985"],"source":"0ee119c9f0becef724d2","en":"{1}Progress Advancement{/1}"}
 {"id":"91.11986.cell-value.1","section":"running-an-adventure-core-gm-mechanics-dynamic-countdown-advancement","refs":["91.11986","91.11987"],"source":"4f3d9aa45c6713af1dd5","en":"{1}Consequence Advancement{/1}"}
-{"id":"91.11988.cell-value.1","section":"running-an-adventure-core-gm-mechanics-dynamic-countdown-advancement","refs":["91.11988"],"source":"70066f35bebcf66c48a7","en":"Failure with Fear"}
+{"id":"91.11988.cell-value.1","section":"running-an-adventure-core-gm-mechanics-dynamic-countdown-advancement","refs":["91.11988"],"source":"70066f35bebcf66c48a7","en":"Failure with Fear","fr":"Échec avec Peur"}
 {"id":"91.11989.cell-value.1","section":"running-an-adventure-core-gm-mechanics-dynamic-countdown-advancement","refs":["91.11989"],"source":"d6eb9d7f57305568f0e5","en":"No advancement"}
 {"id":"91.11990.cell-value.1","section":"running-an-adventure-core-gm-mechanics-dynamic-countdown-advancement","refs":["91.11990"],"source":"c5979c2d2971cd5bb997","en":"Tick down 3"}
-{"id":"91.11991.cell-value.1","section":"running-an-adventure-core-gm-mechanics-dynamic-countdown-advancement","refs":["91.11991"],"source":"ab18a78ba88ed00aeba4","en":"Failure with Hope"}
+{"id":"91.11991.cell-value.1","section":"running-an-adventure-core-gm-mechanics-dynamic-countdown-advancement","refs":["91.11991"],"source":"ab18a78ba88ed00aeba4","en":"Failure with Hope","fr":"Échec avec Espoir"}
 {"id":"91.11992.cell-value.1","section":"running-an-adventure-core-gm-mechanics-dynamic-countdown-advancement","refs":["91.11992"],"source":"d6eb9d7f57305568f0e5","en":"No advancement"}
 {"id":"91.11993.cell-value.1","section":"running-an-adventure-core-gm-mechanics-dynamic-countdown-advancement","refs":["91.11993"],"source":"2bbc99cd9281d086bb98","en":"Tick down 2"}
-{"id":"91.11994.cell-value.1","section":"running-an-adventure-core-gm-mechanics-dynamic-countdown-advancement","refs":["91.11994"],"source":"665c9657c61e1290aa4b","en":"Success with Fear"}
+{"id":"91.11994.cell-value.1","section":"running-an-adventure-core-gm-mechanics-dynamic-countdown-advancement","refs":["91.11994"],"source":"665c9657c61e1290aa4b","en":"Success with Fear","fr":"Réussite avec Peur"}
 {"id":"91.11995.cell-value.1","section":"running-an-adventure-core-gm-mechanics-dynamic-countdown-advancement","refs":["91.11995"],"source":"af63d30524137d0e9245","en":"Tick down 1"}
 {"id":"91.11996.cell-value.1","section":"running-an-adventure-core-gm-mechanics-dynamic-countdown-advancement","refs":["91.11996"],"source":"af63d30524137d0e9245","en":"Tick down 1"}
-{"id":"91.11997.cell-value.1","section":"running-an-adventure-core-gm-mechanics-dynamic-countdown-advancement","refs":["91.11997","91.11998"],"source":"8f1a5e3451a1e288a460","en":"Success with Hope"}
+{"id":"91.11997.cell-value.1","section":"running-an-adventure-core-gm-mechanics-dynamic-countdown-advancement","refs":["91.11997","91.11998"],"source":"8f1a5e3451a1e288a460","en":"Success with Hope","fr":"Réussite avec Espoir"}
 {"id":"91.11999.cell-value.1","section":"running-an-adventure-core-gm-mechanics-dynamic-countdown-advancement","refs":["91.11999"],"source":"2bbc99cd9281d086bb98","en":"Tick down 2"}
 {"id":"91.12000.cell-value.1","section":"running-an-adventure-core-gm-mechanics-dynamic-countdown-advancement","refs":["91.12000"],"source":"d6eb9d7f57305568f0e5","en":"No advancement"}
-{"id":"91.12001.cell-value.1","section":"running-an-adventure-core-gm-mechanics-dynamic-countdown-advancement","refs":["91.12001"],"source":"57181b71ada575148b58","en":"Critical Success"}
+{"id":"91.12001.cell-value.1","section":"running-an-adventure-core-gm-mechanics-dynamic-countdown-advancement","refs":["91.12001"],"source":"57181b71ada575148b58","en":"Critical Success","fr":"Réussite critique"}
 {"id":"91.12002.cell-value.1","section":"running-an-adventure-core-gm-mechanics-dynamic-countdown-advancement","refs":["91.12002"],"source":"c5979c2d2971cd5bb997","en":"Tick down 3"}
 {"id":"91.12003.cell-value.1","section":"running-an-adventure-core-gm-mechanics-dynamic-countdown-advancement","refs":["91.12003"],"source":"d6eb9d7f57305568f0e5","en":"No advancement"}
 {"id":"91.12004.minor-heading.1","section":"running-an-adventure-core-gm-mechanics-advanced-countdown-features","refs":["91.12004","91.12005"],"source":"3d7fa88f06c2542ef9eb","en":"{1}ADVANCED COUNTDOWN FEATURES{/1}"}

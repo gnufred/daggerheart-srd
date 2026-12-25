@@ -1,6 +1,6 @@
-{"id":"81.10595.span.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["81.10595"],"source":"8682718acd60565cff21","en":"{1}ROLL{/1}"}
-{"id":"81.10596.span.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["81.10596"],"source":"09cfdaedad7fed0f3c8f","en":"{1}LOOT{/1}"}
-{"id":"81.10597.span.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["81.10597"],"source":"fd3ca190f3d109128fe9","en":"{1}description{/1}"}
+{"id":"81.10595.span.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["81.10595"],"source":"8682718acd60565cff21","en":"{1}ROLL{/1}","fr":"{1}JET{/1}"}
+{"id":"81.10596.span.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["81.10596"],"source":"09cfdaedad7fed0f3c8f","en":"{1}LOOT{/1}","fr":"{1}BUTIN{/1}"}
+{"id":"81.10597.span.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["81.10597"],"source":"fd3ca190f3d109128fe9","en":"{1}description{/1}","fr":"{1}Description{/1}"}
 {"id":"81.10598.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["81.10598"],"source":"f655d9716ab5c073b376","en":"31","retained":"number, dice or symbol"}
 {"id":"81.10599.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["81.10599","81.10600"],"source":"59af5d69e007410b281f","en":"{1}Blood of the Yorgi{/1}"}
 {"id":"81.10601.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["81.10601","81.10602","81.10603","81.10604"],"source":"b5baed8c2bf36fb23d2b","en":"You can drink this blood to disappear from where you are and immediately reappear at a point you can see within Very Far range."}
@@ -49,9 +49,9 @@
 {"id":"81.10684.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["81.10684"],"source":"8ba06358b1a7db6527b5","en":"46","retained":"number, dice or symbol"}
 {"id":"81.10685.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["81.10685"],"source":"a374e3d0803965c1e07b","en":"{1}Wingsprout{/1}"}
 {"id":"81.10686.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["81.10686","81.10687","81.10688"],"source":"16273cb7a5fd22fc38fc","en":"You gain magic wings that allow you to fly for a number of minutes equal to your level."}
-{"id":"81.10689.span.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["81.10689"],"source":"8682718acd60565cff21","en":"{1}ROLL{/1}"}
-{"id":"81.10690.span.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["81.10690"],"source":"09cfdaedad7fed0f3c8f","en":"{1}LOOT{/1}"}
-{"id":"81.10691.span.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["81.10691"],"source":"fd3ca190f3d109128fe9","en":"{1}description{/1}"}
+{"id":"81.10689.span.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["81.10689"],"source":"8682718acd60565cff21","en":"{1}ROLL{/1}","fr":"{1}JET{/1}"}
+{"id":"81.10690.span.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["81.10690"],"source":"09cfdaedad7fed0f3c8f","en":"{1}LOOT{/1}","fr":"{1}BUTIN{/1}"}
+{"id":"81.10691.span.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["81.10691"],"source":"fd3ca190f3d109128fe9","en":"{1}description{/1}","fr":"{1}Description{/1}"}
 {"id":"81.10692.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["81.10692"],"source":"c99702ee4b3d84a7a2f9","en":"47","retained":"number, dice or symbol"}
 {"id":"81.10693.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["81.10693","81.10694"],"source":"a62885544fcb42fe05fe","en":"{1}Jar of Lost Voices{/1}"}
 {"id":"81.10695.cell-value.1","section":"core-mechanics-loot-consumables-core-set-consumables","refs":["81.10695","81.10696","81.10697","81.10698","81.10699","81.10700"],"source":"5e6c8b2d19eeca56b4fe","en":"You can open this jar to release a deafening echo of voices for a number of minutes equal to your Instinct. Creatures within Far range unprepared for the sound take 6d8 magic damage."}

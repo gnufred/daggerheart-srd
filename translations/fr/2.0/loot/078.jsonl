@@ -1,6 +1,6 @@
-{"id":"78.331.span.1","section":"core-mechanics-loot-items-additional-items","refs":["78.331"],"source":"8682718acd60565cff21","en":"{1}ROLL{/1}"}
-{"id":"78.332.span.1","section":"core-mechanics-loot-items-additional-items","refs":["78.332"],"source":"d1789d9f7bb4b248e8ba","en":"{1}Loot{/1}"}
-{"id":"78.333.span.1","section":"core-mechanics-loot-items-additional-items","refs":["78.333"],"source":"fd3ca190f3d109128fe9","en":"{1}description{/1}"}
+{"id":"78.331.span.1","section":"core-mechanics-loot-items-additional-items","refs":["78.331"],"source":"8682718acd60565cff21","en":"{1}ROLL{/1}","fr":"{1}JET{/1}"}
+{"id":"78.332.span.1","section":"core-mechanics-loot-items-additional-items","refs":["78.332"],"source":"d1789d9f7bb4b248e8ba","en":"{1}Loot{/1}","fr":"{1}Butin{/1}"}
+{"id":"78.333.span.1","section":"core-mechanics-loot-items-additional-items","refs":["78.333"],"source":"fd3ca190f3d109128fe9","en":"{1}description{/1}","fr":"{1}Description{/1}"}
 {"id":"78.334.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["78.334"],"source":"5efe79361efbe7b8cbee","en":"11","retained":"number, dice or symbol"}
 {"id":"78.335.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["78.335"],"source":"63fed08950e5949d12b4","en":"{1}Windup Toy{/1}"}
 {"id":"78.336.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["78.336"],"source":"aebf46d3055b859a6fbe","en":"This small mechanical device is shaped like a strixwolf pup and can be programmed to perform simple tricks."}

@@ -1,7 +1,7 @@
-{"id":"74.9753.minor-heading.1","section":"core-mechanics-armor-armor-tables-tier-4-levels-8-10","refs":["74.9753"],"source":"849fc73db4dc899c768b","en":"{1}TIER 4 (LEVELS 8–10){/1}"}
+{"id":"74.9753.minor-heading.1","section":"core-mechanics-armor-armor-tables-tier-4-levels-8-10","refs":["74.9753"],"source":"849fc73db4dc899c768b","en":"{1}TIER 4 (LEVELS 8–10){/1}","fr":"{1}PALIER 4 (NIVEAUX 8–10){/1}"}
 {"id":"74.9754.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-4-levels-8-10","refs":["74.9754"],"source":"6d813af3b1ebed4aadc4","en":"{1}Name{/1}","fr":"{1}Nom{/1}"}
-{"id":"74.9755.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-4-levels-8-10","refs":["74.9755","74.9756"],"source":"8a6c4226c7378a7f978d","en":"{1}Base Thresholds{/1}"}
-{"id":"74.9757.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-4-levels-8-10","refs":["74.9757","74.9758"],"source":"d43bf6f02857e267206e","en":"{1}Base Score{/1}"}
+{"id":"74.9755.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-4-levels-8-10","refs":["74.9755","74.9756"],"source":"8a6c4226c7378a7f978d","en":"{1}Base Thresholds{/1}","fr":"{1}Seuils de base{/1}"}
+{"id":"74.9757.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-4-levels-8-10","refs":["74.9757","74.9758"],"source":"d43bf6f02857e267206e","en":"{1}Base Score{/1}","fr":"{1}Valeur de base{/1}"}
 {"id":"74.9759.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-4-levels-8-10","refs":["74.9759"],"source":"8c84434f388a2a29a7b3","en":"{1}Feature{/1}","fr":"{1}Propriété{/1}"}
 {"id":"74.9760.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-4-levels-8-10","refs":["74.9760"],"source":"5b01e1bc2575702b3213","en":"{1}Legendary Mage Robes{/1}"}
 {"id":"74.9761.cell-value.1","section":"core-mechanics-armor-armor-tables-tier-4-levels-8-10","refs":["74.9761"],"source":"34b92e4dd65caefc8015","en":"10 / 31","retained":"number, dice or symbol"}
