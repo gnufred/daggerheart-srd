@@ -13,6 +13,7 @@ from catalog import (BASE, ENGLISH, MARKER, MECHANIC, ROOT, VERSION, digest,
 
 def numbers(text):
     plain = MARKER.sub('',text)
+    plain = re.sub(r'(\d+)(?:st|nd|rd|th)\b',r'\1',plain)
     return Counter(MECHANIC.findall(re.sub(r'(d\d+)s\b',r'\1',plain)))
 
 
