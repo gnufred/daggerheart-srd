@@ -1,0 +1,86 @@
+{"id":"77.225.span.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.225"],"source":"8682718acd60565cff21","en":"{1}ROLL{/1}"}
+{"id":"77.226.span.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.226"],"source":"d1789d9f7bb4b248e8ba","en":"{1}Loot{/1}"}
+{"id":"77.227.span.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.227"],"source":"fd3ca190f3d109128fe9","en":"{1}description{/1}"}
+{"id":"77.228.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.228"],"source":"5f87dc49f4eef471e164","en":"45","retained":"number, dice or symbol"}
+{"id":"77.229.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.229"],"source":"464341a433ef1a7ac0a2","en":"{1}Charm Relic{/1}"}
+{"id":"77.230.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.230"],"source":"bf219223f242a6f82d91","en":"You gain a +1 bonus to your Presence. You can only carry one relic."}
+{"id":"77.231.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.231"],"source":"8ba06358b1a7db6527b5","en":"46","retained":"number, dice or symbol"}
+{"id":"77.232.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.232"],"source":"290b303d077a20d55e3c","en":"{1}Enlighten Relic{/1}"}
+{"id":"77.233.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.233"],"source":"6f74d91aa6a33772880a","en":"You gain a +1 bonus to your Knowledge. You can only carry one relic."}
+{"id":"77.234.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.234"],"source":"c99702ee4b3d84a7a2f9","en":"47","retained":"number, dice or symbol"}
+{"id":"77.235.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.235"],"source":"a9c63036a00fa4acad8e","en":"{1}Honing Relic{/1}"}
+{"id":"77.236.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.236"],"source":"f8717c915b6901cfaf8e","en":"You gain a +1 bonus to an Experience of your choice. You can only carry one relic."}
+{"id":"77.237.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.237"],"source":"cc43b0b71b139f3e6e0d","en":"48","retained":"number, dice or symbol"}
+{"id":"77.238.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.238","77.239"],"source":"05c79075b2a2db50e5fd","en":"{1}Flickerfly Pendant{/1}"}
+{"id":"77.240.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.240","77.241"],"source":"19ea0995472710531a65","en":"While you carry this pendant, your weapons with a Melee range that deal physical damage have a gossamer sheen and can attack targets within Very Close range."}
+{"id":"77.242.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.242"],"source":"686d1ac1f38f75ea2b07","en":"49","retained":"number, dice or symbol"}
+{"id":"77.243.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.243","77.244"],"source":"98ecf85d36cd3125f69c","en":"{1}Lakestrider Boots{/1}"}
+{"id":"77.245.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.245"],"source":"7fc7431140ee9af7f71e","en":"You can walk on the surface of water as if it were soft ground."}
+{"id":"77.246.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.246"],"source":"031f2aa0047f17c5a3f2","en":"50","retained":"number, dice or symbol"}
+{"id":"77.247.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.247"],"source":"6fb5fa417e94f150a6c6","en":"{1}Clay Companion{/1}"}
+{"id":"77.248.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.248","77.249","77.250"],"source":"647bf0d04168189168c8","en":"When you sculpt this ball of clay into a clay animal companion, it behaves as that animal. For example, a clay spider can spin clay webs, while a clay bird can fly. The clay companion retains memory and identity across different shapes, but they can adopt new mannerisms with each form."}
+{"id":"77.251.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.251"],"source":"eaf1a95fd33539d1fb59","en":"51","retained":"number, dice or symbol"}
+{"id":"77.252.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.252","77.253"],"source":"4ceefe145dd09233423a","en":"{1}Mythic Dust Recipe{/1}"}
+{"id":"77.254.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.254"],"source":"fd56a34389a3cf901a60","en":"As a downtime move, you can use a handful of fine gold dust to craft Mythic Dust."}
+{"id":"77.255.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.255"],"source":"08bddf6c5d53c62ee841","en":"52","retained":"number, dice or symbol"}
+{"id":"77.256.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.256"],"source":"020634943580b6311c9f","en":"{1}Shard of Memory{/1}"}
+{"id":"77.257.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.257","77.258"],"source":"c7c7c70596472e182325","en":"Once per long rest, you can spend 2 Hope to recall a domain card from your vault instead of paying its Recall Cost."}
+{"id":"77.259.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.259"],"source":"622636a3ebc17d2da4e9","en":"53","retained":"number, dice or symbol"}
+{"id":"77.260.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.260"],"source":"5b4b3f7f0191f37d5557","en":"{1}Gem of Alacrity{/1}"}
+{"id":"77.261.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.261"],"source":"d420a2f553ab7c7a6684","en":"You can attach this gem to a weapon, allowing you to use your Agility when making an attack with that weapon."}
+{"id":"77.262.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.262"],"source":"d91499c301ccc3bffdf2","en":"54","retained":"number, dice or symbol"}
+{"id":"77.263.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.263"],"source":"9064800531c377e5b80d","en":"{1}Gem of Might{/1}"}
+{"id":"77.264.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.264","77.265"],"source":"97af9f86916100241fe4","en":"You can attach this gem to a weapon, allowing you to use your Strength when making an attack with that weapon."}
+{"id":"77.266.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.266"],"source":"a612ac5a159e7228a4d4","en":"55","retained":"number, dice or symbol"}
+{"id":"77.267.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.267"],"source":"a78f7877e316cbb69cf8","en":"{1}Gem of Precision{/1}"}
+{"id":"77.268.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.268","77.269"],"source":"02080308e28918f73ff0","en":"You can attach this gem to a weapon, allowing you to use your Finesse when making an attack with that weapon."}
+{"id":"77.270.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.270"],"source":"9ec00d7abec92940c2da","en":"56","retained":"number, dice or symbol"}
+{"id":"77.271.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.271"],"source":"3c4da50fd115523401ea","en":"{1}Gem of Insight{/1}"}
+{"id":"77.272.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.272","77.273"],"source":"4b45137dbc98b1f0e6e0","en":"You can attach this gem to a weapon, allowing you to use your Instinct when making an attack with that weapon."}
+{"id":"77.274.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.274"],"source":"e8fcd14d86aa150e5113","en":"57","retained":"number, dice or symbol"}
+{"id":"77.275.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.275"],"source":"f422bca8efe1199a96f1","en":"{1}Gem of Audacity{/1}"}
+{"id":"77.276.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.276","77.277"],"source":"800f18cf99bc0a393855","en":"You can attach this gem to a weapon, allowing you to use your Presence when making an attack with that weapon."}
+{"id":"77.278.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.278"],"source":"2c51a6618472a7aad174","en":"58","retained":"number, dice or symbol"}
+{"id":"77.279.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.279"],"source":"452f3fa2a9157088ac93","en":"{1}Gem of Sagacity{/1}"}
+{"id":"77.280.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.280","77.281"],"source":"de62a4995b34689bbda5","en":"You can attach this gem to a weapon, allowing you to use your Knowledge when making an attack with that weapon."}
+{"id":"77.282.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.282"],"source":"0a90f2f3479b538fc945","en":"59","retained":"number, dice or symbol"}
+{"id":"77.283.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.283","77.284","77.285"],"source":"d7ccebcc55b2311753d8","en":"{1}Ring of Unbreakable Resolve{/1}"}
+{"id":"77.286.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.286"],"source":"ac752a89fcd85c6b3719","en":"Once per session, when the GM spends a Fear, you can spend 4 Hope to cancel the effects of that spent Fear."}
+{"id":"77.287.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.287"],"source":"783cdd9c185bca02b27d","en":"60","retained":"number, dice or symbol"}
+{"id":"77.288.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.288"],"source":"e027faf869a08e8d8e23","en":"{1}Belt of Unity{/1}"}
+{"id":"77.289.cell-value.1","section":"core-mechanics-loot-items-core-set-items","refs":["77.289"],"source":"3f6a796547e052238945","en":"Once per session, you can spend 5 Hope to lead a Tag Team Roll with three PCs instead of two."}
+{"id":"77.290.minor-heading.1","section":"core-mechanics-loot-items-additional-items","refs":["77.290"],"source":"65ab357fcc83d38f4e85","en":"{1}Additional Items{/1}"}
+{"id":"77.291.tip.1","section":"core-mechanics-loot-items-additional-items","refs":["77.291"],"source":"d63df8882b430346cff1","en":"{1}{2}The following table includes the items from the Hope & Fear Expansion Set.{/2}{/1}"}
+{"id":"77.292.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.292"],"source":"8682718acd60565cff21","en":"{1}ROLL{/1}"}
+{"id":"77.293.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.293"],"source":"d1789d9f7bb4b248e8ba","en":"{1}Loot{/1}"}
+{"id":"77.294.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.294"],"source":"fd3ca190f3d109128fe9","en":"{1}description{/1}"}
+{"id":"77.295.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.295"],"source":"42722e20e6568de927b6","en":"1","retained":"number, dice or symbol"}
+{"id":"77.296.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.296"],"source":"57c323886cb0ef3a4831","en":"{1}Caltrops{/1}"}
+{"id":"77.297.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.297","77.298"],"source":"cdc08de5feb6fcb43338","en":"You can spread these caltrops in a Very Close area around you. A creature hastening through that area must mark a Stress."}
+{"id":"77.299.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.299"],"source":"1529584cb96c688e3ddc","en":"2","retained":"number, dice or symbol"}
+{"id":"77.300.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.300"],"source":"5311bb3f34e1de3ba7d3","en":"{1}Grapnel{/1}"}
+{"id":"77.301.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.301"],"source":"502a204744d67130d995","en":"You gain advantage on action rolls to climb sheer surfaces."}
+{"id":"77.302.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.302"],"source":"3b560a186f4d4f508393","en":"3","retained":"number, dice or symbol"}
+{"id":"77.303.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.303"],"source":"1bdffa7189b8f5281287","en":"{1}Ball Bearings{/1}"}
+{"id":"77.304.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.304"],"source":"78373f6bc31b518b01a0","en":"This pouch contains perfectly smooth metal spheres."}
+{"id":"77.305.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.305"],"source":"d351b38a67c7a6d023dd","en":"4","retained":"number, dice or symbol"}
+{"id":"77.306.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.306","77.307"],"source":"6cd6921737d33a021228","en":"{1}Box of Dragon Dust{/1}"}
+{"id":"77.308.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.308"],"source":"4ccfd2d9f3a6b611bd5a","en":"This snuffbox is filled with combustible powder."}
+{"id":"77.309.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.309"],"source":"5692fef0ec3e4e7d8e82","en":"5","retained":"number, dice or symbol"}
+{"id":"77.310.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.310","77.311"],"source":"c0a9ebe478b497ef1a92","en":"{1}Nighthawker’s Ring{/1}"}
+{"id":"77.312.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.312","77.313"],"source":"a6dc3648ec905da09f4f","en":"Spend a Hope to activate the gemstone in this ring until the end of the scene. While active, the gemstone changes color to indicate the wearer’s proximity to hidden treasure: warm colors for near, cool colors for far."}
+{"id":"77.314.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.314"],"source":"787a37f9b036101b2d25","en":"6","retained":"number, dice or symbol"}
+{"id":"77.315.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.315"],"source":"24be19cc07fd66bac1c7","en":"{1}Elven Spyglass{/1}"}
+{"id":"77.316.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.316"],"source":"52ede35ab2f56cd0ccfe","en":"You can use this spyglass to magnify your vision a hundredfold."}
+{"id":"77.317.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.317"],"source":"50d8ff3a3111c6077e87","en":"7","retained":"number, dice or symbol"}
+{"id":"77.318.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.318","77.319"],"source":"27092c70bd82b8902b5c","en":"{1}Gourmet Granules{/1}"}
+{"id":"77.320.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.320"],"source":"9c06dc44fa602cc05fa3","en":"This savory powder makes any food it’s sprinkled on delicious and healthy, no matter how bland or rotten it is."}
+{"id":"77.321.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.321"],"source":"9346eb64b9e1b944d03b","en":"8","retained":"number, dice or symbol"}
+{"id":"77.322.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.322"],"source":"13d1cb4ab8027ead4ff1","en":"{1}Collapsible Pole{/1}"}
+{"id":"77.323.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.323"],"source":"73d2ba4ffa61d51550f7","en":"You can break down this 18-foot pole into six interlinked 3-foot segments."}
+{"id":"77.324.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.324"],"source":"bc81ea27bc3a51a29dff","en":"9","retained":"number, dice or symbol"}
+{"id":"77.325.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.325"],"source":"714ddbcdf54cac4fba1c","en":"{1}Blackwing Quill{/1}"}
+{"id":"77.326.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.326"],"source":"955d7a53dacc619aed84","en":"This writing quill never runs out of ink or needs to be sharpened."}
+{"id":"77.327.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.327"],"source":"fe2a051f62dd3f4532a9","en":"10","retained":"number, dice or symbol"}
+{"id":"77.328.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.328","77.329"],"source":"0e0ff7fe31b121242921","en":"{1}Silee’s Folding Knife{/1}"}
+{"id":"77.330.cell-value.1","section":"core-mechanics-loot-items-additional-items","refs":["77.330"],"source":"1fb23bb35f0cb4519724","en":"This 3-inch blade has an edge that easily cuts through anything except the handle it’s stored in."}
