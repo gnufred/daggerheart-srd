@@ -40,6 +40,23 @@
     "overlapping_ligature_spaces": 1315,
     "ligature_codepoints": 98
   },
+  "editorial_corrections": [
+    {
+      "source_ref": "41.5035",
+      "before": "spend a Hope instead..",
+      "after": "spend a Hope instead."
+    },
+    {
+      "source_ref": "203.15986",
+      "before": "you create on your own..",
+      "after": "you create on your own."
+    },
+    {
+      "source_ref": "214.17579",
+      "before": "you gain a Hope..",
+      "after": "you gain a Hope."
+    }
+  ],
   "running_footer_pages": 223,
   "page_glyphs": {
     "1": 518,
@@ -270,9 +287,9 @@
   "verified": [
     "original and MCID-marked glyph sequences identical",
     "each PDF structure reference accounted for once",
-    "rendered HTML text and bold/italic characters match extracted source units",
+    "rendered HTML text and bold/italic characters match source units after recorded editorial corrections",
     "internal anchors resolve"
   ],
   "version": "2.0",
-  "html_sha256": "f9d31c12b23cf6b881059dff8f129e1a2f586f4043bf6887f2a1bb195ff74eb6"
+  "html_sha256": "fab625b3607883bca9a4694e5aa9a016a49008a52d729438674f058aa478b792"
 }

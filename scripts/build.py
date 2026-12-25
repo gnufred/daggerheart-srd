@@ -23,6 +23,11 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PDF = ROOT.parent / "pdfs" / "srd-20.pdf"
 SPACE = re.compile(r"\s+")
 LOOT_HEADERS = ["roll", "loot", "description"]
+DOUBLE_PERIOD_FIXES: dict[Ref, str] = {
+    (41, 5035): "spend a Hope instead..",
+    (203, 15986): "you create on your own..",
+    (214, 17579): "you gain a Hope..",
+}
 
 
 def escape(value: str) -> str:
@@ -509,6 +514,7 @@ class ContentAudit:
         self.source = source
         self.consumed = Counter()
         self.units: dict[str, Unit] = {}
+        self.editorial_corrections: list[dict[str, str]] = []
         self.figures: set[Ref] = set()
         self.table_count = 0
         self.rendered_tables = 0
@@ -600,9 +606,10 @@ class ContentAudit:
             "links_with_page_fallback": resolver.fallbacks,
             "source_table_fill_colors": ["#" + "".join(f"{channel:02x}" for channel in color) for color in sorted(self.table_fill_colors)],
             "glyph_normalizations": dict(self.source.corrections),
+            "editorial_corrections": self.editorial_corrections,
             "running_footer_pages": len(self.source.artifacts),
             "page_glyphs": dict(sorted(self.source.page_glyphs.items())),
-            "verified": ["original and MCID-marked glyph sequences identical", "each PDF structure reference accounted for once", "rendered HTML text and bold/italic characters match extracted source units", "internal anchors resolve"],
+            "verified": ["original and MCID-marked glyph sequences identical", "each PDF structure reference accounted for once", "rendered HTML text and bold/italic characters match source units after recorded editorial corrections", "internal anchors resolve"],
         }
 
 
@@ -754,12 +761,32 @@ class Renderer:
             raise ValueError(f"Reflow changed source characters or emphasis on page {node.first_page}: {original_text[:120]!r} vs {actual_text[:120]!r}")
         return self.audit.unit(node.refs, text if displayed is None else displayed), self.anchors(node.refs)
 
+    def correct_double_period(self, node: Node, text: RichText) -> RichText:
+        # Match both the PDF reference and the original wording so these
+        # reviewed punctuation edits stay local to the intended passages.
+        phrase = DOUBLE_PERIOD_FIXES.get(node.refs[0]) if node.refs else None
+        if phrase is None:
+            return text
+        plain = text.plain
+        start = plain.find(phrase)
+        if start == -1:
+            return text
+        extra_period = start + len(phrase) - 1
+        page, mcid = node.refs[0]
+        self.audit.editorial_corrections.append({
+            "source_ref": f"{page}.{mcid}",
+            "before": phrase,
+            "after": phrase[:-1],
+        })
+        return compact(text.slice(0, extra_period).pieces + text.slice(extra_period + 1, len(plain)).pieces)
+
     def text_block(self, block: Block) -> str:
         node, text, tag = block.node, block.text, block.tag
-        attrs, anchors = self.annotate(node, text)
+        displayed = self.correct_double_period(node, text)
+        attrs, anchors = self.annotate(node, text, displayed=displayed)
         if text.empty:
             return f'{anchors}<span hidden{attrs}></span>'
-        content = inline(text, self.links)
+        content = inline(displayed, self.links)
         if block.icon is not None:
             image = base64.b64encode(self.source.figure_png(block.icon)).decode("ascii")
             reference = self.audit.figure(block.icon)
@@ -869,11 +896,13 @@ class Renderer:
             body = self.text_for(body_node)
             markers.append(marker.plain)
             content = combine_text([marker, body])
+            displayed_body = self.correct_double_period(body_node, body)
+            displayed = combine_text([marker, displayed_body]) if displayed_body is not body else None
             item_text = Node("LI", [marker_node, body_node], item.page)
-            attrs, anchors = self.annotate(item_text, content)
+            attrs, anchors = self.annotate(item_text, content, displayed=displayed)
             self.audit.list_items += 1
             child_lists = "".join(self.render_list(child) for child in item.nodes if child.tag == "L")
-            rows.append(self.list_item(marker, body, attrs, anchors, child_lists))
+            rows.append(self.list_item(marker, displayed_body, attrs, anchors, child_lists))
         return self.list_container(rows, markers)
 
     @staticmethod
