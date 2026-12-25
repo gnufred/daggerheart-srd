@@ -620,6 +620,28 @@ Employer « à distance » pour une attaque *ranged*. « Tireur » désigne le r
 | Endurance countdown | compte à rebours d’endurance |
 | Doom track | piste du péril |
 
+### La Friche dévorante
+
+Conserver Fanewick et Haven. Dans cette campagne, la Friche désigne le phénomène et la flétrissure sa progression sur la fiche. Une divinité discrète peut être très puissante, comme Nikta. Le terme évoque sa présence familière dans le quotidien des mortels.
+
+| Anglais | Français |
+| --- | --- |
+| Wickling | Wickois, Wickoise |
+| Havenite | Havénois, Havénoise |
+| Haven Army | armée de Haven |
+| Faint Divinity | divinité discrète |
+| The Great Owl Nikta | la Grande Chouette Nikta |
+| Shepherd of the Seasons | Bergère des saisons |
+| Reaping Eye | Œil des moissons |
+| Sowing Eye | Œil des semailles |
+| Serpent’s Sickness | mal du serpent |
+| Lady’s veil | voile-de-dame |
+| Crimson lady’s veil | voile-de-dame cramoisi |
+| Night bloom | belle-de-nuit |
+| The Fanewraith | le Spectre de Fanewick (elle) |
+| Withered | Flétri |
+| Wither token | jeton de flétrissure |
+
 ## Cartes de domaine
 
 Les titres suivent l’ordre de l’[annexe anglaise](daggerheart-srd-2.0.html#appendix-domain-card-reference). Pour citer une carte, reprendre son titre complet. Un mot du titre peut se traduire différemment dans une règle. Ainsi, *Focus* dans *Deadly Focus* ne désigne aucune des deux mécaniques de classe.
