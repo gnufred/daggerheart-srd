@@ -13,7 +13,7 @@ import re
 import sys
 import unicodedata
 from collections import Counter, defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -27,6 +27,13 @@ DOUBLE_PERIOD_FIXES: dict[Ref, str] = {
     (41, 5035): "spend a Hope instead..",
     (203, 15986): "you create on your own..",
     (214, 17579): "you gain a Hope..",
+}
+# The Everyday Hero armor table prints these labels in regular type. Match
+# the bold italic treatment of the same armor features in the core equipment.
+ARMOR_FEATURE_EMPHASIS: dict[Ref, str] = {
+    (192, 14636): "Flexible:",
+    (192, 14643): "Heavy:",
+    (192, 14647): "Very Heavy:",
 }
 
 
@@ -1042,7 +1049,8 @@ class Renderer:
         result = [f'<tr class="{row_class.strip()}">' if row_class.strip() else "<tr>"]
         column = 0
         for cell in row:
-            attrs, anchors = self.annotate(cell.node, cell.text)
+            displayed = self.correct_armor_feature_emphasis(cell)
+            attrs, anchors = self.annotate(cell.node, cell.text, displayed=displayed)
             self.audit.rendered_cells += 1
             if cell.text.empty:
                 self.audit.rendered_empty_cells += 1
@@ -1073,7 +1081,7 @@ class Renderer:
                 indices = tier_starts + [len(cell.text.plain)]
                 value = "\n".join(f'<span class="tier-value">{inline(cell.text.slice(a, b), self.links)}</span>' for a, b in zip(indices, indices[1:]))
             else:
-                value = inline(cell.text, self.links)
+                value = inline(displayed, self.links)
             cell_attrs = f'{span}{scope}{cell_id}{label_attr}{class_attr}'
             if column == 0 and leading:
                 result.append(f'<{tag}{cell_attrs}>{leading}{anchors}<div class="cell-value"{attrs}>{value}</div></{tag}>')
@@ -1082,6 +1090,23 @@ class Renderer:
             column += colspan
         result.append("</tr>")
         return "".join(result)
+
+    def correct_armor_feature_emphasis(self, cell: TableCell) -> RichText:
+        refs = cell.node.refs
+        label = ARMOR_FEATURE_EMPHASIS.get(refs[0]) if refs else None
+        plain = cell.text.plain
+        if label is None or not plain.startswith(label + " "):
+            return cell.text
+        page, mcid = refs[0]
+        self.audit.editorial_corrections.append({
+            "source_ref": f"{page}.{mcid}",
+            "text": label,
+            "before": "regular",
+            "after": "bold italic",
+        })
+        prefix = cell.text.slice(0, len(label))
+        emphasized = [replace(piece, style=replace(piece.style, font="QuestaSans-BoldItalic")) for piece in prefix.pieces]
+        return RichText(emphasized + cell.text.slice(len(label), len(plain)).pieces)
 
     def fill_class(self, color: Rgb | None) -> str:
         if color is None:

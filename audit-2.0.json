@@ -47,6 +47,24 @@
       "after": "spend a Hope instead."
     },
     {
+      "source_ref": "192.14636",
+      "text": "Flexible:",
+      "before": "regular",
+      "after": "bold italic"
+    },
+    {
+      "source_ref": "192.14643",
+      "text": "Heavy:",
+      "before": "regular",
+      "after": "bold italic"
+    },
+    {
+      "source_ref": "192.14647",
+      "text": "Very Heavy:",
+      "before": "regular",
+      "after": "bold italic"
+    },
+    {
       "source_ref": "203.15986",
       "before": "you create on your own..",
       "after": "you create on your own."
@@ -291,5 +309,5 @@
     "internal anchors resolve"
   ],
   "version": "2.0",
-  "html_sha256": "53915aa569bc7800c170d6e2af20cd25b41ddd015605f3d997ce584b429d24d0"
+  "html_sha256": "c1d2e3139658040fa804946820a37b0fcafee325f79fefb5a8691dac6af2ce39"
 }
