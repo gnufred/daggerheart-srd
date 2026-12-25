@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Offline single-column reader for the Daggerheart System Reference Document 2.0.">
+  <meta name="description" content="An independent, offline HTML adaptation of SRD 2.0 by Frédéric Potvin.">
   <meta name="srd-source" content="srd-20.pdf">
   <meta name="srd-source-sha256" content="55d8b92b7e58aa1da99a4a59aa77352483ef4fbda71baddb9af9bfc1f333bd2a">
   <meta name="srd-source-pages" content="224">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
-  <title>Daggerheart SRD 2.0</title>
+  <title>Unofficial SRD Reader</title>
   <style>
 :root {
   color-scheme: light;
@@ -107,7 +107,6 @@ a:hover { text-decoration-thickness: .13em; }
 .toolbar-start { gap: .8rem; }
 .toolbar-controls { justify-content: flex-end; }
 .reader-brand { font-size: .95rem; font-weight: 750; letter-spacing: -.025em; overflow-wrap: anywhere; }
-.reader-brand span { margin-inline-start: .22em; font-weight: 500; color: var(--muted); font-size: .82em; white-space: nowrap; }
 .toolbar-button, .font-button {
   display: inline-flex;
   justify-content: center;
@@ -209,7 +208,9 @@ body[data-index-open="false"] .app-body { grid-template-columns: minmax(0, 1fr);
 #srd-document .cover-title { font-size: clamp(1.65em, 6vw, 3.1em); letter-spacing: -.025em; margin: 0 0 .12em; line-height: 1.08; }
 #srd-document .cover-subtitle { font-size: 1.13em; color: var(--secondary); margin-bottom: 1.7em; }
 #srd-document .cover-note { font-size: .84em; max-width: 62em; margin: .45em auto; }
-#srd-document .cover-note:nth-last-child(2) { border-top: 1px solid var(--line); margin-top: 2.15em; padding-top: 1.1em; }
+#srd-document .reader-attribution { border-top: 1px solid var(--line); margin-top: 2.5em; scroll-margin-top: 1rem; }
+#srd-document .source-front-matter { margin-block: 1.1em; font-size: .9em; color: var(--secondary); }
+#srd-document .source-front-matter summary { cursor: pointer; margin-bottom: .6em; }
 #srd-document .contents-title { margin: 0 0 .7em; font-size: 1.95em; }
 .source-toc { list-style: none; margin: 0; padding: 0; }
 .toc-entry { margin: 0 0 .3em; padding-left: .65em; font-size: .9em; }
@@ -337,7 +338,7 @@ body[data-index-open="false"] .app-body { grid-template-columns: minmax(0, 1fr);
       <button id="index-toggle" class="toolbar-button" type="button" aria-controls="index-panel" aria-expanded="true" title="Toggle contents">
         <span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>Index</span>
       </button>
-      <div class="reader-brand">Daggerheart <span>SRD 2.0</span></div>
+      <div class="reader-brand">Unofficial SRD Reader</div>
     </div>
     <div class="toolbar-controls">
       <button id="theme-toggle" class="toolbar-button" type="button" aria-pressed="false" title="Switch between light and dark reading modes"><span aria-hidden="true" class="theme-icon">◐</span><span id="theme-label">Dark</span></button>
@@ -354,7 +355,7 @@ body[data-index-open="false"] .app-body { grid-template-columns: minmax(0, 1fr);
       <div class="sidebar-heading"><span>Contents</span><button id="collapse-index" type="button" class="text-button">Collapse all</button></div>
       <nav id="index-nav" aria-label="SRD sections">
 <ul class="index-tree">
-<li class="index-leaf"><a href="#daggerheart" data-section="daggerheart">DAGGERHEART</a></li>
+<li class="index-leaf"><a href="#daggerheart" data-section="daggerheart">Unofficial SRD Reader</a></li>
 <li class="index-leaf"><a href="#contents" data-section="contents">CONTENTS</a></li>
 <li><details><summary><a href="#introduction" data-section="introduction">INTRODUCTION</a></summary><ul><li class="index-leaf"><a href="#introduction-what-is-this" data-section="introduction-what-is-this">WHAT IS THIS?</a></li>
 <li><details><summary><a href="#introduction-the-basics" data-section="introduction-the-basics">THE BASICS</a></summary><ul><li class="index-leaf"><a href="#introduction-the-basics-what-is-daggerheart" data-section="introduction-the-basics-what-is-daggerheart">WHAT IS DAGGERHEART?</a></li>
@@ -1462,16 +1463,14 @@ body[data-index-open="false"] .app-body { grid-template-columns: minmax(0, 1fr);
       </nav>
     </aside>
     <button id="index-scrim" class="index-scrim" type="button" aria-label="Close contents" hidden></button>
-    <main id="reading-pane" class="reading-pane" tabindex="0" aria-label="Daggerheart System Reference Document">
-      <article id="srd-document" aria-label="Daggerheart SRD 2.0">
-<section class="cover">
-<h1 class="cover-title" id="daggerheart" data-index-heading data-source-unit="s1" data-source-pages="1" data-source-refs="1.8"><span id="page-1" class="page-anchor" aria-hidden="true"></span><span class="display-heavy">DAGGERHEART</span></h1>
-<p class="cover-subtitle" data-source-unit="s2" data-source-pages="1" data-source-refs="1.0"><span class="display-thin">System reference Document 2.0</span></p>
-<p class="cover-note" data-source-unit="s3" data-source-pages="1" data-source-refs="1.6">SRD Writer: Rob Hebert | Technical Editor: Shawn Banerjee</p>
-<p class="cover-note" data-source-unit="s4" data-source-pages="1" data-source-refs="1.7">Layout: Matt Paquette &amp; Co., Matt Cole | Producers: Dani Gage and Madigan Hunt</p>
-<p class="cover-note" data-source-unit="s5" data-source-pages="1" data-source-refs="1.1 1.2">This document, including the Witherwild Campaign Frame, is considered Public Game Content per the Darrington Press Community Gaming License. Please read the Darrington Press Community Gaming License before using this material.</p>
-<p class="cover-note" data-source-unit="s6" data-source-pages="1" data-source-refs="1.3 1.4 1.5">© 2026 Critical Role LLC. All rights reserved. For more information, please visit <a href="http://www.darringtonpress.com/license" target="_blank" rel="noopener noreferrer"><span class="c-1e5e9e">www.darringtonpress.com/license</span></a>.</p>
-</section>
+    <main id="reading-pane" class="reading-pane" tabindex="0" aria-label="Unofficial SRD Reader">
+      <article id="srd-document" aria-labelledby="daggerheart">
+        <header class="cover">
+          <h1 class="cover-title" id="daggerheart" data-index-heading><span id="page-1" class="page-anchor" aria-hidden="true"></span>Unofficial SRD Reader</h1>
+          <p class="cover-subtitle">Independent HTML adaptation of SRD 2.0</p>
+          <p>Adapted by Frédéric Potvin · <a href="mailto:fred.potvin.50@gmail.com">fred.potvin.50@gmail.com</a></p>
+          <p class="cover-note"><a href="#attribution">Source, copyright and license</a></p>
+        </header>
 <h1 class="contents-title" id="contents" data-index-heading data-source-unit="s7" data-source-pages="2" data-source-refs="2.9"><span id="page-2" class="page-anchor" aria-hidden="true"></span><span class="display-thin c-000000">CONTENTS</span></h1>
 <ol class="source-toc">
 <li class="toc-entry toc-major" data-source-unit="s8" data-source-pages="2" data-source-refs="2.11 2.12 2.10"><a class="toc-label" href="#introduction"><strong>INTRODUCTION</strong></a></li>
@@ -11901,6 +11900,20 @@ body[data-index-open="false"] .app-body { grid-template-columns: minmax(0, 1fr);
 <p class="card-meta" data-source-unit="s8395" data-source-pages="224" data-source-refs="224.18933"><strong>Level 10 Valor Ability</strong></p>
 <p class="card-meta" data-source-unit="s8396" data-source-pages="224" data-source-refs="224.18934"><strong>Recall Cost: 1</strong></p>
 <p class="card-body" data-source-unit="s8397" data-source-pages="224" data-source-refs="224.18935 224.18936 224.18937 224.18938 224.18939">When you would mark an Armor Slot, roll a number of <strong>d6s</strong> equal to your Proficiency. If any roll a 6, reduce the severity by one threshold without marking an Armor Slot.</p>
+        <footer class="reader-attribution" id="attribution">
+          <h2>Attribution and license</h2>
+          <p>This product includes materials from the <a href="https://www.daggerheart.com/srd/">Daggerheart System Reference Document 2.0</a> © Critical Role, LLC. All rights reserved. Darrington Press created the source material, which is licensed under the <a href="https://darringtonpress.com/wp-content/uploads/2026/08/DPCGL_2.0_AUG_26_2026.pdf">Darrington Press Community Gaming License 2.0 (DPCGL 2.0)</a>.</p>
+          <p>Frédéric Potvin prepared this independent HTML adaptation under DPCGL 2.0. Changes include responsive layout, navigation and accessibility improvements, table and list reformatting, and minor editorial corrections. The adaptation was made directly from the official PDF. There are no known prior third-party modifications.</p>
+          <details class="source-front-matter">
+            <summary>Original SRD front matter</summary>
+<p data-source-unit="s1" data-source-pages="1" data-source-refs="1.8"><span class="display-heavy">DAGGERHEART</span></p>
+<p data-source-unit="s2" data-source-pages="1" data-source-refs="1.0"><span class="display-thin">System reference Document 2.0</span></p>
+<p data-source-unit="s3" data-source-pages="1" data-source-refs="1.6">SRD Writer: Rob Hebert | Technical Editor: Shawn Banerjee</p>
+<p data-source-unit="s4" data-source-pages="1" data-source-refs="1.7">Layout: Matt Paquette &amp; Co., Matt Cole | Producers: Dani Gage and Madigan Hunt</p>
+<p data-source-unit="s5" data-source-pages="1" data-source-refs="1.1 1.2">This document, including the Witherwild Campaign Frame, is considered Public Game Content per the Darrington Press Community Gaming License. Please read the Darrington Press Community Gaming License before using this material.</p>
+<p data-source-unit="s6" data-source-pages="1" data-source-refs="1.3 1.4 1.5">© 2026 Critical Role LLC. All rights reserved. For more information, please visit <a href="http://www.darringtonpress.com/license" target="_blank" rel="noopener noreferrer"><span class="c-1e5e9e">www.darringtonpress.com/license</span></a>.</p>
+          </details>
+        </footer>
       </article>
     </main>
   </div>

@@ -21,6 +21,7 @@ from pdf_source import Box, Link, Node, PdfSource, Ref, Rgb, Run, Style
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PDF = ROOT.parent / "pdfs" / "srd-20.pdf"
+READER_TITLE = "Unofficial SRD Reader"
 SPACE = re.compile(r"\s+")
 LOOT_HEADERS = ["roll", "loot", "description"]
 DOUBLE_PERIOD_FIXES: dict[Ref, str] = {
@@ -791,6 +792,8 @@ class Renderer:
             image = base64.b64encode(self.source.figure_png(block.icon)).decode("ascii")
             reference = self.audit.figure(block.icon)
             content += f'<img class="domain-icon" alt="" data-figure-ref="{reference}" src="data:image/png;base64,{image}">'
+        if block.page == 1:
+            return f'<p{attrs}>{anchors}{content}</p>'
         classes = []
         element = "p"
         heading_attr = ""
@@ -798,9 +801,7 @@ class Renderer:
             heading = block.heading
             element = f"h{min(heading.level, 6)}"
             heading_attr = f' id="{heading.id}" data-index-heading'
-            if node.first_page == 1:
-                classes.append("cover-title")
-            elif node.first_page == 2:
+            if node.first_page == 2:
                 classes.append("contents-title")
             elif tag == "H1":
                 classes.append("chapter-heading")
@@ -820,8 +821,6 @@ class Renderer:
                 classes.append("callout-heading")
             else:
                 classes.append("minor-heading")
-        elif node.first_page == 1:
-            classes.append("cover-subtitle" if tag == "Subtitle" else "cover-note")
         elif tag == "Body_Lead_paragraph":
             classes.append("lead")
         elif tag.startswith("Callout_2") or tag.startswith("Callout_3") or tag == "Paragraph_Style_1":
@@ -1194,8 +1193,9 @@ class Renderer:
             return self.stat_block(block)
         return self.text_block(block)
 
-    def render_document(self) -> str:
+    def render_document(self) -> tuple[str, str]:
         result = []
+        source_front_matter = []
         index = 0
         sphere_columns = {"Callout_3_-_3Column_Left", "Callout_3_-_3Column_Right"}
         while index < len(self.blocks):
@@ -1204,9 +1204,7 @@ class Renderer:
                 end = index
                 while end < len(self.blocks) and self.blocks[end].page == 1:
                     end += 1
-                result.append('<section class="cover">')
-                result.extend(self.render_block(item) for item in self.blocks[index:end])
-                result.append("</section>")
+                source_front_matter.extend(self.render_block(item) for item in self.blocks[index:end])
                 index = end
                 continue
             if block.tag in sphere_columns and index >= 2 and self.blocks[index - 2].text.plain == "SPHERE OF INFLUENCE EXAMPLES":
@@ -1244,12 +1242,14 @@ class Renderer:
         expected_pages = set(range(1, len(self.source.pdf) + 1))
         if self.page_anchors != expected_pages:
             raise ValueError(f"Missing source page anchors: {sorted(expected_pages - self.page_anchors)}")
-        return "\n".join(result)
+        return "\n".join(result), "\n".join(source_front_matter)
 
     def render_index(self) -> str:
         def render(heading: Heading, siblings: list[Heading]) -> str:
             title = heading.title
-            if label_key(title) == "grimdark campaigns":
+            if heading.page == 1:
+                title = READER_TITLE
+            elif label_key(title) == "grimdark campaigns":
                 title = title.upper()
             if sum(sibling.title == title for sibling in siblings) > 1 and heading.children and label_key(heading.children[0].title) in {"physical weapons", "magic weapons"}:
                 title += " · " + heading.children[0].title
@@ -1267,7 +1267,9 @@ def generate(pdf: Path, version: str) -> tuple[str, dict]:
     blocks = extract_blocks(source)
     headings = assign_headings(source, blocks)
     renderer = Renderer(source, blocks, headings)
-    content = renderer.render_document()
+    cover_heading = next(heading for heading in headings if heading.page == 1)
+    cover_anchor = renderer.anchors(blocks[0].node.refs)
+    content, source_front_matter = renderer.render_document()
     index = renderer.render_index()
     template = (ROOT / "reader" / "template.html").read_text(encoding="utf-8")
     css = (ROOT / "reader" / "reader.css").read_text(encoding="utf-8")
@@ -1278,6 +1280,10 @@ def generate(pdf: Path, version: str) -> tuple[str, dict]:
             raise ValueError(f"Source text color {color} needs a reader theme mapping")
     replacements = {
         "@@VERSION@@": escape(version),
+        "@@READER_TITLE@@": escape(READER_TITLE),
+        "@@COVER_ID@@": escape(cover_heading.id),
+        "@@COVER_ANCHOR@@": cover_anchor,
+        "@@SOURCE_FRONT_MATTER@@": source_front_matter,
         "@@SOURCE_NAME@@": escape(pdf.name),
         "@@SOURCE_SHA256@@": source.sha256,
         "@@SOURCE_PAGES@@": str(len(source.pdf)),

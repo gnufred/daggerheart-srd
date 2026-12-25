@@ -94,7 +94,6 @@ a:hover { text-decoration-thickness: .13em; }
 .toolbar-start { gap: .8rem; }
 .toolbar-controls { justify-content: flex-end; }
 .reader-brand { font-size: .95rem; font-weight: 750; letter-spacing: -.025em; overflow-wrap: anywhere; }
-.reader-brand span { margin-inline-start: .22em; font-weight: 500; color: var(--muted); font-size: .82em; white-space: nowrap; }
 .toolbar-button, .font-button {
   display: inline-flex;
   justify-content: center;
@@ -196,7 +195,9 @@ body[data-index-open="false"] .app-body { grid-template-columns: minmax(0, 1fr);
 #srd-document .cover-title { font-size: clamp(1.65em, 6vw, 3.1em); letter-spacing: -.025em; margin: 0 0 .12em; line-height: 1.08; }
 #srd-document .cover-subtitle { font-size: 1.13em; color: var(--secondary); margin-bottom: 1.7em; }
 #srd-document .cover-note { font-size: .84em; max-width: 62em; margin: .45em auto; }
-#srd-document .cover-note:nth-last-child(2) { border-top: 1px solid var(--line); margin-top: 2.15em; padding-top: 1.1em; }
+#srd-document .reader-attribution { border-top: 1px solid var(--line); margin-top: 2.5em; scroll-margin-top: 1rem; }
+#srd-document .source-front-matter { margin-block: 1.1em; font-size: .9em; color: var(--secondary); }
+#srd-document .source-front-matter summary { cursor: pointer; margin-bottom: .6em; }
 #srd-document .contents-title { margin: 0 0 .7em; font-size: 1.95em; }
 .source-toc { list-style: none; margin: 0; padding: 0; }
 .toc-entry { margin: 0 0 .3em; padding-left: .65em; font-size: .9em; }
