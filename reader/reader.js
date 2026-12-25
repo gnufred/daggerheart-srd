@@ -29,6 +29,7 @@
   let scale = 100;
   let indexOpen = !mobile.matches;
   let activeId = '';
+  let lastScrollTop = pane.scrollTop;
   let scrollFrame = 0;
   let resizeFrame = 0;
   let statusTimer;
@@ -75,6 +76,7 @@
     change();
     updateTables();
     if (anchor) pane.scrollTop += anchor.element.getBoundingClientRect().top - anchor.top;
+    lastScrollTop = pane.scrollTop;
     scheduleActive();
   }
 
@@ -155,7 +157,12 @@
         high = mid - 1;
       }
     }
-    revealIndex(headings[current].id);
+    const id = headings[current].id;
+    revealIndex(id);
+    if (pane.scrollTop !== lastScrollTop && location.hash !== `#${id}`) {
+      try { history.replaceState(history.state, '', `#${id}`); } catch { /* Leave the fragment alone if history is unavailable. */ }
+    }
+    lastScrollTop = pane.scrollTop;
   }
 
   function scheduleActive() {
@@ -169,6 +176,7 @@
     // Scroll only the reading pane. Scrolling every ancestor can move the
     // toolbar out of view when a long local document is opened at a fragment.
     pane.scrollTop += target.getBoundingClientRect().top - pane.getBoundingClientRect().top - 16;
+    lastScrollTop = pane.scrollTop;
     if (recordHistory && location.hash !== `#${id}`) {
       try { history.pushState(null, '', `#${id}`); } catch { location.hash = id; }
     }

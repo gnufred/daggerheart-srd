@@ -234,6 +234,7 @@ async function run() {
     const offset = await evaluate(`document.getElementById('page-12').parentElement.getBoundingClientRect().top -
       document.getElementById('reading-pane').getBoundingClientRect().top`);
     assert.ok(Math.abs(offset - 16) < 1, 'The page 12 link must scroll to the Brawler heading');
+    assert.equal(await evaluate('location.hash'), '#page-12', 'An explicit page link keeps its fragment');
     await evaluate(`location.hash = ''; document.getElementById('reading-pane').scrollTop = 0`);
   }
   const checkLists = async label => {
@@ -382,6 +383,17 @@ async function run() {
   await navigate(weapon);
   assert.equal(await evaluate('location.hash'), '#' + weapon);
   assert.equal(await evaluate('document.querySelector(".toolbar").getBoundingClientRect().top'), 0);
+  const historyLength = await evaluate('history.length');
+  await evaluate(`(() => {
+    const pane = document.getElementById('reading-pane');
+    const heading = document.getElementById('contents');
+    pane.scrollTop += heading.getBoundingClientRect().top - pane.getBoundingClientRect().top - 16;
+  })()`);
+  await delay(120);
+  assert.equal(await evaluate('location.hash'), '#contents');
+  assert.equal(await evaluate('document.querySelector(\'#index-nav [aria-current="location"]\').hash'), '#contents');
+  assert.equal(await evaluate('history.length'), historyLength, 'Scrolling keeps a single history entry');
+  await navigate(weapon);
   await screenshot('desktop-weapons');
   await click('#theme-toggle');
   assert.equal(await evaluate('document.documentElement.dataset.theme'), 'dark');
