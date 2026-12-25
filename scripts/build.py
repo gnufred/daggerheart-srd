@@ -21,7 +21,6 @@ from pdf_source import Box, Link, Node, PdfSource, Ref, Rgb, Run, Style
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PDF = ROOT.parent / "pdfs" / "srd-20.pdf"
-READER_TITLE = "Unofficial SRD Reader"
 SPACE = re.compile(r"\s+")
 LOOT_HEADERS = ["roll", "loot", "description"]
 DOUBLE_PERIOD_FIXES: dict[Ref, str] = {
@@ -1244,11 +1243,11 @@ class Renderer:
             raise ValueError(f"Missing source page anchors: {sorted(expected_pages - self.page_anchors)}")
         return "\n".join(result), "\n".join(source_front_matter)
 
-    def render_index(self) -> str:
+    def render_index(self, cover_title: str) -> str:
         def render(heading: Heading, siblings: list[Heading]) -> str:
             title = heading.title
             if heading.page == 1:
-                title = READER_TITLE
+                title = cover_title
             elif label_key(title) == "grimdark campaigns":
                 title = title.upper()
             if sum(sibling.title == title for sibling in siblings) > 1 and heading.children and label_key(heading.children[0].title) in {"physical weapons", "magic weapons"}:
@@ -1270,7 +1269,8 @@ def generate(pdf: Path, version: str) -> tuple[str, dict]:
     cover_heading = next(heading for heading in headings if heading.page == 1)
     cover_anchor = renderer.anchors(blocks[0].node.refs)
     content, source_front_matter = renderer.render_document()
-    index = renderer.render_index()
+    reader_title = f"Online SRD {version} (Unofficial)"
+    index = renderer.render_index(reader_title)
     template = (ROOT / "reader" / "template.html").read_text(encoding="utf-8")
     css = (ROOT / "reader" / "reader.css").read_text(encoding="utf-8")
     source_colors = {run.style.color for runs in source.runs.values() for run in runs}
@@ -1280,7 +1280,7 @@ def generate(pdf: Path, version: str) -> tuple[str, dict]:
             raise ValueError(f"Source text color {color} needs a reader theme mapping")
     replacements = {
         "@@VERSION@@": escape(version),
-        "@@READER_TITLE@@": escape(READER_TITLE),
+        "@@READER_TITLE@@": escape(reader_title),
         "@@COVER_ID@@": escape(cover_heading.id),
         "@@COVER_ANCHOR@@": cover_anchor,
         "@@SOURCE_FRONT_MATTER@@": source_front_matter,
