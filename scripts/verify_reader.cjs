@@ -195,6 +195,47 @@ async function run() {
     }
   };
   await checkObjectiveTable(false);
+  const checkMarkedHeadings = async label => {
+    const result = await evaluate(`(() => {
+      const headings = [...document.querySelectorAll('#srd-document :is(.square-heading, .card-heading)')];
+      const invalid = [];
+      let anchors = 0;
+      for (const heading of headings) {
+        const box = heading.getBoundingClientRect();
+        const fontSize = parseFloat(getComputedStyle(heading).fontSize);
+        const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+        let text = walker.nextNode();
+        while (text && !text.data.trim()) text = walker.nextNode();
+        if (!text) {
+          invalid.push(heading.id);
+          continue;
+        }
+        const offset = text.data.search(/\\S/);
+        const range = document.createRange();
+        range.setStart(text, offset);
+        range.setEnd(text, offset + 1);
+        const first = range.getBoundingClientRect();
+        const headingAnchors = heading.querySelectorAll(':scope > .page-anchor');
+        anchors += headingAnchors.length;
+        if (Math.abs(first.left - box.left - fontSize) > 1 || first.top - box.top > fontSize / 2 ||
+            [...headingAnchors].some(anchor => Math.abs(anchor.getBoundingClientRect().top - box.top) > 1)) {
+          invalid.push(heading.id);
+        }
+      }
+      return { headings: headings.length, anchors, invalid };
+    })()`);
+    assert.deepEqual(result.invalid, [], `${label}: square markers, page anchors or heading text are misaligned`);
+    console.log(`Verified ${result.headings} square-marked headings and ${result.anchors} heading page anchors at ${label}`);
+  };
+  await checkMarkedHeadings('desktop width');
+  if (version === '2.0') {
+    await evaluate(`location.hash = 'page-12'`);
+    await delay(150);
+    const offset = await evaluate(`document.getElementById('page-12').parentElement.getBoundingClientRect().top -
+      document.getElementById('reading-pane').getBoundingClientRect().top`);
+    assert.ok(Math.abs(offset - 16) < 1, 'The page 12 link must scroll to the Brawler heading');
+    await evaluate(`location.hash = ''; document.getElementById('reading-pane').scrollTop = 0`);
+  }
   const checkLists = async label => {
     const lists = await evaluate(`(() => {
       const doc = document.getElementById('srd-document');
@@ -405,6 +446,7 @@ async function run() {
   console.log(`Verified ${layouts.length} viewport, font and index combinations`);
   await setIndex(false);
   await checkObjectiveTable(true);
+  await checkMarkedHeadings('280px width and 200% font size');
   await checkLists('280px width and 200% font size');
   await checkEmptyCellFills('dark stacked tables at 280px');
   await viewport(360, 800);

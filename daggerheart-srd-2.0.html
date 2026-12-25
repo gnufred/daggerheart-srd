@@ -185,8 +185,10 @@ body[data-index-open="false"] .app-body { grid-template-columns: minmax(0, 1fr);
 #srd-document .chapter-heading { margin-top: 2.1em; padding-bottom: .28em; border-bottom: 1px solid var(--line); letter-spacing: .015em; }
 #srd-document .section-heading { margin-top: 1.6em; }
 #srd-document .minor-heading { font-size: 1.15em; margin-top: 1.3em; }
+#srd-document :is(.square-heading, .card-heading) { position: relative; padding-inline-start: 1em; }
+#srd-document :is(.square-heading, .card-heading)::before { content: ""; position: absolute; inset-block-start: .23em; inset-inline-start: 0; width: .62em; height: .62em; background: var(--border); }
+#srd-document :is(.square-heading, .card-heading) > .page-anchor { position: absolute; inset-block-start: 0; inset-inline-start: 0; }
 #srd-document .square-heading { font-size: 1.05em; }
-#srd-document .square-heading::before, #srd-document .card-heading::before { content: ""; display: inline-block; vertical-align: .1em; width: .62em; height: .62em; margin-right: .38em; background: var(--border); }
 #srd-document .card-heading::before { background: var(--ink); }
 #srd-document .card-heading { font-size: 1.12em; margin-top: 1.3em; }
 #srd-document .underlined-heading { border-bottom: 1px solid var(--line); padding-bottom: .18em; }
