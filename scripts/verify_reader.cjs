@@ -255,12 +255,17 @@ async function run() {
         return null;
       }
       const invalid = [];
+      const decoratedMarkers = [];
       for (const row of rows) {
         const marker = row.querySelector(':scope > .list-marker');
         const body = row.querySelector(':scope > .list-content');
         if (!marker || !body || row.parentElement.tagName !== 'LI') {
           invalid.push(row.textContent.slice(0, 100));
           continue;
+        }
+        if (marker.closest('a, u, ins') || marker.querySelector('a, u, ins') ||
+            getComputedStyle(marker).textDecorationLine.includes('underline')) {
+          decoratedMarkers.push(body.textContent.trim().slice(0, 100));
         }
         const a = firstTextRect(marker);
         const b = firstTextRect(body);
@@ -278,12 +283,13 @@ async function run() {
         const child = list.querySelector(':scope > li > .list-row .list-marker');
         return !parent || !child || child.getBoundingClientRect().left <= parent.getBoundingClientRect().left;
       }).map(list=>list.textContent.trim().slice(0,100));
-      return { rows: rows.length, invalid, orphaned, misnested };
+      return { rows: rows.length, invalid, orphaned, misnested, decoratedMarkers };
     })()`);
     if (audit) assert.equal(lists.rows, audit.rendered_list_items ?? audit.list_items);
     assert.deepEqual(lists.orphaned, [], `${label}: bullet paragraphs outside a list`);
     assert.deepEqual(lists.invalid, [], `${label}: misaligned or clipped list items`);
     assert.deepEqual(lists.misnested, [], `${label}: nested lists are misaligned`);
+    assert.deepEqual(lists.decoratedMarkers, [], `${label}: list markers must have no links or underlines`);
     console.log(`Verified ${lists.rows} list items at ${label}`);
   };
   await checkLists('desktop width');

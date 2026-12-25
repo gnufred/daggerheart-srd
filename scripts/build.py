@@ -869,8 +869,9 @@ class Renderer:
         return self.render_list(block.node)
 
     def list_item(self, marker: RichText, body: RichText, attrs: str = "", anchors: str = "", children: str = "") -> str:
+        marker_html = inline(marker, self.links, enable_links=False)
         return (
-            f'<li><div class="list-row"{attrs}><span class="list-marker" aria-hidden="true">{inline(marker, self.links)}</span> '
+            f'<li><div class="list-row"{attrs}><span class="list-marker" aria-hidden="true">{marker_html}</span> '
             f'<div class="list-content">{anchors}{inline(body, self.links)}</div></div>{children}</li>'
         )
 
