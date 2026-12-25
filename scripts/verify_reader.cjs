@@ -167,6 +167,34 @@ async function run() {
     assert.deepEqual(lootTables.continuationRolls, [19, 31], 'PDF page anchors must point to the continuation rolls');
     console.log('Verified four continuous loot tables and their continuation page anchors');
   }
+  const checkObjectiveTable = async stacked => {
+    if (version !== '2.0') return;
+    const table = await evaluate(`(() => {
+      const table = [...document.querySelectorAll('.rules-table')].find(table =>
+        table.rows[0]?.cells[0]?.textContent.trim() === '1d12' &&
+        table.rows[0]?.cells[1]?.textContent.trim() === 'Objective');
+      if (!table) return null;
+      const row = table.tBodies[0].rows[0];
+      return {
+        headings: [...(table.tHead?.rows[0].cells || [])].map(cell => cell.textContent.trim()),
+        rows: table.tBodies[0].rows.length,
+        stacked: table.parentElement.classList.contains('is-stacked'),
+        rollWidth: row.cells[0].getBoundingClientRect().width,
+        width: table.getBoundingClientRect().width,
+        labels: [...row.cells].map(cell => getComputedStyle(cell, '::before').content),
+      };
+    })()`);
+    assert.ok(table, 'Random Objectives table is present');
+    assert.deepEqual(table.headings, ['1d12', 'Objective']);
+    assert.equal(table.rows, 12);
+    assert.equal(table.stacked, stacked);
+    if (stacked) {
+      assert.deepEqual(table.labels, ['"1d12"', '"Objective"']);
+    } else {
+      assert.ok(table.rollWidth < table.width / 5, 'Objective text must get most of the table width');
+    }
+  };
+  await checkObjectiveTable(false);
   const checkLists = async label => {
     const lists = await evaluate(`(() => {
       const doc = document.getElementById('srd-document');
@@ -376,6 +404,7 @@ async function run() {
   assert.equal(failures.length, 0, `Horizontal overflow: ${JSON.stringify(failures.slice(0, 5))}`);
   console.log(`Verified ${layouts.length} viewport, font and index combinations`);
   await setIndex(false);
+  await checkObjectiveTable(true);
   await checkLists('280px width and 200% font size');
   await checkEmptyCellFills('dark stacked tables at 280px');
   await viewport(360, 800);

@@ -985,20 +985,25 @@ class Renderer:
         self.table_serial += 1
         serial = self.table_serial
         columns = max(sum(cell.node.colspan for cell in row) for row in rows)
-        has_header = all(cell.header for cell in rows[0])
-        header_texts = [cell.text.plain for cell in rows[0]] if has_header else []
+        first_row_texts = [cell.text.plain for cell in rows[0]]
+        # The PDF tags both column labels in the random objectives table as data cells.
+        objectives_table = first_row_texts == ["1d12", "Objective"]
+        has_header = objectives_table or all(cell.header for cell in rows[0])
+        header_texts = first_row_texts if has_header else []
         header_keys = [label_key(text) for text in header_texts]
         # Expand column-spanning heading labels to the columns they name.
         expanded_headers = [cell.text.plain for cell in rows[0] for _ in range(cell.node.colspan)] if has_header else []
         inverse_header = has_header and any(piece.style.color == (255, 255, 255) for cell in rows[0] for piece in cell.text.pieces if piece.text.strip())
         table_classes = "rules-table" + (" with-head" if has_header else " no-head") + (" inverse-head" if inverse_header else "")
+        if objectives_table:
+            table_classes += " fit-first-column"
         result = [f'<div class="table-wrap" data-min-em="{table_min_em(columns)}"><table class="{table_classes}">']
         if caption:
             attrs, anchors = self.annotate(caption.node, caption.text)
             self.audit.rendered_cells += 1
             fill = self.fill_class(caption.fill)
             result.append(f'<caption class="trait-caption{fill}"{attrs}>{anchors}{inline(caption.text, self.links)}</caption>')
-        widths = table_widths(header_texts, columns)
+        widths = None if objectives_table else table_widths(header_texts, columns)
         if widths:
             result.append("<colgroup>" + "".join(f'<col style="width:{width}%">' for width in widths) + "</colgroup>")
         start = 0

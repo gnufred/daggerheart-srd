@@ -221,6 +221,8 @@ body[data-index-open="false"] .app-body { grid-template-columns: minmax(0, 1fr);
 .table-wrap { width: 100%; min-width: 0; margin: .8em 0 1.4em; }
 .rules-table { width: 100%; min-width: 0; border-collapse: collapse; table-layout: fixed; font-size: .9em; line-height: 1.45; }
 .rules-table th, .rules-table td { min-width: 0; text-align: left; vertical-align: top; overflow-wrap: anywhere; padding: .55em .62em; }
+.table-wrap:not(.is-stacked) .fit-first-column { table-layout: auto; }
+.table-wrap:not(.is-stacked) .fit-first-column tr > :first-child { width: 1%; white-space: nowrap; }
 .rules-table th { font-weight: 500; border-bottom: 2px solid var(--ink); }
 .rules-table .cell-value { min-width: 0; }
 .rules-table thead th { background: transparent; }
