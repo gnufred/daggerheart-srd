@@ -91,7 +91,7 @@ async function check() {
     await page.waitForURL(url+'en/#page-12');
     assert.equal(await page.locator('a[download]').count(),2);
     await page.goto(url+'fr/');
-    await page.waitForSelector('#index-nav [aria-current="location"]');
+    await page.waitForSelector('#index-nav [aria-current="location"]', {state:'attached'});
     await page.locator('#language-switch').focus();
     const active = await page.locator('#index-nav [aria-current="location"]').getAttribute('href');
     await page.keyboard.press('Enter');
