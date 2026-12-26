@@ -16,6 +16,12 @@
       "flagged": 44,
       "idiom": 15,
       "meaning": 29
+    },
+    {
+      "revision": "9adc76e92b6b35487089519f5f09e0b6144271dc",
+      "passages": 47,
+      "flagged": 1,
+      "meaning": 1
     }
   ],
   "interface": {
