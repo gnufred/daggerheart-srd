@@ -127,9 +127,6 @@ async function run() {
     await evaluate(`if((document.body.dataset.indexOpen==='true')!==${open})document.getElementById('index-toggle').click()`);
     await delay(60);
   };
-  const openSettings = async () => {
-    if (!await evaluate('document.getElementById("reader-settings").open')) await click('#settings-toggle');
-  };
 
   await cdp('Page.enable');
   await cdp('Runtime.enable');
@@ -416,9 +413,7 @@ async function run() {
   assert.equal(await evaluate('history.length'), historyLength, 'Scrolling keeps a single history entry');
   await navigate(weapon);
   await screenshot('desktop-weapons');
-  await openSettings();
   await click('#theme-toggle');
-  await click('#settings-toggle');
   assert.equal(await evaluate('document.documentElement.dataset.theme'), 'dark');
   if (griffin) {
     const linkSelector = `.list-content a[href="#${griffin.id}"]`;
@@ -438,7 +433,6 @@ async function run() {
   await navigate(stat);
   await screenshot('desktop-dark-stat');
   assert.equal(await evaluate(`document.querySelector('a[data-section="${stat}"]').getAttribute('aria-current')`), 'location');
-  await openSettings();
   await click('#font-plus');
   assert.equal(await evaluate('document.querySelector("#font-value").textContent'), '110%');
   await click('#font-minus');
@@ -449,10 +443,8 @@ async function run() {
   assert.equal(await evaluate('document.querySelector("#index-panel").hidden'), false);
   const detailsToggled = await evaluate(`(() => {const group=document.querySelector('#index-nav details'); const before=group.open;group.querySelector('summary').click();return group.open!==before;})()`);
   assert.equal(detailsToggled, true);
-  await openSettings();
   await click('#fullscreen-toggle');
   assert.equal(await evaluate('Boolean(document.fullscreenElement)'), true);
-  await openSettings();
   await click('#fullscreen-toggle');
   assert.equal(await evaluate('Boolean(document.fullscreenElement)'), false);
 

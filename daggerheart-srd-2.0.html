@@ -65,7 +65,7 @@
   }
 
   function closeSettings(restoreFocus = false) {
-    if (!settings.open) return;
+    if (!overlayIndex.matches || !settings.open) return;
     settings.open = false;
     if (restoreFocus) settingsToggle.focus();
   }
@@ -284,7 +284,7 @@
   document.addEventListener('fullscreenchange', () => { syncFullscreen(); updateTables(); scheduleActive(); });
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
-    if (settings.open) {
+    if (overlayIndex.matches && settings.open) {
       closeSettings(true);
       return;
     }
@@ -303,6 +303,9 @@
   });
   resizeObserver.observe(pane);
   overlayIndex.addEventListener('change', () => {
+    const focusInControls = settings.contains(document.activeElement);
+    settings.open = !overlayIndex.matches;
+    if (focusInControls && overlayIndex.matches) settingsToggle.focus();
     applyIndex(!overlayIndex.matches && preferences.desktopIndex !== false, false);
     updateTables();
     scheduleActive();
@@ -312,6 +315,7 @@
   });
 
   groupStatMetrics();
+  settings.open = !overlayIndex.matches;
   applyTheme(savedTheme() ?? systemTheme(), false);
   applyFont(Number.isFinite(preferences.scale) ? preferences.scale : 100, false);
   applyIndex(!overlayIndex.matches && preferences.desktopIndex !== false, false);
@@ -440,7 +444,16 @@ a.toolbar-button { color: inherit; text-decoration: none; }
 .reader-settings { position: relative; margin-inline-start: auto; }
 .reader-settings > summary { cursor: pointer; list-style: none; }
 .reader-settings > summary::-webkit-details-marker { display: none; }
-.settings-icon { font-size: 1.05rem; line-height: 1; }
+.settings-icon { display: block; flex: none; inline-size: 1rem; block-size: 1rem; }
+.reader-settings > summary::after {
+  content: "";
+  inline-size: .36rem;
+  block-size: .36rem;
+  border-inline-end: 1.5px solid currentColor;
+  border-block-end: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.reader-settings[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 .settings-panel {
   position: absolute;
   inset-block-start: calc(100% + .4rem);
@@ -624,6 +637,25 @@ body[data-index-open="false"] .app-body { grid-template-columns: minmax(0, 1fr);
   .sidebar { position: absolute; z-index: 12; inset: 0 auto 0 0; width: min(87vw, 19rem); box-shadow: .4rem 0 1.25rem #0002; }
   .index-scrim { display: block; position: absolute; z-index: 10; inset: 0; border: 0; background: #0006; }
 }
+@media (width > 60rem) {
+  .reader-settings > summary { display: none; }
+  .settings-panel {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    position: static;
+    inline-size: auto;
+    max-block-size: none;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .settings-panel .font-controls { flex-wrap: nowrap; }
+  .settings-panel .font-controls output { min-inline-size: 3.25rem; }
+  .settings-panel .toolbar-button { white-space: nowrap; }
+}
 @media (max-width: 45rem) {
   .toolbar { padding: .48rem .7rem; gap: .4rem; }
   .reader-brand { display: none; }
@@ -633,10 +665,12 @@ body[data-index-open="false"] .app-body { grid-template-columns: minmax(0, 1fr);
   .stat-block { padding: .8em; }
 }
 @media (max-width: 27rem) {
-  .settings-label { display: none; }
   .toolbar-button { padding-inline: .6rem; }
   #srd-document { padding-inline: .85rem; }
   .callout { padding-inline: .8em; }
+}
+@media (max-width: 22.5rem) {
+  .settings-label { display: none; }
 }
 @media print {
   html, body { height: auto; overflow: visible; }
@@ -678,8 +712,11 @@ body[data-index-open="false"] .app-body { grid-template-columns: minmax(0, 1fr);
       <div class="reader-brand">Online SRD 2.0 (Unofficial)</div>
     </div>
     <details class="reader-settings" id="reader-settings">
-      <summary class="toolbar-button" id="settings-toggle" aria-label="Reader controls">
-        <span class="settings-icon" aria-hidden="true">Aa</span><span class="settings-label">Reader controls</span>
+      <summary class="toolbar-button" id="settings-toggle" aria-label="Settings">
+        <svg class="settings-icon" aria-hidden="true" width="16" height="16" viewBox="0 -.3 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 3h4l.6 2.5 1.4.8 2.5-.7 2 3.4-1.9 1.8v1.7l1.9 1.8-2 3.4-2.5-.7-1.4.8-.6 2.5h-4l-.6-2.5-1.4-.8-2.5.7-2-3.4 1.9-1.8v-1.7L3.5 9l2-3.4 2.5.7 1.4-.8z"></path>
+          <circle cx="12" cy="11.7" r="3"></circle>
+        </svg><span class="settings-label">Settings</span>
       </summary>
       <div class="settings-panel">
         <div class="font-controls" role="group" aria-label="Reading font size">

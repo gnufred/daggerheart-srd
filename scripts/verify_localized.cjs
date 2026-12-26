@@ -33,7 +33,12 @@ async function check() {
       assert.equal(await page.locator('a[download]').count(),0);
       assert.equal(await page.locator('img').count(),10);
       assert.ok(await page.locator('img').evaluateAll(imgs=>imgs.every(i=>i.complete && i.naturalWidth>0)));
-      await page.setViewportSize({width:360,height:800});
+      await page.setViewportSize({width:1001,height:770});
+      await page.waitForFunction(()=>document.getElementById('reader-settings').open);
+      assert.ok(await page.locator('#settings-toggle').isHidden());
+      assert.ok(await page.locator('#fullscreen-toggle').isVisible());
+      await page.setViewportSize({width:390,height:800});
+      await page.waitForFunction(()=>!document.getElementById('reader-settings').open);
       await page.locator('#index-toggle').focus();
       await page.keyboard.press('Enter');
       assert.ok(await page.locator('#index-panel').isVisible());
@@ -44,6 +49,15 @@ async function check() {
       assert.equal(await page.locator('.stat-block').count(),311);
       assert.equal(await page.locator('[data-index-heading]').count(),1322);
       const settings = page.locator('#settings-toggle');
+      assert.equal(await settings.getAttribute('aria-label'), lang==='fr'?'Réglages':'Settings');
+      assert.ok(await settings.evaluate(button=>{
+        const icon=button.querySelector('svg').getBoundingClientRect();
+        const label=button.querySelector('.settings-label').getBoundingClientRect();
+        const control=button.getBoundingClientRect();
+        const center=rect=>rect.top + rect.height/2;
+        return icon.width===16 && icon.height===16 &&
+          Math.abs(center(icon)-center(control))<1 && Math.abs(center(icon)-center(label))<1;
+      }), 'The gear should be centered with the visible label and button');
       await settings.focus();
       await page.keyboard.press('Enter');
       assert.ok(await page.locator('#theme-toggle').isVisible());
@@ -89,7 +103,7 @@ async function check() {
     await page.waitForURL(url+'en/#character-creation');
     assert.deepEqual(documents,[url,url+'en/']);
     assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
-    await page.locator('#settings-toggle').click();
+    assert.ok(await page.locator('#settings-toggle').isHidden());
     await page.locator('#font-plus').click();
     await page.emulateMedia({colorScheme:'light'});
     await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');

@@ -26,6 +26,10 @@
     {
       "revision": "6e2286a762f3d95520b38bfc199964c0bcdfd57e",
       "passages": 1
+    },
+    {
+      "revision": "27119d8db6bc7e8401a11994c6704c94331826b4",
+      "passages": 1
     }
   ],
   "interface": {
@@ -58,7 +62,8 @@
     "ui.27": "de950f77d6f2567c4bdc",
     "ui.28": "2dec8cfcec434bac3a16",
     "ui.29": "a0c2602c42c874d42ef3",
-    "ui.30": "243ebd8d6e6d018b3ef2"
+    "ui.30": "243ebd8d6e6d018b3ef2",
+    "ui.31": "7d95e6b9ca54f413814c"
   },
   "dictionary_sha256": "37fff4accf0abc4fe682bfea3f3f02c196491f5721a4ec384cde5b736b92a301"
 }

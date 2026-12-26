@@ -52,7 +52,7 @@
   }
 
   function closeSettings(restoreFocus = false) {
-    if (!settings.open) return;
+    if (!overlayIndex.matches || !settings.open) return;
     settings.open = false;
     if (restoreFocus) settingsToggle.focus();
   }
@@ -271,7 +271,7 @@
   document.addEventListener('fullscreenchange', () => { syncFullscreen(); updateTables(); scheduleActive(); });
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
-    if (settings.open) {
+    if (overlayIndex.matches && settings.open) {
       closeSettings(true);
       return;
     }
@@ -290,6 +290,9 @@
   });
   resizeObserver.observe(pane);
   overlayIndex.addEventListener('change', () => {
+    const focusInControls = settings.contains(document.activeElement);
+    settings.open = !overlayIndex.matches;
+    if (focusInControls && overlayIndex.matches) settingsToggle.focus();
     applyIndex(!overlayIndex.matches && preferences.desktopIndex !== false, false);
     updateTables();
     scheduleActive();
@@ -299,6 +302,7 @@
   });
 
   groupStatMetrics();
+  settings.open = !overlayIndex.matches;
   applyTheme(savedTheme() ?? systemTheme(), false);
   applyFont(Number.isFinite(preferences.scale) ? preferences.scale : 100, false);
   applyIndex(!overlayIndex.matches && preferences.desktopIndex !== false, false);

@@ -116,7 +116,16 @@ a.toolbar-button { color: inherit; text-decoration: none; }
 .reader-settings { position: relative; margin-inline-start: auto; }
 .reader-settings > summary { cursor: pointer; list-style: none; }
 .reader-settings > summary::-webkit-details-marker { display: none; }
-.settings-icon { font-size: 1.05rem; line-height: 1; }
+.settings-icon { display: block; flex: none; inline-size: 1rem; block-size: 1rem; }
+.reader-settings > summary::after {
+  content: "";
+  inline-size: .36rem;
+  block-size: .36rem;
+  border-inline-end: 1.5px solid currentColor;
+  border-block-end: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.reader-settings[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 .settings-panel {
   position: absolute;
   inset-block-start: calc(100% + .4rem);
@@ -300,6 +309,25 @@ body[data-index-open="false"] .app-body { grid-template-columns: minmax(0, 1fr);
   .sidebar { position: absolute; z-index: 12; inset: 0 auto 0 0; width: min(87vw, 19rem); box-shadow: .4rem 0 1.25rem #0002; }
   .index-scrim { display: block; position: absolute; z-index: 10; inset: 0; border: 0; background: #0006; }
 }
+@media (width > 60rem) {
+  .reader-settings > summary { display: none; }
+  .settings-panel {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    position: static;
+    inline-size: auto;
+    max-block-size: none;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .settings-panel .font-controls { flex-wrap: nowrap; }
+  .settings-panel .font-controls output { min-inline-size: 3.25rem; }
+  .settings-panel .toolbar-button { white-space: nowrap; }
+}
 @media (max-width: 45rem) {
   .toolbar { padding: .48rem .7rem; gap: .4rem; }
   .reader-brand { display: none; }
@@ -309,10 +337,12 @@ body[data-index-open="false"] .app-body { grid-template-columns: minmax(0, 1fr);
   .stat-block { padding: .8em; }
 }
 @media (max-width: 27rem) {
-  .settings-label { display: none; }
   .toolbar-button { padding-inline: .6rem; }
   #srd-document { padding-inline: .85rem; }
   .callout { padding-inline: .8em; }
+}
+@media (max-width: 22.5rem) {
+  .settings-label { display: none; }
 }
 @media print {
   html, body { height: auto; overflow: visible; }
