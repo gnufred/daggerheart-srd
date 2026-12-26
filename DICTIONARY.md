@@ -351,6 +351,7 @@ Les noms de classe prennent la minuscule en prose, par exemple « une pisteuse �
 | I Am the Weapon | L’arme, c’est moi | Bagarreur |
 | Combo Strike | Enchaînement | Bagarreur |
 | Evolution | Évolution | Druide |
+| Evolved | Forme évoluée | Forme animale du druide |
 | Beastform | Métamorphose animale | Druide |
 | Wildtouch | Toucher sauvage | Druide |
 | Frontline Tank | Rempart de première ligne | Défenseur |
@@ -374,6 +375,7 @@ Les noms de classe prennent la minuscule en prose, par exemple « une pisteuse �
 | Combat Training | Entraînement au combat | Maître d’armes |
 | Witch’s Charm | Charme du tisseur | Tisseur de charmes |
 | Hex | Maléfice | Tisseur de charmes |
+| Hexed | sous l’effet d’un Maléfice | Tisseur de charmes |
 | Commune | Communion | Tisseur de charmes |
 | Not This Time | Pas cette fois | Arcaniste |
 | Prestidigitation | Prestidigitation | Arcaniste |
@@ -472,6 +474,10 @@ Pour *Reborne*, le point commun est la rupture avec la communauté d’origine. 
 | Inventory | inventaire |
 | Weapon | arme |
 | Primary weapon | arme principale |
+| Returning Blade | lame de rappel |
+| Returning Axe | hache de rappel |
+| Focused | Précision (propriété d’arme) |
+| Follow-Up | Frappe complémentaire (propriété d’arme) |
 | Secondary weapon | arme secondaire |
 | Physical weapon | arme physique |
 | Magic weapon | arme magique |
@@ -578,6 +584,7 @@ Employer « à distance » pour une attaque *ranged*. « Tireur » désigne le r
 | Anglais | Français |
 | --- | --- |
 | Campaign frame | cadre de campagne |
+| Mortal Realm | monde des mortels |
 | Complexity rating | degré de complexité |
 | Pitch | accroche |
 | Tone & feel | ton et ambiance |
