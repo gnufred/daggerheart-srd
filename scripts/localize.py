@@ -120,7 +120,29 @@ def navigation(tree):
 
 def structure(tree):
     return {field:Counter(tree.xpath(f'//@{field}')) for field in
-            ('id','href','headers','colspan','src','data-source-refs','data-index-heading')}
+            ('id','href','headers','colspan','rowspan','src','data-source-refs','data-index-heading',
+             'data-figure-ref','data-source-pages','data-source-unit','class')}
+
+
+def inventory(tree):
+    refs = set(' '.join(tree.xpath('//@data-source-refs')).split())
+    refs.update(tree.xpath('//@data-figure-ref'))
+    empty = tree.xpath('//*[@class="cell-value" and not(normalize-space(.))]/..')
+    filled = sum(any('source-fill-' in el.get('class', '') for el in (cell,cell.getparent()))
+                 for cell in empty)
+    return dict(
+        source_pages=len(tree.xpath('//*[@class="page-anchor"]')),
+        source_structure_references=len(refs),
+        responsive_tables=len(tree.xpath('//article//table')),
+        rendered_empty_cells=len(empty),
+        rendered_empty_cells_with_fill=filled,
+        stat_blocks=len(tree.xpath('//*[starts-with(@class,"stat-block ")]')),
+        domain_cards=len(tree.xpath('//*[@class="card-heading"]')),
+        source_illustrations=len(tree.xpath('//article//img')),
+        rendered_list_items=len(tree.xpath('//*[@class="list-row"]')),
+        index_headings=len(tree.xpath('//*[@data-index-heading]')),
+        source_links_rendered=len(tree.xpath('//article//a[ancestor-or-self::*[@data-source-refs]]')),
+    )
 
 
 def french(preview):
@@ -163,14 +185,16 @@ def french(preview):
     ui(tree,preview)
     navigation(tree)
     result = serialize(tree)
-    if structure(html.document_fromstring(result)) != original:
+    rendered = html.document_fromstring(result)
+    if structure(rendered) != original:
         raise ValueError('French reader changed source anchors, links, tables, references or illustrations')
     english = json.loads(AUDIT.read_text())
-    inventory = {key:english[key] for key in (
-        'source_pages', 'source_structure_references', 'responsive_tables',
-        'rendered_empty_cells', 'rendered_empty_cells_with_fill', 'stat_blocks',
-        'source_illustrations', 'rendered_list_items', 'index_headings', 'source_links_rendered')}
-    return result,dict(**inventory,version=VERSION,language='fr',preview=preview,coverage=counts,
+    measured = inventory(rendered)
+    expected = dict(english, domain_cards=210)
+    for key, value in measured.items():
+        if expected[key] != value:
+            raise ValueError(f'French {key} count {value} differs from English {expected[key]}')
+    return result,dict(**measured,version=VERSION,language='fr',preview=preview,coverage=counts,
                        numeric_warnings=warnings,html_sha256=digest(result),english_sha256=digest(ENGLISH.read_text()))
 
 

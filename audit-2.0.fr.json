@@ -1,0 +1,23 @@
+{
+  "source_pages": 224,
+  "source_structure_references": 18940,
+  "responsive_tables": 54,
+  "rendered_empty_cells": 2,
+  "rendered_empty_cells_with_fill": 1,
+  "stat_blocks": 311,
+  "domain_cards": 210,
+  "source_illustrations": 10,
+  "rendered_list_items": 996,
+  "index_headings": 1322,
+  "source_links_rendered": 379,
+  "version": "2.0",
+  "language": "fr",
+  "preview": false,
+  "coverage": {
+    "verified": 10887,
+    "retained": 984
+  },
+  "numeric_warnings": [],
+  "html_sha256": "b8d719aa26c5d760ee5763027b56b45f00f1b1c868e90499c6cd0ba0ff6e6915",
+  "english_sha256": "c1d2e3139658040fa804946820a37b0fcafee325f79fefb5a8691dac6af2ce39"
+}

@@ -1,6 +1,26 @@
 # Online SRD 2.0 (Unofficial)
 
-Read the [SRD online](https://gnufred.dev/daggerheart-online-srd-20/) or download the [standalone HTML reader](./daggerheart-srd-2.0.html) to use it offline.
+[Start reading](https://gnufred.dev/daggerheart-srd/) in English or reopen the language you last selected. The language link in the toolbar keeps your current section. A direct link always opens the requested language.
+
+| Edition | Read online | Download a single HTML file |
+| --- | --- | --- |
+| English | [English reader](https://gnufred.dev/daggerheart-srd/en/) | [daggerheart-srd-2.0.html](https://gnufred.dev/daggerheart-srd/daggerheart-srd-2.0.html) |
+| Français | [Lire en français](https://gnufred.dev/daggerheart-srd/fr/) | [daggerheart-srd-2.0.fr.html](https://gnufred.dev/daggerheart-srd/daggerheart-srd-2.0.fr.html) |
+
+Pour lire hors ligne, utilisez le lien de téléchargement en haut du document en ligne. Chaque fichier contient le texte, les illustrations et les commandes de lecture dans une seule langue. La version française est une traduction indépendante du texte anglais.
+
+## Rebuild and verify
+
+The checked-in English reader and its audit are the source for localization. With Python 3.10+ and lxml installed, run the following from the repository root.
+
+```bash
+python -m unittest discover -s scripts
+python scripts/localize.py
+```
+
+The build produces the root language redirect, both hosted readers and the two downloads in `.local/daggerheart-srd/`. It writes the French audit one directory above the website. GitHub Pages checks the saved downloads and French audit against this build before deploying. Only the five HTML files go to Pages.
+
+See [the contributor guide](AGENTS.md) for PDF extraction, previews, independent review and browser tests. The [English–French dictionary](DICTIONARY.md) records the project's terminology.
 
 ## Attribution and license
 

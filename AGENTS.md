@@ -1,6 +1,6 @@
 # Daggerheart SRD reader
 
-This repository builds a portable, offline English reader for each Daggerheart SRD version. The current reader is `daggerheart-srd-2.0.html`, generated from `../../pdfs/srd-20.pdf`.
+This repository builds portable English and French readers. The English source reader is `daggerheart-srd-2.0.html`, generated from `../../pdfs/srd-20.pdf`. The French edition is `daggerheart-srd-2.0.fr.html`.
 
 ## Independent French translation
 
@@ -100,7 +100,7 @@ For version 2.0, the existing reviewed `../agent-srd/Entries/` compendium provid
 
 ## Resume the French edition
 
-From this repository, run `python scripts/catalog.py` after verifying English. It exports JSON Lines files in `translations/fr/2.0/`, grouped by topic and physical source page. Section boundaries can fall inside a file. Read adjacent pages for context. Run `python scripts/test_catalog.py` to check the export. The English audit tracks source coverage separately from translation progress.
+From this repository, run `python scripts/catalog.py` after verifying English. It exports JSON Lines files in `translations/fr/2.0/`, grouped by topic and physical source page. Section boundaries can fall inside a file. Read adjacent pages for context. Run `python -m unittest discover -s scripts` to check the export. The English audit tracks source coverage separately from translation progress.
 
 - Preserve each entry’s ID, section, source references, fingerprint and English text. Write the French passage in `fr`. Paired markers such as `{1}text{/1}` identify the original link or formatting. Keep every pair with the corresponding translated phrase. Structural page anchors, illustrations and bullet markers stay in the renderer.
 - The exporter carries forward exact matches. Reconcile any `previous` entry with its current source. A missing or changed passage needs a draft. Untranslated numbers and symbols carry an explicit retention reason. The source credit and license block on PDF page 1 remains intact.
@@ -109,3 +109,21 @@ From this repository, run `python scripts/catalog.py` after verifying English. I
 - Only publish when the full edition has passed independent review and both offline and hosted checks. Serve English by default at https://gnufred.dev/daggerheart-srd/ with section-preserving language links online only. Provide separate English and French downloads without a switch or ZIP.
 
 Use `python scripts/localize.py --preview` to rebuild the local pilot in `.local/daggerheart-srd/`. Review `.local/audit-2.0.fr.json`. Omitting `--preview` requires independently verified translations and no numeric discrepancies. Run `python -m unittest discover -s scripts`, then `CHROME_BIN=/path/to/chrome node scripts/verify_localized.cjs` with Playwright available on Node’s module path. The browser test uses a temporary loopback HTTP server for the two hosted routes after testing both standalone files offline. Keep the existing English checks as well.
+
+### Record a review and prepare the release
+
+Freeze the complete draft in a local commit. Give the independent reviewer the paired source and translation with surrounding text. Supply the catalog IDs and signatures, and exclude previous findings and translator notes. Include all retained passages and the interface. Use `review.ui_rows()` to enumerate the interface entries and `catalog.signature(row)` for the text signature. Keep the results in a private directory under `.local/`. Each JSON file maps passage IDs to a pair containing the signature and the list of findings. An empty list records an independent reading with no issues. A finding contains the severity (`meaning`, `idiom`, `term` or `source`), the English intent and likely French reading with an explanation, and the suggested wording.
+
+Run `python scripts/review.py .local/reviews REVIEWED_COMMIT --full` with that exact revision. For subsequent passes, point the command at a fresh directory and omit `--full`. Have a fresh reviewer recheck all edits and disputed passages, including other occurrences affected by a dictionary change. An edit invalidates its prior review. When changing the dictionary, explicitly reopen each affected row by assigning its current signature to `flagged` before editing the translation. Preserve the earlier English and French text in Git. Commit only the resulting coverage, findings counts and signatures. Keep the private reasoning and issue notes outside Git.
+
+Run the release build and check the results before committing. Both downloads should pass the complete layout tests. The hosted checks require Playwright and a browser capable of using the Chromium sandbox.
+
+```bash
+python scripts/localize.py
+cp .local/daggerheart-srd/daggerheart-srd-2.0.fr.html .
+cp .local/audit-2.0.fr.json .
+CHROME_BIN=/path/to/chromium node scripts/verify_reader.cjs daggerheart-srd-2.0.fr.html
+CHROME_BIN=/path/to/chromium node scripts/verify_localized.cjs
+```
+
+Keep `audit-2.0.json` and the English file unchanged unless the English source itself changes. After pushing the verified commit, follow the Pages workflow for its SHA. Run the hosted checks again with `SRD_LIVE_URL=https://gnufred.dev/daggerheart-srd/` and compare the two public downloads byte for byte with the release.

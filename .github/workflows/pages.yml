@@ -24,11 +24,19 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/configure-pages@v6.0.0
-      - name: Prepare the standalone reader
-        run: install -D -m 644 daggerheart-srd-2.0.html _site/index.html
+      - name: Validate the reviewed catalog and build both editions
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install 'lxml>=5'
+          .venv/bin/python -m unittest discover -s scripts
+          .venv/bin/python scripts/localize.py
+          cmp audit-2.0.fr.json .local/audit-2.0.fr.json
+          cmp daggerheart-srd-2.0.fr.html .local/daggerheart-srd/daggerheart-srd-2.0.fr.html
+          cmp daggerheart-srd-2.0.html .local/daggerheart-srd/daggerheart-srd-2.0.html
+          test "$(find .local/daggerheart-srd -type f | wc -l)" -eq 5
       - uses: actions/upload-pages-artifact@v5.0.1
         with:
-          path: _site
+          path: .local/daggerheart-srd
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5.0.1
