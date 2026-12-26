@@ -9,11 +9,18 @@
       "idiom": 245,
       "source": 40,
       "term": 64
+    },
+    {
+      "revision": "b29bdf029db37292471e3b3e451f006d94b0b19c",
+      "passages": 634,
+      "flagged": 44,
+      "idiom": 15,
+      "meaning": 29
     }
   ],
   "interface": {
     "ui.1": "9de8e4d6833967d03417",
-    "ui.2": null,
+    "ui.2": "8457763aad6f7d93b618",
     "ui.3": "39d8a98bb92d1615afb2",
     "ui.4": "db9e97490dcba85bbdcc",
     "ui.5": "57fd407f24b574d98b4e",
@@ -40,7 +47,8 @@
     "ui.26": "b2e120153221a7cbca92",
     "ui.27": "de950f77d6f2567c4bdc",
     "ui.28": "2dec8cfcec434bac3a16",
-    "ui.29": "a0c2602c42c874d42ef3"
+    "ui.29": "a0c2602c42c874d42ef3",
+    "ui.30": "243ebd8d6e6d018b3ef2"
   },
-  "dictionary_sha256": "d74820627e62becf3cdc9232722a6651c7a08f3a88847f11b8652cb79ae9a0bc"
+  "dictionary_sha256": "37fff4accf0abc4fe682bfea3f3f02c196491f5721a4ec384cde5b736b92a301"
 }
