@@ -295,30 +295,30 @@ La dernière colonne donne la forme à employer après « domaine » ou « empre
 
 ## Classes
 
-Les noms de classe prennent la minuscule en prose, par exemple « une pisteuse » ou « un maître d’armes ». Les formes courantes de la langue restent possibles, comme « druide ». Pour les renvois, distinguer la magie innée, le pacte, les rites et l’étude.
+Les noms de classe prennent la minuscule en prose, par exemple « une rôdeuse » ou « un guerrier ». Les formes courantes de la langue restent possibles, comme « druide ». Pour les renvois, distinguer la magie innée, le pacte, les rites et l’étude.
 
 | Anglais | Intitulé français | Autre forme |
 | --- | --- | --- |
-| Assassin | Lame secrète | une lame secrète |
+| Assassin | Assassin | assassine |
 | Bard | Ménestrel | ménestrelle |
 | Brawler | Bagarreur | bagarreuse |
 | Druid | Druide | druidesse |
 | Guardian | Défenseur | défenseuse |
-| Ranger | Pisteur | pisteuse |
+| Ranger | Rôdeur | rôdeuse |
 | Rogue | Fripon | friponne |
 | Seraph | Champion céleste | championne céleste |
-| Sorcerer | Mage inné | mage innée |
-| Warlock | Pactisant | pactisante |
-| Warrior | Maître d’armes | maîtresse d’armes |
-| Witch | Tisseur de charmes | tisseuse de charmes |
-| Wizard | Arcaniste | arcaniste |
+| Sorcerer | Arcaniste | arcaniste |
+| Warlock | Occultiste | occultiste |
+| Warrior | Guerrier | guerrière |
+| Witch | Sorcière | sorcier |
+| Wizard | Magicien | magicienne |
 
 ### Sous-classes
 
 | Anglais | Français | Classe |
 | --- | --- | --- |
-| Executioners Guild | Guilde des exécuteurs | Lame secrète |
-| Poisoners Guild | Guilde des empoisonneurs | Lame secrète |
+| Executioners Guild | Guilde des exécuteurs | Assassin |
+| Poisoners Guild | Guilde des empoisonneurs | Assassin |
 | Troubadour | Chantre | Ménestrel |
 | Wordsmith | Orfèvre des mots | Ménestrel |
 | Juggernaut | Brise-ligne | Bagarreur |
@@ -327,30 +327,30 @@ Les noms de classe prennent la minuscule en prose, par exemple « une pisteuse �
 | Warden of Renewal | Veilleur du renouveau | Druide |
 | Stalwart | Inébranlable | Défenseur |
 | Vengeance | Justicier | Défenseur |
-| Beastbound | Allié des bêtes | Pisteur |
-| Wayfinder | Éclaireur | Pisteur |
+| Beastbound | Allié des bêtes | Rôdeur |
+| Wayfinder | Éclaireur | Rôdeur |
 | Nightwalker | Passe-ombre | Fripon |
 | Syndicate | La Confrérie | Fripon |
 | Divine Wielder | Porteur de l’arme sacrée | Champion céleste |
 | Winged Sentinel | Vigie ailée | Champion céleste |
-| Elemental Origin | Souche élémentaire | Mage inné |
-| Primal Origin | Souche primordiale | Mage inné |
-| Pact of the Endless | Pacte de l’Éternel | Pactisant |
-| Pact of the Wrathful | Pacte du Courroux | Pactisant |
-| Call of the Brave | Appel des intrépides | Maître d’armes |
-| Call of the Slayer | Appel du pourfendeur | Maître d’armes |
-| Hedge | Voie des haies | Tisseur de charmes |
-| Moon | Voie de la lune | Tisseur de charmes |
-| School of Knowledge | École du savoir | Arcaniste |
-| School of War | École de guerre | Arcaniste |
+| Elemental Origin | Souche élémentaire | Arcaniste |
+| Primal Origin | Souche primordiale | Arcaniste |
+| Pact of the Endless | Pacte de l’Éternel | Occultiste |
+| Pact of the Wrathful | Pacte du Courroux | Occultiste |
+| Call of the Brave | Appel des intrépides | Guerrier |
+| Call of the Slayer | Appel du pourfendeur | Guerrier |
+| Hedge | Voie des haies | Sorcière |
+| Moon | Voie de la lune | Sorcière |
+| School of Knowledge | École du savoir | Magicien |
+| School of War | École de guerre | Magicien |
 
 ### Capacités de classe et d’Espoir
 
 | Anglais | Français | Classe |
 | --- | --- | --- |
-| Deadly Determination | Résolution mortelle | Lame secrète |
-| Marked for Death | Condamné à mort | Lame secrète |
-| Get In & Get Out | Entrer et disparaître | Lame secrète |
+| Deadly Determination | Résolution mortelle | Assassin |
+| Marked for Death | Condamné à mort | Assassin |
+| Get In & Get Out | Entrer et disparaître | Assassin |
 | Make a Scene | Faire un esclandre | Ménestrel |
 | Rally | Ralliement | Ménestrel |
 | Square Up | En garde ! | Bagarreur |
@@ -362,45 +362,45 @@ Les noms de classe prennent la minuscule en prose, par exemple « une pisteuse �
 | Wildtouch | Toucher sauvage | Druide |
 | Frontline Tank | Rempart de première ligne | Défenseur |
 | Unstoppable | Implacable | Défenseur |
-| Hold Them Off | Les tenir à distance | Pisteur |
-| Ranger’s Focus | Proie du pisteur | Pisteur |
+| Hold Them Off | Les tenir à distance | Rôdeur |
+| Ranger’s Focus | Proie du rôdeur | Rôdeur |
 | Rogue’s Dodge | Dérobade du fripon | Fripon |
 | Cloaked | Voilé | Fripon |
 | Sneak Attack | Attaque sournoise | Fripon |
 | Life Support | Souffle de vie | Champion céleste |
 | Prayer Dice | Dés de prière | Champion céleste |
-| Volatile Magic | Magie instable | Mage inné |
-| Arcane Sense | Perception magique | Mage inné |
-| Minor Illusion | Illusion mineure | Mage inné |
-| Channel Raw Power | Canaliser la puissance brute | Mage inné |
-| Patron’s Boon | Don de l’entité | Pactisant |
-| Patron’s Pact | Pacte avec l’entité | Pactisant |
-| Favor | Faveur | Pactisant |
-| No Mercy | Sans merci | Maître d’armes |
-| Attack of Opportunity | Attaque d’opportunité | Maître d’armes |
-| Combat Training | Entraînement au combat | Maître d’armes |
-| Witch’s Charm | Charme du tisseur | Tisseur de charmes |
-| Hex | Maléfice | Tisseur de charmes |
-| Hexed | sous l’effet d’un Maléfice | Tisseur de charmes |
-| Commune | Communion | Tisseur de charmes |
-| Not This Time | Pas cette fois | Arcaniste |
-| Prestidigitation | Prestidigitation | Arcaniste |
-| Strange Patterns | Motifs étranges | Arcaniste |
+| Volatile Magic | Magie instable | Arcaniste |
+| Arcane Sense | Perception magique | Arcaniste |
+| Minor Illusion | Illusion mineure | Arcaniste |
+| Channel Raw Power | Canaliser la puissance brute | Arcaniste |
+| Patron’s Boon | Don de l’entité | Occultiste |
+| Patron’s Pact | Pacte avec l’entité | Occultiste |
+| Favor | Faveur | Occultiste |
+| No Mercy | Sans merci | Guerrier |
+| Attack of Opportunity | Attaque d’opportunité | Guerrier |
+| Combat Training | Entraînement au combat | Guerrier |
+| Witch’s Charm | Charme de la sorcière | Sorcière |
+| Hex | Maléfice | Sorcière |
+| Hexed | sous l’effet d’un Maléfice | Sorcière |
+| Commune | Communion | Sorcière |
+| Not This Time | Pas cette fois | Magicien |
+| Prestidigitation | Prestidigitation | Magicien |
+| Strange Patterns | Motifs étranges | Magicien |
 
 ### Vocabulaire propre aux classes
 
 | Anglais | Français | Contexte |
 | --- | --- | --- |
-| Patron | entité tutélaire | Pactisant |
-| Sphere of influence | sphère d’influence | Pactisant |
+| Patron | entité tutélaire | Occultiste |
+| Sphere of influence | sphère d’influence | Occultiste |
 | Martial stance | posture de combat | Bagarreur |
 | Focus | Concentration | Bagarreur, ressource |
-| Focus | Proie | Pisteur, cible désignée |
+| Focus | Proie | Rôdeur, cible désignée |
 | Rally Die | dé de ralliement | Ménestrel |
 | Unstoppable Die | dé d’Implacable | Défenseur |
 | Beastform options | formes animales | Druide |
-| Companion training | dressage du compagnon | Pisteur |
-| Coven | cercle | Tisseur de charmes |
+| Companion training | dressage du compagnon | Rôdeur |
+| Coven | cercle | Sorcière |
 
 ## Origines
 
