@@ -183,6 +183,12 @@ Le sixième trait, *Knowledge*, figure parmi les [termes validés](#termes-valid
 | Enraptured | Captivé | Captiver et Fascination collective |
 | Stunned | Étourdi | Reflet hypnotique et Soleil étourdissant |
 | On Fire | En feu | Étreinte de braise |
+| Ablaze | Embrasé | Consommable, jet de dé à chaque action |
+| Ignited | Enflammé | État infligé par Embrasement |
+| Dizzied | pris de Vertige | Fumigation |
+| Dazed | Hébété | Hydre |
+| Scared | Effrayé | Rayon de Frayeur |
+| Terrified | Terrifié | Hurlement terrifiant de la vouivre |
 | Silenced | Réduit au silence | Silence ! |
 | Ongoing effect | effet persistant | tant que l’effet persiste |
 | Stacking effects | cumul des effets | les effets se cumulent |

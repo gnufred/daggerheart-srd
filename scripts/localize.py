@@ -67,7 +67,7 @@ def render(el,tags,value):
 def ui(tree,preview):
     labels = json.loads((BASE.parent/'interface.json').read_text())
     tree.set('lang','fr')
-    used = set()
+    used = {'Download for offline reading'}
     for el in tree.xpath('//title|//meta[@name="description"]|//header//*|//header|//aside[@id="index-panel"]|'
                          '//div[@class="sidebar-heading"]//*|//nav|//button|//main|//footer/h2|//summary[not(ancestor::nav)]'):
         for attr in ('aria-label','title','content',None):
@@ -188,7 +188,9 @@ def hosted(document,lang):
     # Only the hosted cover offers downloads. A saved file never needs its sibling.
     note = tree.find('.//p[@class="cover-note"]')
     downloads = etree.SubElement(note.getparent(),'p',{'class':'cover-note'})
-    downloads.text = 'Télécharger pour lire hors ligne · ' if lang == 'fr' else 'Download for offline reading · '
+    prompt = 'Download for offline reading'
+    downloads.text = (json.loads((BASE.parent/'interface.json').read_text())[prompt]
+                      if lang == 'fr' else prompt) + ' · '
     for code, label in [('en','English'),('fr','Français')]:
         name = f'daggerheart-srd-{VERSION}' + ('.fr' if code == 'fr' else '') + '.html'
         item = etree.SubElement(downloads,'a',href='../'+name,download=name,lang=code)
