@@ -7,8 +7,9 @@ import re
 
 from lxml import etree, html
 
-from catalog import (BASE, ENGLISH, MARKER, MECHANIC, ROOT, VERSION, digest,
-                     load, passages, read_english, status)
+from catalog import (AUDIT, BASE, ENGLISH, MARKER, MECHANIC, ROOT, VERSION, digest,
+                     load, passages, read_english, signature, status)
+from review import validate_report
 
 
 def numbers(text):
@@ -78,6 +79,9 @@ def ui(tree,preview):
                     el.set(attr,new)
                 else:
                     el.text = new
+    # The cover heading follows an empty page anchor, so it is a tail in lxml.
+    anchor = tree.find('.//h1[@class="cover-title"]/span[@class="page-anchor"]')
+    anchor.tail = labels[anchor.tail]
     script = tree.find('.//script')
     for key,value in labels.items():
         literal = "'"+key+"'"
@@ -136,10 +140,14 @@ def french(preview):
         if any(item.get(k)!=v for k,v in source.items()):
             raise ValueError(f'Stale source {key}')
         state = status(item)
+        if state == 'retained' and not preview and item.get('review') != signature(item):
+            raise ValueError('Incomplete release: unreviewed retention '+key)
+        if item.get('previous') and not preview:
+            raise ValueError('Unresolved source change '+key)
         counts[state] += 1
         if state == 'missing':
             el.set('lang','en')
-        elif state != 'retained':
+        elif not item.get('retained'):
             if numbers(item['en']) != numbers(item['fr']):
                 warnings.append(key)
             try:
@@ -150,12 +158,19 @@ def french(preview):
         raise ValueError('Unexpected translation IDs')
     if not preview and (warnings or set(counts)-{'retained','verified'}):
         raise ValueError(f'Incomplete release: {counts}, check numbers in {warnings[:10]}')
+    if not preview:
+        validate_report()
     ui(tree,preview)
     navigation(tree)
     result = serialize(tree)
     if structure(html.document_fromstring(result)) != original:
         raise ValueError('French reader changed source anchors, links, tables, references or illustrations')
-    return result,dict(version=VERSION,language='fr',preview=preview,coverage=counts,
+    english = json.loads(AUDIT.read_text())
+    inventory = {key:english[key] for key in (
+        'source_pages', 'source_structure_references', 'responsive_tables',
+        'rendered_empty_cells', 'rendered_empty_cells_with_fill', 'stat_blocks',
+        'source_illustrations', 'rendered_list_items', 'index_headings', 'source_links_rendered')}
+    return result,dict(**inventory,version=VERSION,language='fr',preview=preview,coverage=counts,
                        numeric_warnings=warnings,html_sha256=digest(result),english_sha256=digest(ENGLISH.read_text()))
 
 
@@ -170,6 +185,18 @@ def hosted(document,lang):
                              'href':'../'+other+'/','lang':other,'hreflang':other})
     link.text = name
     tree.find('.//div[@class="toolbar-start"]').append(link)
+    # Only the hosted cover offers downloads. A saved file never needs its sibling.
+    note = tree.find('.//p[@class="cover-note"]')
+    downloads = etree.SubElement(note.getparent(),'p',{'class':'cover-note'})
+    downloads.text = 'Télécharger pour lire hors ligne · ' if lang == 'fr' else 'Download for offline reading · '
+    for code, label in [('en','English'),('fr','Français')]:
+        name = f'daggerheart-srd-{VERSION}' + ('.fr' if code == 'fr' else '') + '.html'
+        item = etree.SubElement(downloads,'a',href='../'+name,download=name,lang=code)
+        item.text = label
+        if code == 'en':
+            item.tail = ' · '
+    style = etree.SubElement(tree.find('head'),'style')
+    style.text = '@media (max-width: 480px) { .reader-brand { display:none } }'
     script = etree.SubElement(tree.find('body'),'script')
     script.text = (ROOT/'reader/language.js').read_text()
     return serialize(tree)

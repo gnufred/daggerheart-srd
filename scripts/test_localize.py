@@ -50,6 +50,18 @@ class LocalizeTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'Incomplete release'):
                 french(False)
 
+    def test_hosted_links_and_translation(self):
+        from localize import hosted
+        document, report = french(True)
+        self.assertEqual(report['numeric_warnings'],[])
+        tree = html.document_fromstring(document)
+        self.assertIn('en français',tree.find('.//h1').text_content())
+        self.assertFalse(tree.xpath('//a[@download or @id="language-switch"]'))
+        site = html.document_fromstring(hosted(document,'fr'))
+        self.assertEqual(site.xpath('//a[@id="language-switch"]/@href'),['../en/'])
+        self.assertEqual(site.xpath('//a/@download'),
+                         ['daggerheart-srd-2.0.html','daggerheart-srd-2.0.fr.html'])
+
 
 if __name__ == '__main__':
     unittest.main()

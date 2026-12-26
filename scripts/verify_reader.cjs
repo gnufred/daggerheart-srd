@@ -18,6 +18,10 @@ if (!chrome) {
 const reader = path.resolve(process.argv[2] || path.join(repo, 'daggerheart-srd-2.0.html'));
 const screenshots = process.argv[3] && path.resolve(process.argv[3]);
 const version = path.basename(reader).match(/^daggerheart-srd-(.+)\.html$/)?.[1];
+const french = version === '2.0.fr';
+const current = version === '2.0' || french;
+const objective = french ? 'Objectif' : 'Objective';
+const griffinName = french ? 'Griffon' : 'Griffin';
 const auditPath = path.join(path.dirname(reader), `audit-${version}.json`);
 const audit = existsSync(auditPath) ? JSON.parse(readFileSync(auditPath, 'utf8')) : null;
 const profile = mkdtempSync(path.join(os.tmpdir(), 'daggerheart-reader-'));
@@ -145,10 +149,10 @@ async function run() {
     assert.equal(inventory.statBlocks, audit.stat_blocks);
     assert.equal(inventory.illustrations, audit.source_illustrations);
   }
-  if (version === '2.0') {
+  if (current) {
     const lootTables = await evaluate(`(() => {
       const tables = [...document.querySelectorAll('.rules-table')].filter(table =>
-        [...(table.tHead?.rows[0]?.cells || [])].map(cell => cell.textContent.trim().toLowerCase()).join('/') === 'roll/loot/description');
+        [...(table.tHead?.rows[0]?.cells || [])].map(cell => cell.textContent.trim().toLowerCase()).join('/') === '${french ? "jet/butin/description" : "roll/loot/description"}');
       const roll = row => Number(row?.cells[0]?.querySelector('.cell-value')?.textContent);
       return {
         tables: tables.map(table => ({
@@ -168,11 +172,11 @@ async function run() {
     console.log('Verified four continuous loot tables and their continuation page anchors');
   }
   const checkObjectiveTable = async stacked => {
-    if (version !== '2.0') return;
+    if (!current) return;
     const table = await evaluate(`(() => {
       const table = [...document.querySelectorAll('.rules-table')].find(table =>
         table.rows[0]?.cells[0]?.textContent.trim() === '1d12' &&
-        table.rows[0]?.cells[1]?.textContent.trim() === 'Objective');
+        table.rows[0]?.cells[1]?.textContent.trim() === '${objective}');
       if (!table) return null;
       const row = table.tBodies[0].rows[0];
       return {
@@ -185,11 +189,11 @@ async function run() {
       };
     })()`);
     assert.ok(table, 'Random Objectives table is present');
-    assert.deepEqual(table.headings, ['1d12', 'Objective']);
+    assert.deepEqual(table.headings, ['1d12', objective]);
     assert.equal(table.rows, 12);
     assert.equal(table.stacked, stacked);
     if (stacked) {
-      assert.deepEqual(table.labels, ['"1d12"', '"Objective"']);
+      assert.deepEqual(table.labels, ['"1d12"', JSON.stringify(objective)]);
     } else {
       assert.ok(table.rollWidth < table.width / 5, 'Objective text must get most of the table width');
     }
@@ -228,7 +232,7 @@ async function run() {
     console.log(`Verified ${result.headings} square-marked headings and ${result.anchors} heading page anchors at ${label}`);
   };
   await checkMarkedHeadings('desktop width');
-  if (version === '2.0') {
+  if (current) {
     await evaluate(`location.hash = 'page-12'`);
     await delay(150);
     const offset = await evaluate(`document.getElementById('page-12').parentElement.getBoundingClientRect().top -
@@ -315,15 +319,16 @@ async function run() {
   })()`);
   assert.deepEqual(splitLinkedWords, [], 'A link must not split a printed word');
   const griffin = await evaluate(`(() => {
-    const heading = [...document.querySelectorAll('.stat-name')].find(element=>element.textContent.trim()==='GRIFFIN');
+    const heading = [...document.querySelectorAll('.stat-name')].find(element=>element.textContent.trim()==='${griffinName.toUpperCase()}');
     if (!heading) return null;
     const href = '#'+heading.id;
     const body = [...document.querySelectorAll('.list-content')].find(element=>[...element.querySelectorAll('a')].some(link=>link.getAttribute('href')===href));
     return { id: heading.id, label: body?.textContent.trim(), links: [...(body?.querySelectorAll('a') || [])].map(link=>({ text: link.textContent, href: link.getAttribute('href') })) };
   })()`);
+  if (current) assert.ok(griffin);
   if (griffin) {
-    assert.equal(griffin.label, 'Griffin');
-    assert.deepEqual(griffin.links, [{ text: 'Griffin', href: '#' + griffin.id }]);
+    assert.equal(griffin.label, griffinName);
+    assert.deepEqual(griffin.links, [{ text: griffinName, href: '#' + griffin.id }]);
     console.log('Verified the complete Griffin link');
   }
   const checkEmptyCellFills = async label => {
@@ -376,8 +381,8 @@ async function run() {
   })()`);
   assert.equal(palette, true, 'Light mode must preserve the source text and table fill colors');
   await screenshot('desktop-cover');
-  const weapon = await evaluate(`Array.from(document.querySelectorAll('[data-index-heading]')).find(e=>e.textContent.trim()==='PRIMARY WEAPON TABLES')?.id || document.querySelectorAll('[data-index-heading]')[2].id`);
-  const stat = await evaluate(`Array.from(document.querySelectorAll('.stat-name')).find(e=>e.textContent.trim()==='GARGOYLE')?.id || document.querySelector('.stat-name').id`);
+  const weapon = await evaluate(`Array.from(document.querySelectorAll('[data-index-heading]')).find(e=>e.textContent.trim()==='${french ? 'TABLEAUX DES ARMES PRINCIPALES' : 'PRIMARY WEAPON TABLES'}')?.id || document.querySelectorAll('[data-index-heading]')[2].id`);
+  const stat = await evaluate(`Array.from(document.querySelectorAll('.stat-name')).find(e=>e.textContent.trim()==='${french ? 'GARGOUILLE' : 'GARGOYLE'}')?.id || document.querySelector('.stat-name').id`);
   const navigate = async id => { await evaluate(`document.querySelector('a[href="#'+${JSON.stringify(id)}+'"]').click()`); await delay(150); };
 
   await navigate(weapon);
@@ -409,7 +414,7 @@ async function run() {
   }
   await checkEmptyCellFills('dark desktop theme');
   if (screenshots) {
-    await evaluate(`(() => {const row=[...document.querySelectorAll('.rules-table tr')].find(row=>row.cells[0]?.textContent.trim()==='Leather Apron');if(!row)return;const pane=document.getElementById('reading-pane');pane.scrollTop+=row.getBoundingClientRect().top-pane.getBoundingClientRect().top-105;})()`);
+    await evaluate(`(() => {const row=[...document.querySelectorAll('.rules-table tr')].find(row=>row.cells[0]?.textContent.trim()==='${french ? 'Tablier de cuir' : 'Leather Apron'}');if(!row)return;const pane=document.getElementById('reading-pane');pane.scrollTop+=row.getBoundingClientRect().top-pane.getBoundingClientRect().top-105;})()`);
     await screenshot('dark-empty-table-cell');
   }
   await navigate(stat);

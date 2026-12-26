@@ -100,18 +100,22 @@ def passages(tree):
 
 
 def signature(entry):
-    return digest(json.dumps([entry['source'],entry['fr']],ensure_ascii=False))[:20]
+    return digest(json.dumps([entry['source'],entry.get('fr',entry.get('en'))],ensure_ascii=False))[:20]
 
 
 def status(entry):
+    if entry.get('flagged'):
+        return 'flagged' if entry['flagged'] == signature(entry) else 'corrected'
     if entry.get('retained'):
+        text = MARKER.sub('',entry['en'])
+        damage = re.fullmatch(r'd\d+(?:\+\d+)? (?:phy|mag|phy/mag)',text)
+        if 'fr' in entry or (not damage and re.search('[a-zA-Z]',text.replace('d',''))):
+            raise ValueError('Invalid retention '+entry['id'])
         return 'retained'
     if not entry.get('fr'):
         return 'missing'
     if entry.get('review') == signature(entry):
         return 'verified'
-    if entry.get('flagged'):
-        return 'flagged'
     if entry.get('review'):
         return 'corrected'
     return 'drafted'

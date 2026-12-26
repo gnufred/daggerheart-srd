@@ -4,8 +4,10 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
+const os = require('node:os');
 const { pathToFileURL } = require('node:url');
 const root = path.resolve(process.argv[2] || '.local/daggerheart-srd');
+const live = process.env.SRD_LIVE_URL;
 const server = http.createServer((req, res) => {
   const match = /^\/daggerheart-srd\/(en\/|fr\/)?$/.exec(req.url);
   if (!match) return res.writeHead(404).end();
@@ -15,6 +17,7 @@ const server = http.createServer((req, res) => {
 
 async function check() {
   const browser = await chromium.launch({executablePath: process.env.CHROME_BIN, chromiumSandbox: true});
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(),'srd-downloads-'));
   try {
     const context = await browser.newContext();
     const page = await context.newPage();
@@ -22,7 +25,20 @@ async function check() {
     page.on('pageerror', e => errors.push(e.message));
     await context.setOffline(true);
     for (const [lang, file] of [['fr','daggerheart-srd-2.0.fr.html'], ['en','daggerheart-srd-2.0.html']]) {
-      await page.goto(pathToFileURL(path.join(root,file)).href);
+      const isolated = path.join(temp,lang);
+      fs.mkdirSync(isolated);
+      const local = path.join(isolated,file);
+      fs.copyFileSync(path.join(root,file),local);
+      await page.goto(pathToFileURL(local).href);
+      assert.equal(await page.locator('a[download]').count(),0);
+      assert.equal(await page.locator('img').count(),10);
+      assert.ok(await page.locator('img').evaluateAll(imgs=>imgs.every(i=>i.complete && i.naturalWidth>0)));
+      await page.setViewportSize({width:360,height:800});
+      await page.locator('#index-toggle').focus();
+      await page.keyboard.press('Enter');
+      assert.ok(await page.locator('#index-panel').isVisible());
+      await page.keyboard.press('Escape');
+      assert.ok(await page.locator('#index-panel').isHidden());
       assert.equal(await page.locator('html').getAttribute('lang'),lang);
       assert.equal(await page.locator('#language-switch').count(),0);
       assert.equal(await page.locator('.stat-block').count(),311);
@@ -30,6 +46,7 @@ async function check() {
       if (await page.locator('html').getAttribute('data-theme')==='light') await page.locator('#theme-toggle').click();
       assert.equal(await page.locator('#theme-label').textContent(), lang==='fr'?'Clair':'Light');
       if (lang==='fr') {
+        assert.match(await page.locator('h1.cover-title').textContent(),/en français/);
         assert.match(await page.locator('#core-materials-classes-brawler-focus').textContent(),/CONCENTRATION/);
         assert.match(await page.locator('#core-materials-classes-ranger-class-feature + p').textContent(),/Proie/);
         assert.match(await page.locator('[id$="domain-forest-sprites"]').textContent(),/FARFADETS/);
@@ -52,23 +69,45 @@ async function check() {
       }
     }
     await context.setOffline(false);
-    await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
-    const url='http://127.0.0.1:'+server.address().port+'/daggerheart-srd/';
+    if (!live) await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+    const url=live || 'http://127.0.0.1:'+server.address().port+'/daggerheart-srd/';
     await page.setViewportSize({width:1280,height:840});
+    const documents = [];
+    page.on('request',req=>{ if (req.resourceType()==='document') documents.push(req.url().split('#')[0]); });
     await page.goto(url+'#character-creation');
     await page.waitForURL(url+'en/#character-creation');
+    assert.deepEqual(documents,[url,url+'en/']);
     await page.locator('#theme-toggle').click();
     await page.locator('#font-plus').click();
+    await page.locator('#index-toggle').click();
     await page.locator('#language-switch').click();
     await page.waitForURL(url+'fr/#character-creation');
+    assert.ok(await page.locator('#index-panel').isHidden());
     assert.equal(await page.locator('#font-value').textContent(),'110%');
     assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
     await page.goto(url+'#page-12');
     await page.waitForURL(url+'fr/#page-12');
     await page.locator('#language-switch').click();
     await page.waitForURL(url+'en/#page-12');
+    assert.equal(await page.locator('a[download]').count(),2);
+    await page.goto(url+'fr/');
+    await page.waitForSelector('#index-nav [aria-current="location"]');
+    await page.locator('#language-switch').focus();
+    const active = await page.locator('#index-nav [aria-current="location"]').getAttribute('href');
+    await page.keyboard.press('Enter');
+    await page.waitForURL(url+'en/'+active);
+    await page.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw new Error('disabled')}}));
+    await page.goto(url+'#page-12');
+    await page.waitForURL(url+'en/#page-12');
+    await page.setViewportSize({width:280,height:800});
+    await page.locator('#language-switch').click();
+    await page.waitForURL(url+'fr/#page-12');
+    assert.equal(await page.locator('html').getAttribute('lang'),'fr');
+    assert.ok(await page.locator('.toolbar').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
     assert.deepEqual(errors,[]);
     console.log('Both offline readers and online language switching verified.');
-  } finally {server.close();await browser.close();}
+  } finally {if (server.listening) server.close();
+    await browser.close();
+    fs.rmSync(temp,{recursive:true,force:true});}
 }
 check().catch(err=>{console.error(err);process.exitCode=1;});

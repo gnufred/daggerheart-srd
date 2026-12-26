@@ -42,6 +42,18 @@ class CatalogTests(unittest.TestCase):
                      and not set(e.get('data-source-refs').split()) <= coverage]
         self.assertEqual(uncovered,[])
 
+    def test_flagged_stamp_blocks_verification(self):
+        row = dict(id='test',source='abc',fr='Cible')
+        row['review'] = row['flagged'] = signature(row)
+        self.assertEqual(status(row),'flagged')
+        self.assertEqual(status(dict(row,fr='Adversaire')),'corrected')
+
+    def test_only_notation_can_be_retained(self):
+        row = dict(id='test',source='abc',retained='damage notation',en='d8 phy')
+        self.assertEqual(status(row),'retained')
+        with self.assertRaises(ValueError):
+            status(dict(row,en='Roll a die.'))
+
 
 if __name__ == '__main__':
     unittest.main()
