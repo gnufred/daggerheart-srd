@@ -1,7 +1,20 @@
-(() => {
+(async () => {
   'use strict';
 
   const root = document.documentElement;
+  const preferencesKey = 'daggerheart-srd-reader-preferences';
+  const colorScheme = window.matchMedia('(prefers-color-scheme: dark)');
+  let preferences = {};
+  // Browsers differ in how they store preferences for file:// documents.
+  try { preferences = JSON.parse(localStorage.getItem(preferencesKey) || '{}') || {}; } catch { /* Storage is optional. */ }
+  const savedTheme = () => ['light', 'dark'].includes(preferences.theme) ? preferences.theme : null;
+  const systemTheme = () => colorScheme.matches ? 'dark' : 'light';
+  let theme = savedTheme() ?? systemTheme();
+  root.dataset.theme = theme;
+
+  // Set the theme before paint, then wait for the offline document and controls.
+  await new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, { once: true }));
+
   const body = document.body;
   const pane = document.getElementById('reading-pane');
   const doc = document.getElementById('srd-document');
@@ -9,6 +22,8 @@
   const nav = document.getElementById('index-nav');
   const indexToggle = document.getElementById('index-toggle');
   const scrim = document.getElementById('index-scrim');
+  const settings = document.getElementById('reader-settings');
+  const settingsToggle = document.getElementById('settings-toggle');
   const themeToggle = document.getElementById('theme-toggle');
   const themeLabel = document.getElementById('theme-label');
   const fontMinus = document.getElementById('font-minus');
@@ -17,30 +32,29 @@
   const fullscreenToggle = document.getElementById('fullscreen-toggle');
   const fullscreenLabel = document.getElementById('fullscreen-label');
   const status = document.getElementById('status');
-  const mobile = window.matchMedia('(max-width: 760px)');
+  const overlayIndex = window.matchMedia('(max-width: 60rem)');
   const headings = [...doc.querySelectorAll('[data-index-heading]')];
   const indexLinks = new Map([...nav.querySelectorAll('[data-section]')].map(link => [link.dataset.section, link]));
   const tables = [...doc.querySelectorAll('.table-wrap')];
-  const preferencesKey = 'daggerheart-srd-reader-preferences';
   const minScale = 80;
   const maxScale = 200;
-  let preferences = {};
-  let theme = 'light';
   let scale = 100;
-  let indexOpen = !mobile.matches;
+  let indexOpen = !overlayIndex.matches;
   let activeId = '';
   let lastScrollTop = pane.scrollTop;
   let scrollFrame = 0;
   let resizeFrame = 0;
   let statusTimer;
 
-  // Browsers differ in how they store preferences for file:// documents.
-  // Every control works even when persistent storage is disabled.
-  try { preferences = JSON.parse(localStorage.getItem(preferencesKey) || '{}') || {}; } catch { preferences = {}; }
-
   function savePreferences() {
-    preferences = { theme, scale, desktopIndex: !mobile.matches ? indexOpen : preferences.desktopIndex };
+    preferences = { ...preferences, scale, desktopIndex: !overlayIndex.matches ? indexOpen : preferences.desktopIndex };
     try { localStorage.setItem(preferencesKey, JSON.stringify(preferences)); } catch { /* local file storage is optional */ }
+  }
+
+  function closeSettings(restoreFocus = false) {
+    if (!settings.open) return;
+    settings.open = false;
+    if (restoreFocus) settingsToggle.focus();
   }
 
   function showStatus(message) {
@@ -59,10 +73,32 @@
     }
   }
 
+  function groupStatMetrics() {
+    for (const paragraph of doc.querySelectorAll('.stat-metrics p')) {
+      const children = [...paragraph.childNodes];
+      if (!children.some(node => node.nodeType === Node.TEXT_NODE && node.data.includes('|'))) continue;
+      const groups = document.createDocumentFragment();
+      let field = groups.appendChild(document.createElement('span'));
+      for (const node of children) {
+        const parts = node.nodeType === Node.TEXT_NODE ? node.data.split(/(\|\s*)/) : [node];
+        field.append(parts[0]);
+        for (let i = 1; i < parts.length; i += 2) {
+          field.append('|');
+          field = document.createElement('span');
+          field.append(parts[i + 1]);
+          groups.append(parts[i].slice(1), field);
+        }
+      }
+      paragraph.replaceChildren(groups);
+      paragraph.classList.add('stat-metric-line');
+    }
+  }
+
   function getReadingAnchor() {
     const rect = pane.getBoundingClientRect();
     const article = doc.getBoundingClientRect();
-    const x = Math.min(rect.right - 20, Math.max(rect.left + 20, article.left + article.width / 2));
+    const textStart = article.left + parseFloat(getComputedStyle(doc).paddingInlineStart);
+    const x = Math.min(rect.right - 20, textStart + 36);
     for (const offset of [24, 55, 96]) {
       const element = document.elementFromPoint(x, rect.top + offset);
       const anchor = element?.closest('[data-source-unit]');
@@ -81,14 +117,17 @@
   }
 
   function applyTheme(value, persist = true) {
-    theme = value === 'dark' ? 'dark' : 'light';
+    theme = value;
     root.dataset.theme = theme;
     const dark = theme === 'dark';
     themeToggle.setAttribute('aria-pressed', String(dark));
     themeLabel.textContent = dark ? 'Light' : 'Dark';
     themeToggle.title = dark ? 'Switch to light reading mode' : 'Switch to dark reading mode';
     themeToggle.setAttribute('aria-label', themeToggle.title);
-    if (persist) savePreferences();
+    if (persist) {
+      preferences = { ...preferences, theme };
+      savePreferences();
+    }
   }
 
   function applyFont(value, persist = true) {
@@ -110,7 +149,7 @@
     const update = () => {
       body.dataset.indexOpen = String(indexOpen);
       index.hidden = !indexOpen;
-      scrim.hidden = !indexOpen || !mobile.matches;
+      scrim.hidden = !indexOpen || !overlayIndex.matches;
       indexToggle.setAttribute('aria-expanded', String(indexOpen));
       indexToggle.title = indexOpen ? 'Hide contents' : 'Show contents';
     };
@@ -172,7 +211,7 @@
   function navigate(id, recordHistory = true) {
     const target = document.getElementById(id);
     if (!target || !doc.contains(target)) return;
-    if (mobile.matches && indexOpen) applyIndex(false);
+    if (overlayIndex.matches && indexOpen) applyIndex(false);
     // Scroll only the reading pane. Scrolling every ancestor can move the
     // toolbar out of view when a long local document is opened at a fragment.
     pane.scrollTop += target.getBoundingClientRect().top - pane.getBoundingClientRect().top - 16;
@@ -190,6 +229,7 @@
   }
 
   document.addEventListener('click', event => {
+    if (!settings.contains(event.target)) closeSettings();
     const link = event.target.closest('a[href^="#"]');
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     const id = link.getAttribute('href').slice(1);
@@ -197,6 +237,9 @@
       event.preventDefault();
       navigate(id);
     }
+  });
+  document.addEventListener('focusin', event => {
+    if (!settings.contains(event.target)) closeSettings();
   });
 
   indexToggle.addEventListener('click', () => applyIndex(!indexOpen));
@@ -217,6 +260,7 @@
   }
 
   fullscreenToggle.addEventListener('click', async () => {
+    closeSettings(true);
     try {
       if (document.fullscreenElement) await document.exitFullscreen();
       else if (root.requestFullscreen) await root.requestFullscreen();
@@ -226,7 +270,12 @@
   });
   document.addEventListener('fullscreenchange', () => { syncFullscreen(); updateTables(); scheduleActive(); });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && mobile.matches && indexOpen && !document.fullscreenElement) {
+    if (event.key !== 'Escape') return;
+    if (settings.open) {
+      closeSettings(true);
+      return;
+    }
+    if (overlayIndex.matches && indexOpen && !document.fullscreenElement) {
       applyIndex(false);
       indexToggle.focus();
     }
@@ -240,15 +289,19 @@
     resizeFrame = requestAnimationFrame(() => { resizeFrame = 0; updateTables(); scheduleActive(); });
   });
   resizeObserver.observe(pane);
-  mobile.addEventListener('change', () => {
-    applyIndex(mobile.matches ? false : preferences.desktopIndex !== false, false);
+  overlayIndex.addEventListener('change', () => {
+    applyIndex(!overlayIndex.matches && preferences.desktopIndex !== false, false);
     updateTables();
     scheduleActive();
   });
+  colorScheme.addEventListener('change', () => {
+    if (!savedTheme()) applyTheme(systemTheme(), false);
+  });
 
-  applyTheme(preferences.theme, false);
+  groupStatMetrics();
+  applyTheme(savedTheme() ?? systemTheme(), false);
   applyFont(Number.isFinite(preferences.scale) ? preferences.scale : 100, false);
-  applyIndex(!mobile.matches && preferences.desktopIndex !== false, false);
+  applyIndex(!overlayIndex.matches && preferences.desktopIndex !== false, false);
   updateTables();
   syncFullscreen();
   requestAnimationFrame(() => { navigateHash(); updateActive(); });

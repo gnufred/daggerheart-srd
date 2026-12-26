@@ -228,11 +228,6 @@ def hosted(document,lang):
         item.text = label
         if code == 'en':
             item.tail = ' · '
-    style = etree.SubElement(tree.find('head'),'style')
-    style.text = """
-a.toolbar-button { color: inherit; text-decoration: none; }
-@media (max-width: 480px) { .reader-brand { display: none; } }
-"""
     script = etree.SubElement(tree.find('body'),'script')
     script.text = (ROOT/'reader/language.js').read_text()
     return serialize(tree)

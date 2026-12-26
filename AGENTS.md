@@ -29,8 +29,8 @@ When implementing localization, generate one self-contained HTML file per langua
 ## Requirements for every version
 
 - Treat the supplied, version-specific SRD PDF as the authoritative source. Keep every rule, example, heading, list item, profile, table value, credit, license statement, and meaningful illustration in source reading order.
-- Preserve the original wording, punctuation, inline bold and italic emphasis, and light-theme color palette. Use corresponding readable colors for the dark theme. Preserve source-specific heading and callout styling and the printed table cell fills. The font stacks support the source typefaces when installed and use local sans and serif alternatives otherwise.
-- Keep one continuous reading column. The nested left index must expand and collapse, and users must be able to hide the whole index, change the reading font size, change theme, and enter and exit fullscreen.
+- Preserve the original wording, punctuation, inline bold and italic emphasis, text colors in light mode, and printed table cell fills. Use corresponding readable colors for the dark theme. Retain the source's heading and callout distinctions while adapting the page background and heading weights for screens. The font stacks support the source typefaces when installed and use local sans and serif alternatives otherwise.
+- Keep one continuous reading column with a `60ch` prose measure and room for wider tables. Use an overlay index at phone and portrait tablet widths. Keep the index expandable and collapsible, and offer font size, theme and fullscreen in the reader controls. Start from the system theme and honor the reader's saved choice.
 - Keep tables responsive at narrow and wide screen widths, including large font settings. When a table grid becomes too wide, show each row as an entry with its original column labels and associated values. Preserve merged-cell relationships. Avoid horizontal scrolling.
 - Apply the original uniform row fill across every cell, including empty values that have no PDF text position to sample. Preserve any explicit individual cell fills and the original blank values.
 - Keep the runtime deliverable as one `.html` file. Embed scripts, styles, and illustrations in the document. Use local browser font stacks and avoid network dependencies or a local server. Preserve source link targets.
@@ -126,4 +126,4 @@ CHROME_BIN=/path/to/chromium node scripts/verify_reader.cjs daggerheart-srd-2.0.
 CHROME_BIN=/path/to/chromium node scripts/verify_localized.cjs
 ```
 
-Keep `audit-2.0.json` and the English file unchanged unless the English source itself changes. After pushing the verified commit, follow the Pages workflow for its SHA. Run the hosted checks again with `SRD_LIVE_URL=https://gnufred.dev/daggerheart-srd/` and compare the two public downloads byte for byte with the release.
+For changes to the shared reader, regenerate the English HTML and audit with `scripts/build.py` before the localization build. Keep the English output unchanged for translation-only edits. After pushing the verified commit, follow the Pages workflow for its SHA. Run the hosted checks again with `SRD_LIVE_URL=https://gnufred.dev/daggerheart-srd/` and compare the two public downloads byte for byte with the release.

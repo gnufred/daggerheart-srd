@@ -43,8 +43,18 @@ async function check() {
       assert.equal(await page.locator('#language-switch').count(),0);
       assert.equal(await page.locator('.stat-block').count(),311);
       assert.equal(await page.locator('[data-index-heading]').count(),1322);
+      const settings = page.locator('#settings-toggle');
+      await settings.focus();
+      await page.keyboard.press('Enter');
+      assert.ok(await page.locator('#theme-toggle').isVisible());
       if (await page.locator('html').getAttribute('data-theme')==='light') await page.locator('#theme-toggle').click();
       assert.equal(await page.locator('#theme-label').textContent(), lang==='fr'?'Clair':'Light');
+      await page.keyboard.press('Escape');
+      assert.ok(await page.locator('#theme-toggle').isHidden());
+      assert.ok(await settings.evaluate(el=>el === document.activeElement));
+      const metrics = page.locator('.stat-metric-line').first();
+      assert.equal(await metrics.locator(':scope > span').count(),4);
+      assert.match(await metrics.textContent(),/ 14 \| .*8\/15 \| .*8 \| .*3$/);
       if (lang==='fr') {
         assert.match(await page.locator('h1.cover-title').textContent(),/en français/);
         assert.match(await page.locator('#core-materials-classes-brawler-focus').textContent(),/CONCENTRATION/);
@@ -58,7 +68,7 @@ async function check() {
         assert.ok(await page.locator('td[data-label="Portée"]').count());
       }
       await page.evaluate(() => {for (let i=0;i<10;i++) document.querySelector('#font-plus').click();});
-      for (const width of [1440,760,360,280]) {
+      for (const width of [1440,1024,820,360,280]) {
         await page.setViewportSize({width,height:800});
         await page.waitForTimeout(200);
         const overflow = await page.evaluate(() => ['.toolbar','#reading-pane','.app-body'].filter(selector=>{
@@ -72,19 +82,32 @@ async function check() {
     if (!live) await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
     const url=live || 'http://127.0.0.1:'+server.address().port+'/daggerheart-srd/';
     await page.setViewportSize({width:1280,height:840});
+    await page.emulateMedia({colorScheme:'dark'});
     const documents = [];
     page.on('request',req=>{ if (req.resourceType()==='document') documents.push(req.url().split('#')[0]); });
     await page.goto(url+'#character-creation');
     await page.waitForURL(url+'en/#character-creation');
     assert.deepEqual(documents,[url,url+'en/']);
-    await page.locator('#theme-toggle').click();
+    assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+    await page.locator('#settings-toggle').click();
     await page.locator('#font-plus').click();
+    await page.emulateMedia({colorScheme:'light'});
+    await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');
+    await page.locator('#theme-toggle').click();
     await page.locator('#index-toggle').click();
     await page.locator('#language-switch').click();
     await page.waitForURL(url+'fr/#character-creation');
     assert.ok(await page.locator('#index-panel').isHidden());
     assert.equal(await page.locator('#font-value').textContent(),'110%');
     assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+    await page.setViewportSize({width:820,height:1180});
+    const pane = page.locator('#reading-pane');
+    const paneWidth = await pane.evaluate(el=>el.clientWidth);
+    await page.locator('#index-toggle').click();
+    assert.ok(await page.locator('#index-scrim').isVisible());
+    assert.equal(await pane.evaluate(el=>el.clientWidth),paneWidth);
+    await page.keyboard.press('Escape');
+    assert.ok(await page.locator('#index-panel').isHidden());
     await page.goto(url+'#page-12');
     await page.waitForURL(url+'fr/#page-12');
     await page.locator('#language-switch').click();
@@ -103,7 +126,13 @@ async function check() {
     await page.locator('#language-switch').click();
     await page.waitForURL(url+'fr/#page-12');
     assert.equal(await page.locator('html').getAttribute('lang'),'fr');
-    assert.ok(await page.locator('.toolbar').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    const toolbar = page.locator('.toolbar');
+    assert.ok(await toolbar.evaluate(el=>el.scrollWidth<=el.clientWidth+1 && el.offsetHeight<=65));
+    await page.locator('#settings-toggle').click();
+    assert.ok(await page.locator('.settings-panel').evaluate(el=>{
+      const rect=el.getBoundingClientRect();
+      return rect.left>=0 && rect.right<=innerWidth && el.scrollWidth<=el.clientWidth+1;
+    }));
     assert.deepEqual(errors,[]);
     console.log('Both offline readers and online language switching verified.');
   } finally {if (server.listening) server.close();

@@ -127,11 +127,15 @@ async function run() {
     await evaluate(`if((document.body.dataset.indexOpen==='true')!==${open})document.getElementById('index-toggle').click()`);
     await delay(60);
   };
+  const openSettings = async () => {
+    if (!await evaluate('document.getElementById("reader-settings").open')) await click('#settings-toggle');
+  };
 
   await cdp('Page.enable');
   await cdp('Runtime.enable');
   await cdp('Network.enable');
   await cdp('Log.enable');
+  await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }] });
   await cdp('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 });
   await viewport(1440, 900);
   await cdp('Page.navigate', { url: pathToFileURL(reader).href });
@@ -380,6 +384,18 @@ async function run() {
     });
   })()`);
   assert.equal(palette, true, 'Light mode must preserve the source text and table fill colors');
+  const desktop = await evaluate(`(() => {
+    const article = document.getElementById('srd-document');
+    const paragraph = article.querySelector(':scope > p');
+    return {
+      font: getComputedStyle(article).fontSize,
+      prose: paragraph.getBoundingClientRect().width,
+      table: article.querySelector('.table-wrap').getBoundingClientRect().width
+    };
+  })()`);
+  assert.equal(desktop.font, '18px');
+  assert.ok(desktop.prose > 500 && desktop.prose < 740, 'Keep desktop prose at a readable width');
+  assert.ok(desktop.table >= 900, 'Tables can use the full reading area');
   await screenshot('desktop-cover');
   const weapon = await evaluate(`Array.from(document.querySelectorAll('[data-index-heading]')).find(e=>e.textContent.trim()==='${french ? 'TABLEAUX DES ARMES PRINCIPALES' : 'PRIMARY WEAPON TABLES'}')?.id || document.querySelectorAll('[data-index-heading]')[2].id`);
   const stat = await evaluate(`Array.from(document.querySelectorAll('.stat-name')).find(e=>e.textContent.trim()==='${french ? 'GARGOUILLE' : 'GARGOYLE'}')?.id || document.querySelector('.stat-name').id`);
@@ -400,7 +416,9 @@ async function run() {
   assert.equal(await evaluate('history.length'), historyLength, 'Scrolling keeps a single history entry');
   await navigate(weapon);
   await screenshot('desktop-weapons');
+  await openSettings();
   await click('#theme-toggle');
+  await click('#settings-toggle');
   assert.equal(await evaluate('document.documentElement.dataset.theme'), 'dark');
   if (griffin) {
     const linkSelector = `.list-content a[href="#${griffin.id}"]`;
@@ -420,6 +438,7 @@ async function run() {
   await navigate(stat);
   await screenshot('desktop-dark-stat');
   assert.equal(await evaluate(`document.querySelector('a[data-section="${stat}"]').getAttribute('aria-current')`), 'location');
+  await openSettings();
   await click('#font-plus');
   assert.equal(await evaluate('document.querySelector("#font-value").textContent'), '110%');
   await click('#font-minus');
@@ -430,8 +449,10 @@ async function run() {
   assert.equal(await evaluate('document.querySelector("#index-panel").hidden'), false);
   const detailsToggled = await evaluate(`(() => {const group=document.querySelector('#index-nav details'); const before=group.open;group.querySelector('summary').click();return group.open!==before;})()`);
   assert.equal(detailsToggled, true);
+  await openSettings();
   await click('#fullscreen-toggle');
   assert.equal(await evaluate('Boolean(document.fullscreenElement)'), true);
+  await openSettings();
   await click('#fullscreen-toggle');
   assert.equal(await evaluate('Boolean(document.fullscreenElement)'), false);
 
@@ -452,7 +473,7 @@ async function run() {
     };
   })()`;
   const layouts = [];
-  for (const width of [1440, 1024, 760, 500, 360, 320, 280]) {
+  for (const width of [1440, 1024, 820, 500, 360, 320, 280]) {
     await viewport(width, 900);
     for (const desired of [80, 100, 150, 200]) {
       await setScale(desired);
