@@ -180,6 +180,10 @@ Le sixième trait, *Knowledge*, figure parmi les [termes validés](#termes-valid
 | Vulnerable | Vulnérable | une créature Vulnérable |
 | Temporary | temporaire | temporairement |
 | Special condition | état particulier | Nommer l’état dans son contexte. |
+| Enraptured | Captivé | Captiver et Fascination collective |
+| Stunned | Étourdi | Reflet hypnotique et Soleil étourdissant |
+| On Fire | En feu | Étreinte de braise |
+| Silenced | Réduit au silence | Silence ! |
 | Ongoing effect | effet persistant | tant que l’effet persiste |
 | Stacking effects | cumul des effets | les effets se cumulent |
 
@@ -564,6 +568,8 @@ Pour un compte à rebours, « avancer » rapproche de zéro. Si un effet augment
 | Event | événement |
 | Relentless | Acharnement |
 | Group Attack | Attaque groupée |
+| Momentum | Élan |
+| Terrifying | Terreur |
 
 Employer « à distance » pour une attaque *ranged*. « Tireur » désigne le rôle dans un profil. Pour une horde, conserver le rapport « créatures par PB » sous la forme « X/PB ». Dans les profils, *Evolution* est un type de capacité. Chez le druide, c’est le nom de sa capacité d’Espoir.
 
