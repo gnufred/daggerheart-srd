@@ -1,0 +1,46 @@
+{
+  "version": "2.0",
+  "passes": [
+    {
+      "revision": "5f32efcc94bd98a70f70756349f1ff1830b19073",
+      "passages": 11900,
+      "flagged": 585,
+      "meaning": 238,
+      "idiom": 245,
+      "source": 40,
+      "term": 64
+    }
+  ],
+  "interface": {
+    "ui.1": "9de8e4d6833967d03417",
+    "ui.2": null,
+    "ui.3": "39d8a98bb92d1615afb2",
+    "ui.4": "db9e97490dcba85bbdcc",
+    "ui.5": "57fd407f24b574d98b4e",
+    "ui.6": "b27a7cc34f7fd4d2dbbf",
+    "ui.7": "ca42fdb12dcaffa1f455",
+    "ui.8": "c888f15707422787977c",
+    "ui.9": "4b0ad3078d4829ee1e24",
+    "ui.10": "5033a37a078cc625c0b1",
+    "ui.11": "1b9c86b2a4deb883e509",
+    "ui.12": "12b5a0fca40bd9362206",
+    "ui.13": "ecd8a7f676d71b991079",
+    "ui.14": "492110f97407f00f6226",
+    "ui.15": "0c22c8920c146750492c",
+    "ui.16": "1fbb42784d3b3fa8854d",
+    "ui.17": "e8ac52870bae392e1fb1",
+    "ui.18": "36ccdb4dfb2caff800c4",
+    "ui.19": "52e798c116f79122741b",
+    "ui.20": "7fdfb0b1d5b3eb1b13a9",
+    "ui.21": "11fbcc371bf0f5e6c058",
+    "ui.22": "f41630a17d77d508c1fa",
+    "ui.23": "459ba03d2ff88ba12d26",
+    "ui.24": "ca33498add25d6cefdb2",
+    "ui.25": "0408a17c137ac6cd746f",
+    "ui.26": "b2e120153221a7cbca92",
+    "ui.27": "de950f77d6f2567c4bdc",
+    "ui.28": "2dec8cfcec434bac3a16",
+    "ui.29": "a0c2602c42c874d42ef3"
+  },
+  "dictionary_sha256": "d74820627e62becf3cdc9232722a6651c7a08f3a88847f11b8652cb79ae9a0bc"
+}
