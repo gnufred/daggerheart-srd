@@ -207,7 +207,14 @@ def hosted(document,lang):
     other,name = ('fr','Français') if lang=='en' else ('en','English')
     link = html.Element('a',{'class':'toolbar-button','id':'language-switch',
                              'href':'../'+other+'/','lang':other,'hreflang':other})
-    link.text = name
+    globe = etree.SubElement(link, 'svg', {
+        'aria-hidden': 'true', 'width': '15', 'height': '15', 'viewBox': '0 0 16 16',
+        'fill': 'none', 'stroke': 'currentColor', 'stroke-width': '1.4',
+    })
+    etree.SubElement(globe, 'circle', cx='8', cy='8', r='7')
+    etree.SubElement(globe, 'ellipse', cx='8', cy='8', rx='3', ry='7')
+    etree.SubElement(globe, 'path', d='M1 8h14')
+    etree.SubElement(link, 'span').text = name
     tree.find('.//div[@class="toolbar-start"]').append(link)
     # Only the hosted cover offers downloads. A saved file never needs its sibling.
     note = tree.find('.//p[@class="cover-note"]')
@@ -222,7 +229,10 @@ def hosted(document,lang):
         if code == 'en':
             item.tail = ' · '
     style = etree.SubElement(tree.find('head'),'style')
-    style.text = '@media (max-width: 480px) { .reader-brand { display:none } }'
+    style.text = """
+a.toolbar-button { color: inherit; text-decoration: none; }
+@media (max-width: 480px) { .reader-brand { display: none; } }
+"""
     script = etree.SubElement(tree.find('body'),'script')
     script.text = (ROOT/'reader/language.js').read_text()
     return serialize(tree)
