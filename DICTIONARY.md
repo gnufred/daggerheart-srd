@@ -260,7 +260,7 @@ Le sixième trait, *Knowledge*, figure parmi les [termes validés](#termes-valid
 
 | Anglais | Français | Emploi |
 | --- | --- | --- |
-| Domain | domaine | le domaine de la Nuit |
+| Domain | domaine | le domaine de Minuit |
 | Domain card | carte de domaine | acquérir une carte de domaine |
 | Loadout | jeu actif | ajouter une carte à votre jeu actif |
 | Recall | rappeler | rappeler une carte du Caveau |
@@ -278,19 +278,19 @@ Le sixième trait, *Knowledge*, figure parmi les [termes validés](#termes-valid
 
 ### Domaines
 
-La dernière colonne donne la forme à employer après « domaine » ou « empreinte ».
+La dernière colonne donne le complément usuel après « domaine » ou « empreinte ». On écrit « domaine Sauvage » et « empreinte du Sauvage ».
 
 | Anglais | Français | Complément |
 | --- | --- | --- |
-| Arcana | Mystères | des Mystères |
-| Blade | Acier | de l’Acier |
-| Bone | Ossature | de l’Ossature |
+| Arcana | Arcanes | des Arcanes |
+| Blade | Lame | de la Lame |
+| Bone | Os | des Os |
 | Codex | Écrits | des Écrits |
 | Dread | Épouvante | de l’Épouvante |
 | Grace | Éloquence | de l’Éloquence |
-| Midnight | Nuit | de la Nuit |
-| Sage | Vie sauvage | de la Vie sauvage |
-| Splendor | Lumière | de la Lumière |
+| Midnight | Minuit | de Minuit |
+| Sage | Sauvage | du Sauvage |
+| Splendor | Splendeur | de la Splendeur |
 | Valor | Vaillance | de la Vaillance |
 
 ## Classes
@@ -317,28 +317,28 @@ Les noms de classe prennent la minuscule en prose, par exemple « une rôdeuse �
 
 | Anglais | Français | Classe |
 | --- | --- | --- |
-| Executioners Guild | Guilde des exécuteurs | Assassin |
+| Executioners Guild | Guilde des bourreaux | Assassin |
 | Poisoners Guild | Guilde des empoisonneurs | Assassin |
 | Troubadour | Chantre | Ménestrel |
-| Wordsmith | Orfèvre des mots | Ménestrel |
+| Wordsmith | Poète | Ménestrel |
 | Juggernaut | Brise-ligne | Bagarreur |
-| Martial Artist | Adepte des arts martiaux | Bagarreur |
-| Warden of the Elements | Veilleur des éléments | Druide |
-| Warden of Renewal | Veilleur du renouveau | Druide |
+| Martial Artist | Maître des arts martiaux | Bagarreur |
+| Warden of the Elements | Gardien des éléments | Druide |
+| Warden of Renewal | Gardien du renouveau | Druide |
 | Stalwart | Inébranlable | Défenseur |
 | Vengeance | Justicier | Défenseur |
-| Beastbound | Allié des bêtes | Rôdeur |
+| Beastbound | Ami des bêtes | Rôdeur |
 | Wayfinder | Éclaireur | Rôdeur |
 | Nightwalker | Passe-ombre | Fripon |
-| Syndicate | La Confrérie | Fripon |
-| Divine Wielder | Porteur de l’arme sacrée | Champion céleste |
-| Winged Sentinel | Vigie ailée | Champion céleste |
-| Elemental Origin | Souche élémentaire | Arcaniste |
-| Primal Origin | Souche primordiale | Arcaniste |
-| Pact of the Endless | Pacte de l’Éternel | Occultiste |
-| Pact of the Wrathful | Pacte du Courroux | Occultiste |
-| Call of the Brave | Appel des intrépides | Guerrier |
-| Call of the Slayer | Appel du pourfendeur | Guerrier |
+| Syndicate | Confrère | Fripon |
+| Divine Wielder | Porteur sacré | Champion céleste |
+| Winged Sentinel | Veilleur céleste | Champion céleste |
+| Elemental Origin | Élémentaliste | Arcaniste |
+| Primal Origin | Primordialiste | Arcaniste |
+| Pact of the Endless | Pacte de l’Immortel | Occultiste |
+| Pact of the Wrathful | Pacte du maudit | Occultiste |
+| Call of the Brave | Appel du Brave | Guerrier |
+| Call of the Slayer | Appel du Tueur | Guerrier |
 | Hedge | Voie des haies | Sorcière |
 | Moon | Voie de la lune | Sorcière |
 | School of Knowledge | École du savoir | Magicien |
@@ -665,7 +665,7 @@ Conserver Fanewick et Haven. Dans cette campagne, la Friche désigne le phénom�
 
 Les titres suivent l’ordre de l’[annexe anglaise](daggerheart-srd-2.0.html#appendix-domain-card-reference). Pour citer une carte, reprendre son titre complet. Un mot du titre peut se traduire différemment dans une règle. Ainsi, *Focus* dans *Deadly Focus* ne désigne aucune des deux mécaniques de classe.
 
-[Mystères](#arcana) · [Acier](#blade) · [Ossature](#bone) · [Écrits](#codex) · [Épouvante](#dread) · [Éloquence](#grace) · [Nuit](#midnight) · [Vie sauvage](#sage) · [Lumière](#splendor) · [Vaillance](#valor)
+[Arcanes](#arcana) · [Lame](#blade) · [Os](#bone) · [Écrits](#codex) · [Épouvante](#dread) · [Éloquence](#grace) · [Minuit](#midnight) · [Sauvage](#sage) · [Splendeur](#splendor) · [Vaillance](#valor)
 
 ### Arcana
 
@@ -684,7 +684,7 @@ Les titres suivent l’ordre de l’[annexe anglaise](daggerheart-srd-2.0.html#a
 | Premonition | Prémonition | 5 | Sort |
 | Rift Walker | Arpenteur des failles | 6 | Sort |
 | Telekinesis | Télékinésie | 6 | Sort |
-| Arcana-Touched | Empreinte des Mystères | 7 | Talent |
+| Arcana-Touched | Empreinte des Arcanes | 7 | Talent |
 | Cloaking Blast | Onde de dissimulation | 7 | Sort |
 | Arcane Reflection | Reflet magique | 8 | Sort |
 | Confusing Aura | Aura de confusion | 8 | Sort |
@@ -710,7 +710,7 @@ Les titres suivent l’ordre de l’[annexe anglaise](daggerheart-srd-2.0.html#a
 | Vitality | Vitalité | 5 | Talent |
 | Battle-Hardened | Aguerri au combat | 6 | Talent |
 | Rage Up | Montée de rage | 6 | Talent |
-| Blade-Touched | Empreinte de l’Acier | 7 | Talent |
+| Blade-Touched | Empreinte de la Lame | 7 | Talent |
 | Glancing Blow | Coup oblique | 7 | Talent |
 | Battle Cry | Cri de guerre | 8 | Talent |
 | Frenzy | Frénésie | 8 | Talent |
@@ -736,7 +736,7 @@ Les titres suivent l’ordre de l’[annexe anglaise](daggerheart-srd-2.0.html#a
 | Signature Move | Botte secrète | 5 | Talent |
 | Rapid Riposte | Riposte éclair | 6 | Talent |
 | Recovery | Récupération | 6 | Talent |
-| Bone-Touched | Empreinte de l’Ossature | 7 | Talent |
+| Bone-Touched | Empreinte des Os | 7 | Talent |
 | Cruel Precision | Précision cruelle | 7 | Talent |
 | Breaking Blow | Coup de rupture | 8 | Talent |
 | Wrangle | Chassé-croisé | 8 | Talent |
@@ -830,7 +830,7 @@ Les titres suivent l’ordre de l’[annexe anglaise](daggerheart-srd-2.0.html#a
 | Pick and Pull | Doigts de fée | 1 | Talent |
 | Rain of Blades | Pluie de lames | 1 | Sort |
 | Uncanny Disguise | Déguisement troublant | 1 | Sort |
-| Midnight Spirit | Esprit de la Nuit | 2 | Sort |
+| Midnight Spirit | Esprit de Minuit | 2 | Sort |
 | Shadowbind | Liens d’ombre | 2 | Sort |
 | Chokehold | Prise à la gorge | 3 | Talent |
 | Veil of Night | Voile nocturne | 3 | Sort |
@@ -840,7 +840,7 @@ Les titres suivent l’ordre de l’[annexe anglaise](daggerheart-srd-2.0.html#a
 | Phantom Retreat | Retraite fantôme | 5 | Sort |
 | Dark Whispers | Murmures obscurs | 6 | Sort |
 | Mass Disguise | Déguisement collectif | 6 | Sort |
-| Midnight-Touched | Empreinte de la Nuit | 7 | Talent |
+| Midnight-Touched | Empreinte de Minuit | 7 | Talent |
 | Vanishing Dodge | Esquive furtive | 7 | Sort |
 | Shadowhunter | Chasseur d’ombres | 8 | Talent |
 | Spellcharge | Charge magique | 8 | Sort |
@@ -866,7 +866,7 @@ Les titres suivent l’ordre de l’[annexe anglaise](daggerheart-srd-2.0.html#a
 | Wild Fortress | Forteresse sauvage | 5 | Sort |
 | Conjured Steeds | Montures invoquées | 6 | Sort |
 | Forager | Cueillette | 6 | Talent |
-| Sage-Touched | Empreinte de la Vie sauvage | 7 | Talent |
+| Sage-Touched | Empreinte du Sauvage | 7 | Talent |
 | Wild Surge | Élan sauvage | 7 | Sort |
 | Forest Sprites | Farfadets des bois | 8 | Sort |
 | Rejuvenation Barrier | Barrière régénératrice | 8 | Sort |
@@ -893,7 +893,7 @@ Les titres suivent l’ordre de l’[annexe anglaise](daggerheart-srd-2.0.html#a
 | Restoration | Restauration | 6 | Sort |
 | Zone of Protection | Zone de protection | 6 | Sort |
 | Healing Strike | Frappe curative | 7 | Sort |
-| Splendor-Touched | Empreinte de la Lumière | 7 | Talent |
+| Splendor-Touched | Empreinte de la Splendeur | 7 | Talent |
 | Shield Aura | Aura protectrice | 8 | Sort |
 | Stunning Sunlight | Soleil étourdissant | 8 | Sort |
 | Overwhelming Aura | Aura écrasante | 9 | Sort |
